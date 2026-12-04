@@ -2,9 +2,8 @@ import type { APIRoute } from 'astro';
 import {
   CONTRIBUTIONS,
   CORE_STACK,
-  DOMAINS,
   NOW_ITEMS,
-  PRINCIPLES,
+  PIPELINE_STEPS,
   PROJECTS,
   SITE,
   UI_COPY,
@@ -14,7 +13,7 @@ export const GET: APIRoute = () => {
   const lines: string[] = [
     `# ${SITE.name} (${SITE.handle})`,
     '',
-    `> ${UI_COPY.en.tagline}`,
+    `> ${UI_COPY.en.heroLead}`,
     '',
     `- Website: ${SITE.url}`,
     `- Traditional Chinese: ${SITE.url}/zh-TW/`,
@@ -23,18 +22,13 @@ export const GET: APIRoute = () => {
     `- X: ${SITE.xUrl}`,
     `- Location: ${SITE.location.en}`,
     '',
-    '## About',
+    '## Identity & Mindset',
     '',
-    ...UI_COPY.en.aboutParagraphs.flatMap((p) => [p, '']),
-    '## How I Build',
+    UI_COPY.en.mindset.summary,
     '',
-    ...PRINCIPLES.map((p) => `- **${p.title.en}**: ${p.body.en}`),
+    ...PIPELINE_STEPS.map((s) => `- ${s.num} ${s.title.en}: ${s.caption.en}`),
     '',
-    '## Domains & Curiosity',
-    '',
-    ...DOMAINS.map((d) => `- **${d.name.en}** (${d.tags.join(', ')}): ${d.thesis.en}`),
-    '',
-    '## Selected Projects (Snapshots in Practice)',
+    '## Selected Projects (Proof Points)',
     '',
     ...PROJECTS.map((p) => {
       const extra = [
@@ -43,7 +37,7 @@ export const GET: APIRoute = () => {
       ]
         .filter(Boolean)
         .join(' | ');
-      return `- [${p.name}](${p.repoUrl}) — ${p.oneLiner.en} (${extra})`;
+      return `- [${p.name}](${p.repoUrl}) - ${p.oneLiner.en} (${extra})`;
     }),
     '',
     '## Merged Upstream Contributions',

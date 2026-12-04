@@ -17,11 +17,12 @@ interface PaletteCommand {
 }
 
 const commands: PaletteCommand[] = [
-  { id: 'sec-about', label: copy.sections.about.label, meta: '#about', type: 'anchor', target: '#about' },
-  { id: 'sec-approach', label: copy.sections.approach.label, meta: '#approach', type: 'anchor', target: '#approach' },
-  { id: 'sec-domains', label: copy.sections.domains.label, meta: '#domains', type: 'anchor', target: '#domains' },
-  { id: 'sec-work', label: copy.sections.work.label, meta: '#work', type: 'anchor', target: '#work' },
-  { id: 'sec-now', label: copy.sections.now.label, meta: '#now', type: 'anchor', target: '#now' },
+  { id: 'sec-mindset', label: copy.nav.mindset, meta: '#mindset', type: 'anchor', target: '#mindset' },
+  { id: 'sec-gpu', label: copy.nav.gpu, meta: '#gpu', type: 'anchor', target: '#gpu' },
+  { id: 'sec-agents', label: copy.nav.agents, meta: '#agents', type: 'anchor', target: '#agents' },
+  { id: 'sec-tooling', label: copy.nav.tooling, meta: '#tooling', type: 'anchor', target: '#tooling' },
+  { id: 'sec-upstream', label: copy.nav.upstream, meta: '#upstream', type: 'anchor', target: '#upstream' },
+  { id: 'sec-now', label: copy.nav.now, meta: '#now', type: 'anchor', target: '#now' },
   { id: 'act-theme', label: `${copy.labels.themeDark} / ${copy.labels.themeLight}`, meta: 'theme', type: 'action', target: 'toggle-theme' },
   { id: 'act-lang', label: copy.labels.switchLang, meta: copy.labels.switchLangHref, type: 'route', target: copy.labels.switchLangHref },
   { id: 'ext-gh', label: `GitHub (${SITE.handle})`, meta: 'github.com', type: 'external', target: SITE.githubUrl },

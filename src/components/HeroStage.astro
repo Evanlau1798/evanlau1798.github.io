@@ -1,0 +1,198 @@
+---
+import { SITE, UI_COPY, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = UI_COPY[locale];
+
+const nodes = [
+  {
+    id: 'gpu',
+    href: '#gpu',
+    x: 348,
+    y: 66,
+    label: locale === 'en' ? 'GPU & Native' : 'GPU / 跨平台',
+    sub: 'PGPMint · Vulkan · Metal',
+    desc:
+      locale === 'en'
+        ? 'Heterogeneous GPU compute kernels and native WinUI 3 / SwiftUI / Avalonia apps.'
+        : '異質 GPU 運算核心與三平台原生桌面軟體實作。',
+  },
+  {
+    id: 'agents',
+    href: '#agents',
+    x: 356,
+    y: 144,
+    label: locale === 'en' ? 'Agent Infra' : 'Agent 基礎設施',
+    sub: 'union-mcp · Enhanced',
+    desc:
+      locale === 'en'
+        ? 'Native local MCP host with SHA-256 reading gates and durable SQLite receipts.'
+        : '具前置規範閘門與持久化回執的原生本機 MCP Host 與橋接層。',
+  },
+  {
+    id: 'tooling',
+    href: '#tooling',
+    x: 348,
+    y: 230,
+    label: locale === 'en' ? 'Dev Tooling' : '診斷與開發工具',
+    sub: 'WPF · Unity · NBT CLI',
+    desc:
+      locale === 'en'
+        ? 'Exposing opaque runtimes and binary world formats as verifiable structured tools.'
+        : '把黑盒執行期與二進位格式轉化為結構化、可安全操作的工具。',
+  },
+  {
+    id: 'upstream',
+    href: '#upstream',
+    x: 244,
+    y: 334,
+    label: locale === 'en' ? 'Upstream OS' : '上游系統貢獻',
+    sub: 'reims-vgpu · C++ · Rust',
+    desc:
+      locale === 'en'
+        ? 'Merged root-cause patches across macOS guest kext, VA-API lifecycles, and desktop apps.'
+        : '實際合併於外部開源專案的 C++、Rust、Python 與 Swift 根因修正。',
+  },
+];
+---
+
+<section class="hero-stage" aria-label="Hero">
+  <div class="hero-bg-grid" aria-hidden="true"></div>
+  <div class="hero-spotlight" id="hero-spotlight" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="status-pill reveal-in" style="--delay: 0ms;">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>{copy.heroBadge}</span>
+      </div>
+
+      <h1 class="hero-headline reveal-in" style="--delay: 90ms;">
+        <span>{copy.heroTitleLine1}</span>
+        <span class="hero-headline-accent">{copy.heroTitleLine2}</span>
+      </h1>
+
+      <p class="hero-lead reveal-in" style="--delay: 170ms;">
+        {copy.heroLead}
+      </p>
+
+      <div class="hero-actions reveal-in" style="--delay: 240ms;">
+        <a class="btn-primary" href="#mindset">
+          <span>{copy.heroCtaPrimary}</span>
+          <span class="btn-arrow" aria-hidden="true">&darr;</span>
+        </a>
+        <a class="btn-ghost" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        <a class="btn-ghost" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
+          X ({SITE.xHandle})
+        </a>
+        <a class="btn-subtle" href="/llms.txt">/llms.txt</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal-in" style="--delay: 140ms;">
+      <div class="topology-card">
+        <div class="topology-header">
+          <span class="mono-label">{copy.heroCanvasTitle}</span>
+          <span class="mono-muted">{SITE.handle}</span>
+        </div>
+
+        <div class="topology-stage">
+          <svg
+            class="topology-svg"
+            viewBox="0 0 460 374"
+            width="460"
+            height="374"
+            role="img"
+            aria-label={copy.heroCanvasTitle}
+          >
+            <defs>
+              <linearGradient id="signal-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.9" />
+              </linearGradient>
+              <clipPath id="origin-avatar-clip">
+                <circle cx="0" cy="0" r="32" />
+              </clipPath>
+            </defs>
+
+            <!-- Signal paths from central core (92, 187) to the 4 domain card centers -->
+            <path id="path-gpu" class="sig-path" data-node="gpu" d="M 127 175 C 168 164, 174 59, 228 59" />
+            <path id="path-agents" class="sig-path" data-node="agents" d="M 128 184 C 170 184, 178 144, 228 144" />
+            <path id="path-tooling" class="sig-path" data-node="tooling" d="M 128 192 C 170 192, 178 230, 228 230" />
+            <path id="path-upstream" class="sig-path" data-node="upstream" d="M 127 200 C 168 212, 174 315, 228 315" />
+
+            <!-- Animated signal packets flowing along each curve -->
+            <circle class="sig-packet" r="3">
+              <animateMotion dur="3.2s" repeatCount="indefinite" begin="0s">
+                <mpath href="#path-gpu" />
+              </animateMotion>
+            </circle>
+            <circle class="sig-packet" r="3">
+              <animateMotion dur="2.7s" repeatCount="indefinite" begin="0.7s">
+                <mpath href="#path-agents" />
+              </animateMotion>
+            </circle>
+            <circle class="sig-packet" r="3">
+              <animateMotion dur="3.5s" repeatCount="indefinite" begin="1.4s">
+                <mpath href="#path-tooling" />
+              </animateMotion>
+            </circle>
+            <circle class="sig-packet sig-packet-merged" r="3">
+              <animateMotion dur="3.9s" repeatCount="indefinite" begin="0.4s">
+                <mpath href="#path-upstream" />
+              </animateMotion>
+            </circle>
+
+            <!-- Central Origin Node with Evan's avatar -->
+            <g class="origin-node" transform="translate(92, 187)">
+              <circle class="origin-ring-outer" r="46" />
+              <circle class="origin-ring-inner" r="35" />
+              <image
+                href="/avatar.jpg"
+                x="-32"
+                y="-32"
+                width="64"
+                height="64"
+                preserveAspectRatio="xMidYMid slice"
+                clip-path="url(#origin-avatar-clip)"
+              />
+              <circle class="origin-avatar-stroke" r="32" />
+            </g>
+          </svg>
+
+          <!-- Interactive clickable node overlays -->
+          <div class="topology-nodes">
+            {
+              nodes.map((node, i) => (
+                <a
+                  href={node.href}
+                  class:list={['topo-node', i === 0 && 'is-active']}
+                  data-topo-node={node.id}
+                  data-desc={node.desc}
+                  style={`--node-idx: ${i};`}
+                >
+                  <span class="topo-node-dot" aria-hidden="true"></span>
+                  <span class="topo-node-text">
+                    <strong>{node.label}</strong>
+                    <span>{node.sub}</span>
+                  </span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="topology-footer">
+          <p id="topo-readout" class="topology-readout">{nodes[0].desc}</p>
+          <span class="topology-hint">{copy.heroCanvasHint}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
