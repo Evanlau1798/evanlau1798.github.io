@@ -1,0 +1,489 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CommandPalette from './CommandPalette.astro';
+import {
+  CONTRIBUTIONS,
+  CORE_STACK,
+  DOMAINS,
+  NOW_ITEMS,
+  PRINCIPLES,
+  PROJECTS,
+  SITE,
+  UI_COPY,
+  type Locale,
+} from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = UI_COPY[locale];
+---
+
+<BaseLayout locale={locale}>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href={locale === 'en' ? '/' : '/zh-TW/'}>
+        <span class="brand-mark" aria-hidden="true">EL</span>
+        <span>{SITE.name}</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Section navigation">
+        <a href="#about">{copy.nav.about}</a>
+        <a href="#approach">{copy.nav.approach}</a>
+        <a href="#domains">{copy.nav.domains}</a>
+        <a href="#work">{copy.nav.work}</a>
+        <a href="#now">{copy.nav.now}</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <button
+          id="open-palette-btn"
+          class="ctrl-btn"
+          type="button"
+          aria-label={copy.labels.cmdHint}
+          title={copy.labels.cmdHint}
+        >
+          <span>Ctrl K</span>
+        </button>
+        <a class="ctrl-btn" href={copy.labels.switchLangHref} hreflang={locale === 'en' ? 'zh-Hant' : 'en'}>
+          {copy.labels.switchLang}
+        </a>
+        <button
+          id="theme-toggle-btn"
+          class="ctrl-btn"
+          type="button"
+          data-dark-label={copy.labels.themeDark}
+          data-light-label={copy.labels.themeLight}
+          aria-label="Toggle color theme"
+        >
+          <span id="theme-toggle-text">{copy.labels.themeDark}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="hero" aria-label="Introduction">
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <div class="hero-title-row">
+        <h1>{SITE.name}</h1>
+        <span class="hero-handle">{SITE.handle}</span>
+      </div>
+      <p class="hero-lead">{copy.tagline}</p>
+      <div class="hero-links">
+        <a class="inline-link" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="inline-link" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">X ({SITE.xHandle})</a>
+        <a class="muted-link" href="/llms.txt">/llms.txt</a>
+        <a class="muted-link" href="/index.md">/index.md</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="section-rail">
+        <span class="section-num">{copy.sections.about.num}</span>
+        <h2 class="section-label">{copy.sections.about.label}</h2>
+      </div>
+      <div class="section-body prose">
+        {copy.aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </section>
+
+    <section id="approach" class="section">
+      <div class="section-rail">
+        <span class="section-num">{copy.sections.approach.num}</span>
+        <h2 class="section-label">{copy.sections.approach.label}</h2>
+      </div>
+      <div class="section-body">
+        <div class="principles-grid">
+          {
+            PRINCIPLES.map((item) => (
+              <article class="principle-card">
+                <h3>{item.title[locale]}</h3>
+                <p>{item.body[locale]}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="domains" class="section">
+      <div class="section-rail">
+        <span class="section-num">{copy.sections.domains.num}</span>
+        <h2 class="section-label">{copy.sections.domains.label}</h2>
+      </div>
+      <div class="section-body">
+        <div class="domains-list">
+          {
+            DOMAINS.map((domain) => (
+              <article class="domain-row">
+                <h3>{domain.name[locale]}</h3>
+                <p>{domain.thesis[locale]}</p>
+                <div class="tag-row">
+                  {domain.tags.map((tag) => <span class="tag">{tag}</span>)}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-rail">
+        <span class="section-num">{copy.sections.work.num}</span>
+        <h2 class="section-label">{copy.sections.work.label}</h2>
+      </div>
+      <div class="section-body">
+        <p class="work-intro">{copy.workIntro}</p>
+
+        <div class="work-header">
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">
+              {copy.filters.all}
+            </button>
+            <button class="filter-btn" type="button" data-filter="original" aria-pressed="false">
+              {copy.filters.original}
+            </button>
+            <button class="filter-btn" type="button" data-filter="fork" aria-pressed="false">
+              {copy.filters.fork}
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-stack">
+          {
+            PROJECTS.map((project, index) => (
+              <details class="project-item" data-kind={project.kind} open={index === 0}>
+                <summary class="project-summary">
+                  <div class="project-summary-top">
+                    <div class="project-name-group">
+                      <span class="project-name">{project.name}</span>
+                      <span class="project-focus">
+                        {project.focus[locale]} &middot; {copy.kindLabels[project.kind]}
+                      </span>
+                    </div>
+                    <span class="project-chevron" aria-hidden="true">+</span>
+                  </div>
+                  <p class="project-oneliner">{project.oneLiner[locale]}</p>
+                </summary>
+
+                <div class="project-details">
+                  <div class="detail-grid">
+                    <div>
+                      <span class="detail-label">{copy.labels.spark}</span>
+                      <p>{project.spark[locale]}</p>
+                    </div>
+                    <div>
+                      <span class="detail-label">{copy.labels.underTheHood}</span>
+                      <p>{project.underTheHood[locale]}</p>
+                    </div>
+                  </div>
+
+                  <div class="project-meta-footer">
+                    <div class="tag-row">
+                      {project.stack.map((tech) => <span class="tag">{tech}</span>)}
+                    </div>
+                    <div class="project-links">
+                      <a class="inline-link" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                        {copy.labels.repo}
+                      </a>
+                      {project.siteUrl && (
+                        <a class="inline-link" href={project.siteUrl} target="_blank" rel="noopener noreferrer">
+                          {copy.labels.website}
+                        </a>
+                      )}
+                      {project.releasesUrl && (
+                        <a class="inline-link" href={project.releasesUrl} target="_blank" rel="noopener noreferrer">
+                          {copy.labels.releases}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </details>
+            ))
+          }
+        </div>
+
+        <div class="subblock">
+          <h3 class="subblock-title">{copy.labels.contributionsHeading}</h3>
+          <p class="subblock-note">{copy.labels.contributionsNote}</p>
+
+          <div class="contrib-list">
+            {
+              CONTRIBUTIONS.map((item) => (
+                <a class="contrib-row" href={item.url} target="_blank" rel="noopener noreferrer">
+                  <div class="contrib-top">
+                    <span class="contrib-ref">
+                      {item.repo}#{item.prNumber}
+                    </span>
+                    <span class="contrib-badges">
+                      <span class="lang-pill">{item.language}</span>
+                      <span class="merged-pill">
+                        <span class="merged-dot" aria-hidden="true" />
+                        {copy.labels.merged}
+                      </span>
+                    </span>
+                  </div>
+                  <p class="contrib-summary">{item.summary[locale]}</p>
+                  <p class="contrib-detail">{item.detail[locale]}</p>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="now" class="section">
+      <div class="section-rail">
+        <span class="section-num">{copy.sections.now.num}</span>
+        <h2 class="section-label">{copy.sections.now.label}</h2>
+      </div>
+      <div class="section-body">
+        <div class="now-card">
+          <div class="now-top">
+            <h3>{copy.labels.nowHeading}</h3>
+            <span class="now-date">{SITE.updatedMonth[locale]}</span>
+          </div>
+          <ul class="now-list">
+            {NOW_ITEMS[locale].map((line) => <li>{line}</li>)}
+          </ul>
+        </div>
+
+        <div class="connect-grid" aria-label={copy.labels.connectHeading}>
+          <a class="connect-link" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+            GitHub / {SITE.handle}
+          </a>
+          <a class="connect-link" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
+            X / {SITE.xHandle}
+          </a>
+          <a class="connect-link" href="/llms.txt">llms.txt</a>
+          <a class="connect-link" href="/index.md">index.md</a>
+          <button
+            id="copy-url-btn"
+            class="connect-link"
+            type="button"
+            data-default-label={copy.labels.copyUrl}
+            data-copied-label={copy.labels.copied}
+          >
+            {copy.labels.copyUrl}
+          </button>
+        </div>
+
+        <p class="stack-strip">{CORE_STACK.join(' · ')}</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>{SITE.name} ({SITE.handle}) &middot; {SITE.location[locale]}</span>
+    <span>{copy.labels.footerNote}</span>
+  </footer>
+
+  <CommandPalette locale={locale} />
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle-btn') as HTMLButtonElement | null;
+    const themeText = document.getElementById('theme-toggle-text');
+
+    function syncThemeButton() {
+      if (!themeBtn || !themeText) return;
+      const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      const darkLabel = themeBtn.dataset.darkLabel ?? 'Dark';
+      const lightLabel = themeBtn.dataset.lightLabel ?? 'Light';
+      themeText.textContent = current === 'dark' ? lightLabel : darkLabel;
+    }
+
+    function toggleTheme() {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('evan-theme', next);
+      } catch {
+        // ignore storage restrictions
+      }
+      syncThemeButton();
+    }
+
+    syncThemeButton();
+    themeBtn?.addEventListener('click', toggleTheme);
+
+    // Project filters
+    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+    const projectItems = Array.from(document.querySelectorAll<HTMLElement>('.project-item'));
+
+    for (const btn of filterButtons) {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter ?? 'all';
+        for (const other of filterButtons) {
+          other.setAttribute('aria-pressed', String(other === btn));
+        }
+        for (const item of projectItems) {
+          const matches = selected === 'all' || item.dataset.kind === selected;
+          item.hidden = !matches;
+        }
+      });
+    }
+
+    // Copy URL button
+    const copyBtn = document.getElementById('copy-url-btn') as HTMLButtonElement | null;
+    copyBtn?.addEventListener('click', async () => {
+      if (!copyBtn) return;
+      const fallback = copyBtn.dataset.defaultLabel ?? 'Copy URL';
+      const copied = copyBtn.dataset.copiedLabel ?? 'Copied';
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = copied;
+        window.setTimeout(() => {
+          copyBtn.textContent = fallback;
+        }, 1600);
+      } catch {
+        copyBtn.textContent = fallback;
+      }
+    });
+
+    // Command Palette
+    interface PaletteCommand {
+      id: string;
+      label: string;
+      meta: string;
+      type: 'anchor' | 'external' | 'route' | 'action';
+      target: string;
+    }
+
+    const palette = document.getElementById('cmd-palette') as HTMLElement | null;
+    const paletteInput = document.getElementById('cmd-palette-input') as HTMLInputElement | null;
+    const paletteList = document.getElementById('cmd-palette-list') as HTMLUListElement | null;
+    const openPaletteBtn = document.getElementById('open-palette-btn') as HTMLButtonElement | null;
+
+    if (palette && paletteInput && paletteList) {
+      const allCommands: PaletteCommand[] = JSON.parse(palette.dataset.commands ?? '[]');
+      const emptyLabel = palette.dataset.empty ?? 'No matching items.';
+      let filtered: PaletteCommand[] = allCommands;
+      let activeIndex = 0;
+
+      const executeCommand = (cmd: PaletteCommand) => {
+        closePalette();
+        if (cmd.type === 'action' && cmd.target === 'toggle-theme') {
+          toggleTheme();
+        } else if (cmd.type === 'anchor') {
+          const targetEl = document.querySelector(cmd.target);
+          targetEl?.scrollIntoView({ behavior: 'smooth' });
+        } else if (cmd.type === 'route') {
+          window.location.href = cmd.target;
+        } else if (cmd.type === 'external') {
+          window.open(cmd.target, '_blank', 'noopener,noreferrer');
+        }
+      };
+
+      const renderList = () => {
+        paletteList.replaceChildren();
+        if (filtered.length === 0) {
+          const li = document.createElement('li');
+          li.className = 'palette-empty';
+          li.textContent = emptyLabel;
+          paletteList.appendChild(li);
+          return;
+        }
+        filtered.forEach((cmd, idx) => {
+          const li = document.createElement('li');
+          li.className = 'palette-item';
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', String(idx === activeIndex));
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = cmd.label;
+
+          const metaSpan = document.createElement('span');
+          metaSpan.className = 'palette-item-meta';
+          metaSpan.textContent = cmd.meta;
+
+          li.append(labelSpan, metaSpan);
+          li.addEventListener('mouseenter', () => {
+            activeIndex = idx;
+            updateSelection();
+          });
+          li.addEventListener('click', () => executeCommand(cmd));
+          paletteList.appendChild(li);
+        });
+      };
+
+      const updateSelection = () => {
+        const items = paletteList.querySelectorAll<HTMLLIElement>('.palette-item');
+        items.forEach((el, idx) => {
+          el.setAttribute('aria-selected', String(idx === activeIndex));
+          if (idx === activeIndex) {
+            el.scrollIntoView({ block: 'nearest' });
+          }
+        });
+      };
+
+      const openPalette = () => {
+        palette.hidden = false;
+        paletteInput.value = '';
+        filtered = allCommands;
+        activeIndex = 0;
+        renderList();
+        paletteInput.focus();
+      };
+
+      const closePalette = () => {
+        palette.hidden = true;
+      };
+
+      openPaletteBtn?.addEventListener('click', openPalette);
+
+      palette.addEventListener('click', (event) => {
+        if (event.target === palette) {
+          closePalette();
+        }
+      });
+
+      paletteInput.addEventListener('input', () => {
+        const q = paletteInput.value.trim().toLowerCase();
+        filtered = q
+          ? allCommands.filter(
+              (c) => c.label.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q),
+            )
+          : allCommands;
+        activeIndex = 0;
+        renderList();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+          event.preventDefault();
+          if (palette.hidden) {
+            openPalette();
+          } else {
+            closePalette();
+          }
+          return;
+        }
+        if (palette.hidden) return;
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closePalette();
+        } else if (event.key === 'ArrowDown' && filtered.length > 0) {
+          event.preventDefault();
+          activeIndex = (activeIndex + 1) % filtered.length;
+          updateSelection();
+        } else if (event.key === 'ArrowUp' && filtered.length > 0) {
+          event.preventDefault();
+          activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
+          updateSelection();
+        } else if (event.key === 'Enter' && filtered[activeIndex]) {
+          event.preventDefault();
+          executeCommand(filtered[activeIndex]);
+        }
+      });
+    }
+  </script>
+</BaseLayout>

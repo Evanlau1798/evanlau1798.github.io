@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/profile';
+---
+
+<BaseLayout locale="en" title="404 — Evan Lau" canonicalPath="/404">
+  <main class="page-shell">
+    <section class="hero" style="border-bottom: none;">
+      <p class="eyebrow">404 / NOT FOUND</p>
+      <div class="hero-title-row">
+        <h1>Page not found</h1>
+      </div>
+      <p class="hero-lead">
+        This path does not exist on {SITE.url.replace('https://', '')}. Return to the main profile or inspect the
+        machine-readable index.
+      </p>
+      <div class="hero-links">
+        <a class="inline-link" href="/">English</a>
+        <a class="inline-link" href="/zh-TW/">繁體中文</a>
+        <a class="muted-link" href="/llms.txt">/llms.txt</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

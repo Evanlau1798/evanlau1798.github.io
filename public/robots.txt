@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://evanlau1798.com/sitemap.xml
+# Agent-readable summary: https://evanlau1798.com/llms.txt

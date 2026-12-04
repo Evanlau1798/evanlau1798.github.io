@@ -1,0 +1,70 @@
+---
+import { CONTRIBUTIONS, PROJECTS, SITE, UI_COPY, type Locale } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = UI_COPY[locale];
+
+interface PaletteCommand {
+  id: string;
+  label: string;
+  meta: string;
+  type: 'anchor' | 'external' | 'route' | 'action';
+  target: string;
+}
+
+const commands: PaletteCommand[] = [
+  { id: 'sec-about', label: copy.sections.about.label, meta: '#about', type: 'anchor', target: '#about' },
+  { id: 'sec-approach', label: copy.sections.approach.label, meta: '#approach', type: 'anchor', target: '#approach' },
+  { id: 'sec-domains', label: copy.sections.domains.label, meta: '#domains', type: 'anchor', target: '#domains' },
+  { id: 'sec-work', label: copy.sections.work.label, meta: '#work', type: 'anchor', target: '#work' },
+  { id: 'sec-now', label: copy.sections.now.label, meta: '#now', type: 'anchor', target: '#now' },
+  { id: 'act-theme', label: `${copy.labels.themeDark} / ${copy.labels.themeLight}`, meta: 'theme', type: 'action', target: 'toggle-theme' },
+  { id: 'act-lang', label: copy.labels.switchLang, meta: copy.labels.switchLangHref, type: 'route', target: copy.labels.switchLangHref },
+  { id: 'ext-gh', label: `GitHub (${SITE.handle})`, meta: 'github.com', type: 'external', target: SITE.githubUrl },
+  { id: 'ext-x', label: `X (${SITE.xHandle})`, meta: 'x.com', type: 'external', target: SITE.xUrl },
+  { id: 'route-llms', label: 'llms.txt', meta: '/llms.txt', type: 'route', target: '/llms.txt' },
+  { id: 'route-md', label: 'index.md', meta: '/index.md', type: 'route', target: '/index.md' },
+  ...PROJECTS.map((p) => ({
+    id: `proj-${p.slug}`,
+    label: p.name,
+    meta: p.focus[locale],
+    type: 'external' as const,
+    target: p.repoUrl,
+  })),
+  ...CONTRIBUTIONS.map((c) => ({
+    id: `pr-${c.repo}-${c.prNumber}`,
+    label: `${c.repo}#${c.prNumber}`,
+    meta: `${c.language} · ${copy.labels.merged}`,
+    type: 'external' as const,
+    target: c.url,
+  })),
+];
+---
+
+<div
+  id="cmd-palette"
+  class="palette-backdrop"
+  hidden
+  data-commands={JSON.stringify(commands)}
+  data-empty={copy.labels.paletteEmpty}
+>
+  <div class="palette-dialog" role="dialog" aria-modal="true" aria-label={copy.labels.cmdHint}>
+    <div class="palette-input-wrap">
+      <span class="palette-prefix" aria-hidden="true">&gt;</span>
+      <input
+        id="cmd-palette-input"
+        class="palette-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder={copy.labels.palettePlaceholder}
+      />
+      <span class="palette-esc">ESC</span>
+    </div>
+    <ul id="cmd-palette-list" class="palette-list" role="listbox"></ul>
+  </div>
+</div>
