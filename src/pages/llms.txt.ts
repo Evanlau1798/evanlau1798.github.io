@@ -62,7 +62,8 @@ export const GET: APIRoute = () => {
     '',
   ];
 
-  return new Response(lines.join('\n'), {
+  const body = lines.join('\n').replaceAll(' — ', ' - ').replaceAll('—', ' - ');
+  return new Response(body, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 };
