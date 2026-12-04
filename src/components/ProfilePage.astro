@@ -15,47 +15,40 @@ const copy = UI_COPY[locale];
 
 <BaseLayout locale={locale}>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <a class="brand" href={locale === 'en' ? '/' : '/zh-TW/'}>
         <img class="brand-avatar" src="/avatar.jpg" alt={SITE.name} width="26" height="26" />
         <span>{SITE.name}</span>
       </a>
 
-      <nav class="topbar-nav" aria-label="Chapter navigation">
-        <a href="#mindset">{copy.nav.mindset}</a>
-        <a href="#gpu">{copy.nav.gpu}</a>
-        <a href="#agents">{copy.nav.agents}</a>
-        <a href="#tooling">{copy.nav.tooling}</a>
-        <a href="#upstream">{copy.nav.upstream}</a>
-        <a href="#now">{copy.nav.now}</a>
-      </nav>
+      <div class="topbar-right">
+        <nav class="topbar-nav" aria-label="Primary navigation">
+          <a href="#mindset">{copy.nav.mindset}</a>
+          <a href="#work">{copy.nav.work}</a>
+          <a href="#upstream">{copy.nav.upstream}</a>
+          <a href="#contact">{copy.nav.contact}</a>
+        </nav>
 
-      <div class="topbar-controls">
-        <button
-          id="open-palette-btn"
-          class="ctrl-btn"
-          type="button"
-          aria-label={copy.labels.cmdHint}
-          title={copy.labels.cmdHint}
-        >
-          <span>Ctrl K</span>
-        </button>
-        <a class="ctrl-btn" href={copy.labels.switchLangHref} hreflang={locale === 'en' ? 'zh-Hant' : 'en'}>
-          {copy.labels.switchLang}
-        </a>
-        <button
-          id="theme-toggle-btn"
-          class="ctrl-btn"
-          type="button"
-          data-dark-label={copy.labels.themeDark}
-          data-light-label={copy.labels.themeLight}
-          aria-label="Toggle color theme"
-        >
-          <span id="theme-toggle-text">{copy.labels.themeDark}</span>
-        </button>
+        <div class="topbar-actions">
+          <a class="icon-btn" href={copy.labels.switchLangHref} hreflang={locale === 'en' ? 'zh-Hant' : 'en'}>
+            {copy.labels.switchLang}
+          </a>
+          <button
+            id="theme-toggle-btn"
+            class="icon-btn"
+            type="button"
+            data-dark-label={copy.labels.themeDark}
+            data-light-label={copy.labels.themeLight}
+            aria-label="Toggle color theme"
+          >
+            <span id="theme-toggle-text">{copy.labels.themeLight}</span>
+          </button>
+          <a class="nav-pill-cta" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </div>
       </div>
     </div>
   </header>
@@ -67,11 +60,13 @@ const copy = UI_COPY[locale];
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span class="footer-brand">
-        <img class="footer-avatar" src="/avatar.jpg" alt="" width="18" height="18" aria-hidden="true" />
-        <span>{SITE.name} ({SITE.handle}) &middot; {SITE.location[locale]}</span>
-      </span>
-      <span>{copy.labels.footerNote}</span>
+      <span>{SITE.name} &middot; {SITE.location[locale]}</span>
+      <div class="footer-links">
+        <a href={copy.labels.switchLangHref}>{copy.labels.switchLang}</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/index.md">index.md</a>
+        <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </div>
   </footer>
 
@@ -106,278 +101,168 @@ const copy = UI_COPY[locale];
     syncThemeButton();
     themeBtn?.addEventListener('click', toggleTheme);
 
-    // 2. Scroll progress bar & section reveal choreography
-    const progressEl = document.getElementById('scroll-progress');
-    const updateScrollProgress = () => {
-      if (!progressEl) return;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      progressEl.style.transform = `scaleX(${ratio})`;
-    };
-    window.addEventListener('scroll', updateScrollProgress, { passive: true });
-    updateScrollProgress();
+    // 2. Topbar scroll frost + Hero Scroll Camera + Zone 01 Pinned Scrollytelling
+    const topbar = document.getElementById('topbar');
+    const heroTrack = document.getElementById('hero-track');
+    const heroCopy = document.getElementById('hero-copy-rig');
+    const heroDossier = document.getElementById('hero-dossier-rig');
 
-    const revealTargets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-    const revealVisibleInViewport = () => {
-      const cutoff = window.innerHeight + 80;
-      for (const el of revealTargets) {
+    const mindsetTrack = document.querySelector<HTMLElement>('[data-mindset-track]');
+    const mindsetBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mindset-btn]'));
+    const mindsetPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-mindset-panel]'));
+    const mindsetVizs = Array.from(document.querySelectorAll<HTMLElement>('[data-mindset-viz]'));
+    let activeMindsetIdx = 0;
+
+    const setMindsetStep = (idx: number) => {
+      const clamped = Math.max(0, Math.min(mindsetPanels.length - 1, idx));
+      if (clamped === activeMindsetIdx && !mindsetPanels[clamped]?.hidden) return;
+      activeMindsetIdx = clamped;
+      mindsetBtns.forEach((b, i) => {
+        const active = i === clamped;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      mindsetPanels.forEach((p, i) => {
+        const active = i === clamped;
+        p.hidden = !active;
+        p.classList.toggle('is-active', active);
+      });
+      mindsetVizs.forEach((v, i) => {
+        v.hidden = i !== clamped;
+      });
+    };
+
+    mindsetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.mindsetBtn ?? 0);
+        setMindsetStep(idx);
+      });
+    });
+
+    const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
+    let rafId = 0;
+
+    const updateScrollRig = () => {
+      rafId = 0;
+      topbar?.classList.toggle('is-scrolled', window.scrollY > 24);
+
+      const isDesktop = window.innerWidth > 860 && !reducedMotion;
+
+      // Hero camera transform: headline gently recedes while tilted dossier rises and flattens
+      if (heroTrack && heroCopy && heroDossier) {
+        if (!isDesktop) {
+          heroCopy.style.opacity = '';
+          heroCopy.style.transform = '';
+          heroDossier.style.transform = '';
+        } else {
+          const rect = heroTrack.getBoundingClientRect();
+          const travel = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
+          const p = clamp01(-rect.top / travel);
+
+          const copyOpacity = 1 - p * 0.86;
+          const copyY = -p * 64;
+          const copyScale = 1 - p * 0.04;
+          heroCopy.style.opacity = copyOpacity.toFixed(3);
+          heroCopy.style.transform = `translate3d(0, ${copyY.toFixed(1)}px, 0) scale(${copyScale.toFixed(3)})`;
+
+          const cardY = (1 - p) * 52;
+          const cardRotateX = (1 - p) * 16;
+          const cardScale = 0.92 + p * 0.08;
+          heroDossier.style.transform = `translate3d(0, ${cardY.toFixed(1)}vh, 0) perspective(1100px) rotateX(${cardRotateX.toFixed(2)}deg) scale(${cardScale.toFixed(3)})`;
+        }
+      }
+
+      // Zone 01 pinned scrollytelling step index
+      if (mindsetTrack && isDesktop) {
+        const rect = mindsetTrack.getBoundingClientRect();
+        const travel = Math.max(1, mindsetTrack.offsetHeight - window.innerHeight);
+        if (rect.top <= 0 && rect.bottom >= window.innerHeight * 0.5) {
+          const p = clamp01(-rect.top / travel);
+          const idx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+          setMindsetStep(idx);
+        }
+      }
+    };
+
+    const scheduleScrollRig = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScrollRig);
+    };
+
+    window.addEventListener('scroll', scheduleScrollRig, { passive: true });
+    window.addEventListener('resize', scheduleScrollRig, { passive: true });
+    updateScrollRig();
+
+    // 3. Bulletproof section reveal
+    const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const sweepReveal = () => {
+      const cutoff = window.innerHeight + 100;
+      for (const el of revealEls) {
         if (el.classList.contains('is-visible')) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= cutoff && rect.bottom >= -80) {
+        const r = el.getBoundingClientRect();
+        if (r.top <= cutoff && r.bottom >= -100) {
           el.classList.add('is-visible');
         }
       }
     };
 
     if (reducedMotion || !('IntersectionObserver' in window)) {
-      revealTargets.forEach((el) => el.classList.add('is-visible'));
+      revealEls.forEach((el) => el.classList.add('is-visible'));
     } else {
-      const observer = new IntersectionObserver(
+      const io = new IntersectionObserver(
         (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              io.unobserve(e.target);
             }
           }
         },
-        { threshold: 0.02, rootMargin: '0px 0px 80px 0px' },
+        { threshold: 0.02, rootMargin: '0px 0px 100px 0px' },
       );
-      revealTargets.forEach((el) => observer.observe(el));
-      window.addEventListener('scroll', revealVisibleInViewport, { passive: true });
+      revealEls.forEach((el) => io.observe(el));
+      window.addEventListener('scroll', sweepReveal, { passive: true });
       window.addEventListener('hashchange', () => {
         if (window.location.hash) {
-          const target = document.querySelector<HTMLElement>(window.location.hash);
-          target?.classList.add('is-visible');
+          document.querySelector<HTMLElement>(window.location.hash)?.classList.add('is-visible');
         }
-        window.requestAnimationFrame(revealVisibleInViewport);
+        window.requestAnimationFrame(sweepReveal);
       });
-      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener('click', () => {
-          const href = anchor.getAttribute('href');
-          if (href && href.length > 1) {
-            document.querySelector<HTMLElement>(href)?.classList.add('is-visible');
-          }
-        });
-      });
-      revealVisibleInViewport();
+      sweepReveal();
     }
 
-    // 3. Hero subtle cursor spotlight & interactive topology nodes
-    const heroStage = document.querySelector<HTMLElement>('.hero-stage');
-    const heroSpotlight = document.getElementById('hero-spotlight');
-    if (heroStage && heroSpotlight && !reducedMotion) {
-      heroStage.addEventListener('pointermove', (e) => {
-        const rect = heroStage.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        heroSpotlight.style.setProperty('--mx', `${x.toFixed(1)}%`);
-        heroSpotlight.style.setProperty('--my', `${y.toFixed(1)}%`);
-      });
-    }
+    // 4. Zone 02 unified project tabs + calm PGPMint key ticker
+    const workTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-work-tab]'));
+    const workPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-work-panel]'));
+    const workVizs = Array.from(document.querySelectorAll<HTMLElement>('[data-work-viz]'));
 
-    const topoNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-topo-node]'));
-    const sigPaths = Array.from(document.querySelectorAll<SVGPathElement>('.sig-path'));
-    const topoReadout = document.getElementById('topo-readout');
-
-    const activateTopoNode = (id: string) => {
-      topoNodes.forEach((n) => {
-        const active = n.dataset.topoNode === id;
-        n.classList.toggle('is-active', active);
-        if (active && topoReadout && n.dataset.desc) {
-          topoReadout.textContent = n.dataset.desc;
-        }
-      });
-      sigPaths.forEach((p) => {
-        p.classList.toggle('is-active', p.dataset.node === id);
-      });
-    };
-
-    topoNodes.forEach((node) => {
-      const id = node.dataset.topoNode ?? '';
-      node.addEventListener('mouseenter', () => activateTopoNode(id));
-      node.addEventListener('focus', () => activateTopoNode(id));
-    });
-    activateTopoNode('gpu');
-
-    // 4. Chapter 02: PGPMint live vanity Key ID visualizer
-    const gpuViz = document.getElementById('gpu-visualizer');
-    if (gpuViz) {
-      let activeBackend = 'Vulkan';
-      let activePrefix = 'EVAN';
-      let matchRowIdx = 2;
-      const hexChars = '0123456789ABCDEF';
-
-      const backendBtns = Array.from(gpuViz.querySelectorAll<HTMLButtonElement>('[data-gpu-backend]'));
-      const prefixBtns = Array.from(gpuViz.querySelectorAll<HTMLButtonElement>('[data-gpu-prefix]'));
-      const rows = Array.from(gpuViz.querySelectorAll<HTMLElement>('[data-gpu-row]'));
-      const readout = document.getElementById('gpu-active-readout');
-
-      const randHex = (len: number) => {
-        let out = '';
-        for (let i = 0; i < len; i++) {
-          out += hexChars[Math.floor(Math.random() * 16)];
-        }
-        return out;
-      };
-
-      const renderGpuFrame = (lockHit: boolean) => {
-        if (readout) {
-          readout.textContent = `Backend: ${activeBackend} · Target: 0x${activePrefix}...`;
-        }
-        rows.forEach((row, idx) => {
-          const hexEl = row.querySelector<HTMLElement>('.row-hex');
-          const tagEl = row.querySelector<HTMLElement>('.row-tag');
-          if (!hexEl || !tagEl) return;
-          const isHit = lockHit && idx === matchRowIdx;
-          row.classList.toggle('is-match', isHit);
-          tagEl.classList.toggle('is-hit', isHit);
-          tagEl.textContent = isHit ? 'MATCH' : 'SCAN';
-
-          const tail = `${randHex(4)} ${randHex(4)} ${randHex(4)} ${randHex(4)} ${randHex(4)} ${randHex(4)} ${randHex(4)}`;
-          hexEl.replaceChildren();
-          if (isHit) {
-            const strong = document.createElement('strong');
-            strong.textContent = activePrefix;
-            hexEl.append(strong, document.createTextNode(` ${tail}`));
-          } else {
-            hexEl.textContent = `${randHex(4)} ${tail}`;
-          }
-        });
-      };
-
-      backendBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeBackend = btn.dataset.gpuBackend ?? 'Vulkan';
-          backendBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-          renderGpuFrame(true);
-        });
-      });
-
-      prefixBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activePrefix = btn.dataset.gpuPrefix ?? 'EVAN';
-          prefixBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-          matchRowIdx = (matchRowIdx + 1) % rows.length;
-          renderGpuFrame(true);
-        });
-      });
-
-      if (!reducedMotion) {
-        let tick = 0;
-        window.setInterval(() => {
-          tick += 1;
-          const phase = tick % 5;
-          if (phase === 3) {
-            matchRowIdx = (matchRowIdx + 1) % rows.length;
-            renderGpuFrame(true);
-          } else if (phase < 3) {
-            renderGpuFrame(false);
-          }
-        }, 720);
-      }
-    }
-
-    // 5. Chapter 03: Agent Infrastructure project switcher + contract flow cycler
-    const agentTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-agent-tab]'));
-    const agentPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-agent-panel]'));
-    const agentVizs = Array.from(document.querySelectorAll<HTMLElement>('[data-agent-viz]'));
-    const agentBadge = document.getElementById('agent-stage-badge');
-    let currentAgentSlug = 'union-mcp';
-    let flowStep = 0;
-
-    const highlightAgentStep = () => {
-      const activeViz = agentVizs.find((v) => v.dataset.agentViz === currentAgentSlug);
-      if (!activeViz) return;
-      const steps = Array.from(activeViz.querySelectorAll<HTMLElement>('[data-flow-step]'));
-      steps.forEach((el, idx) => {
-        el.classList.toggle('is-active', idx === flowStep);
-        el.classList.toggle('is-passed', idx < flowStep);
-      });
-    };
-
-    agentTabs.forEach((tab) => {
+    workTabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const slug = tab.dataset.agentTab ?? 'union-mcp';
-        currentAgentSlug = slug;
-        flowStep = 0;
-        agentTabs.forEach((t) => {
+        const slug = tab.dataset.workTab ?? 'pgpmint';
+        workTabs.forEach((t) => {
           const active = t === tab;
           t.classList.toggle('is-active', active);
           t.setAttribute('aria-selected', String(active));
         });
-        agentPanels.forEach((p) => {
-          p.hidden = p.dataset.agentPanel !== slug;
+        workPanels.forEach((p) => {
+          p.hidden = p.dataset.workPanel !== slug;
         });
-        agentVizs.forEach((v) => {
-          v.hidden = v.dataset.agentViz !== slug;
-        });
-        if (agentBadge) {
-          agentBadge.textContent =
-            slug === 'union-mcp' ? 'union-mcp · 22 tools' : 'codex-chatgpt-web · Enhanced';
-        }
-        highlightAgentStep();
-      });
-    });
-
-    agentVizs.forEach((viz) => {
-      const steps = Array.from(viz.querySelectorAll<HTMLElement>('[data-flow-step]'));
-      steps.forEach((el, idx) => {
-        el.addEventListener('click', () => {
-          flowStep = idx;
-          highlightAgentStep();
+        workVizs.forEach((v) => {
+          v.hidden = v.dataset.workViz !== slug;
         });
       });
     });
 
-    highlightAgentStep();
-    if (!reducedMotion) {
+    const miniGpuTail = document.getElementById('mini-gpu-tail');
+    if (miniGpuTail && !reducedMotion) {
+      const hex = '0123456789ABCDEF';
+      const chunk = () =>
+        Array.from({ length: 4 }, () => hex[Math.floor(Math.random() * 16)]).join('');
       window.setInterval(() => {
-        flowStep = (flowStep + 1) % 4;
-        highlightAgentStep();
-      }, 1750);
+        miniGpuTail.textContent = `${chunk()} ${chunk()} ${chunk()} ${chunk()}`;
+      }, 1100);
     }
 
-    // 6. Chapter 04: 3-Tab Developer Tooling Workbench
-    const toolTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tool-tab]'));
-    const toolPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-tool-panel]'));
-    const toolVizs = Array.from(document.querySelectorAll<HTMLElement>('[data-tool-viz]'));
-
-    toolTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const slug = tab.dataset.toolTab ?? 'wpf-devtools-mcp';
-        toolTabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        toolPanels.forEach((p) => {
-          p.hidden = p.dataset.toolPanel !== slug;
-        });
-        toolVizs.forEach((v) => {
-          v.hidden = v.dataset.toolViz !== slug;
-        });
-      });
-    });
-
-    // 7. Copy URL button
-    const copyBtn = document.getElementById('copy-url-btn') as HTMLButtonElement | null;
-    copyBtn?.addEventListener('click', async () => {
-      if (!copyBtn) return;
-      const fallback = copyBtn.dataset.defaultLabel ?? 'Copy URL';
-      const copied = copyBtn.dataset.copiedLabel ?? 'Copied';
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        copyBtn.textContent = copied;
-        window.setTimeout(() => {
-          copyBtn.textContent = fallback;
-        }, 1600);
-      } catch {
-        copyBtn.textContent = fallback;
-      }
-    });
-
-    // 8. Command Palette (Ctrl/Cmd + K)
+    // 5. Silent power-user Command Palette (Ctrl/Cmd + K)
     interface PaletteCommand {
       id: string;
       label: string;
@@ -389,25 +274,37 @@ const copy = UI_COPY[locale];
     const palette = document.getElementById('cmd-palette') as HTMLElement | null;
     const paletteInput = document.getElementById('cmd-palette-input') as HTMLInputElement | null;
     const paletteList = document.getElementById('cmd-palette-list') as HTMLUListElement | null;
-    const openPaletteBtn = document.getElementById('open-palette-btn') as HTMLButtonElement | null;
 
     if (palette && paletteInput && paletteList) {
       const allCommands: PaletteCommand[] = JSON.parse(palette.dataset.commands ?? '[]');
       const emptyLabel = palette.dataset.empty ?? 'No matching items.';
-      let filtered: PaletteCommand[] = allCommands;
+      let filtered = allCommands;
       let activeIndex = 0;
+
+      const closePalette = () => {
+        palette.hidden = true;
+      };
 
       const executeCommand = (cmd: PaletteCommand) => {
         closePalette();
         if (cmd.type === 'action' && cmd.target === 'toggle-theme') {
           toggleTheme();
         } else if (cmd.type === 'anchor') {
-          document.querySelector(cmd.target)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+          const target = document.querySelector<HTMLElement>(cmd.target);
+          target?.classList.add('is-visible');
+          target?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
         } else if (cmd.type === 'route') {
           window.location.href = cmd.target;
         } else if (cmd.type === 'external') {
           window.open(cmd.target, '_blank', 'noopener,noreferrer');
         }
+      };
+
+      const updateSelection = () => {
+        paletteList.querySelectorAll<HTMLLIElement>('.palette-item').forEach((el, idx) => {
+          el.setAttribute('aria-selected', String(idx === activeIndex));
+          if (idx === activeIndex) el.scrollIntoView({ block: 'nearest' });
+        });
       };
 
       const renderList = () => {
@@ -424,14 +321,11 @@ const copy = UI_COPY[locale];
           li.className = 'palette-item';
           li.setAttribute('role', 'option');
           li.setAttribute('aria-selected', String(idx === activeIndex));
-
           const labelSpan = document.createElement('span');
           labelSpan.textContent = cmd.label;
-
           const metaSpan = document.createElement('span');
           metaSpan.className = 'palette-item-meta';
           metaSpan.textContent = cmd.meta;
-
           li.append(labelSpan, metaSpan);
           li.addEventListener('mouseenter', () => {
             activeIndex = idx;
@@ -439,16 +333,6 @@ const copy = UI_COPY[locale];
           });
           li.addEventListener('click', () => executeCommand(cmd));
           paletteList.appendChild(li);
-        });
-      };
-
-      const updateSelection = () => {
-        const items = paletteList.querySelectorAll<HTMLLIElement>('.palette-item');
-        items.forEach((el, idx) => {
-          el.setAttribute('aria-selected', String(idx === activeIndex));
-          if (idx === activeIndex) {
-            el.scrollIntoView({ block: 'nearest' });
-          }
         });
       };
 
@@ -461,14 +345,8 @@ const copy = UI_COPY[locale];
         paletteInput.focus();
       };
 
-      const closePalette = () => {
-        palette.hidden = true;
-      };
-
-      openPaletteBtn?.addEventListener('click', openPalette);
-
-      palette.addEventListener('click', (event) => {
-        if (event.target === palette) closePalette();
+      palette.addEventListener('click', (e) => {
+        if (e.target === palette) closePalette();
       });
 
       paletteInput.addEventListener('input', () => {
@@ -482,27 +360,27 @@ const copy = UI_COPY[locale];
         renderList();
       });
 
-      document.addEventListener('keydown', (event) => {
-        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-          event.preventDefault();
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
           if (palette.hidden) openPalette();
           else closePalette();
           return;
         }
         if (palette.hidden) return;
-        if (event.key === 'Escape') {
-          event.preventDefault();
+        if (e.key === 'Escape') {
+          e.preventDefault();
           closePalette();
-        } else if (event.key === 'ArrowDown' && filtered.length > 0) {
-          event.preventDefault();
+        } else if (e.key === 'ArrowDown' && filtered.length > 0) {
+          e.preventDefault();
           activeIndex = (activeIndex + 1) % filtered.length;
           updateSelection();
-        } else if (event.key === 'ArrowUp' && filtered.length > 0) {
-          event.preventDefault();
+        } else if (e.key === 'ArrowUp' && filtered.length > 0) {
+          e.preventDefault();
           activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
           updateSelection();
-        } else if (event.key === 'Enter' && filtered[activeIndex]) {
-          event.preventDefault();
+        } else if (e.key === 'Enter' && filtered[activeIndex]) {
+          e.preventDefault();
           executeCommand(filtered[activeIndex]);
         }
       });

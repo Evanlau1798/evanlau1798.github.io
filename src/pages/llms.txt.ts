@@ -1,9 +1,7 @@
 import type { APIRoute } from 'astro';
 import {
   CONTRIBUTIONS,
-  CORE_STACK,
-  NOW_ITEMS,
-  PIPELINE_STEPS,
+  MINDSET_STEPS,
   PROJECTS,
   SITE,
   UI_COPY,
@@ -13,7 +11,7 @@ export const GET: APIRoute = () => {
   const lines: string[] = [
     `# ${SITE.name} (${SITE.handle})`,
     '',
-    `> ${UI_COPY.en.heroLead}`,
+    `> ${UI_COPY.en.heroSub}`,
     '',
     `- Website: ${SITE.url}`,
     `- Traditional Chinese: ${SITE.url}/zh-TW/`,
@@ -22,13 +20,11 @@ export const GET: APIRoute = () => {
     `- X: ${SITE.xUrl}`,
     `- Location: ${SITE.location.en}`,
     '',
-    '## Identity & Mindset',
+    '## Approach',
     '',
-    UI_COPY.en.mindset.summary,
+    ...MINDSET_STEPS.map((s) => `- ${s.num} ${s.title.en}: ${s.body.en}`),
     '',
-    ...PIPELINE_STEPS.map((s) => `- ${s.num} ${s.title.en}: ${s.caption.en}`),
-    '',
-    '## Selected Projects (Proof Points)',
+    '## Selected Projects (Snapshots in Practice)',
     '',
     ...PROJECTS.map((p) => {
       const extra = [
@@ -46,13 +42,9 @@ export const GET: APIRoute = () => {
       (c) => `- [${c.repo}#${c.prNumber}](${c.url}) (${c.language}, ${c.status}): ${c.summary.en}`,
     ),
     '',
-    `## Current Focus (${SITE.updatedMonth.en})`,
+    `## Now (${SITE.updatedMonth.en})`,
     '',
-    ...NOW_ITEMS.en.map((n) => `- ${n}`),
-    '',
-    '## Core Stack',
-    '',
-    CORE_STACK.join(', '),
+    UI_COPY.en.now.text,
     '',
   ];
 

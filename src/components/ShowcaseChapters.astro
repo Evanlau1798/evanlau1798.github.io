@@ -1,9 +1,7 @@
 ---
 import {
   CONTRIBUTIONS,
-  CORE_STACK,
-  NOW_ITEMS,
-  PIPELINE_STEPS,
+  MINDSET_STEPS,
   PROJECTS,
   SITE,
   UI_COPY,
@@ -16,481 +14,276 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = UI_COPY[locale];
-
-const pgpmint = PROJECTS.find((p) => p.slug === 'pgpmint')!;
-const unionMcp = PROJECTS.find((p) => p.slug === 'union-mcp')!;
-const codexWeb = PROJECTS.find((p) => p.slug === 'codex-chatgpt-web')!;
-const wpfDevtools = PROJECTS.find((p) => p.slug === 'wpf-devtools-mcp')!;
-const unityMcp = PROJECTS.find((p) => p.slug === 'unity-mcp')!;
-const nbtCli = PROJECTS.find((p) => p.slug === 'nbtexplorercli')!;
-
-const agentProjects = [unionMcp, codexWeb];
-const toolingProjects = [wpfDevtools, unityMcp, nbtCli];
 ---
 
-<!-- Chapter 01: Personal Identity & Rapid Execution Pipeline -->
-<section id="mindset" class="chapter chapter-mindset" data-reveal>
-  <div class="chapter-container">
-    <div class="mindset-top">
-      <p class="chapter-eyebrow">{copy.mindset.eyebrow}</p>
-      <h2 class="chapter-heading chapter-heading-lg">{copy.mindset.heading}</h2>
-      <p class="chapter-subtitle">{copy.mindset.summary}</p>
-    </div>
+<!-- ZONE 01: Personal Approach (Pinned Scrollytelling — 1 Step in Focus at a Time) -->
+<section id="mindset" class="mindset-track" data-mindset-track>
+  <div class="mindset-sticky">
+    <div class="zone-container mindset-split">
+      <div class="mindset-left">
+        <p class="zone-eyebrow">{copy.mindset.eyebrow}</p>
+        <h2 class="zone-display">
+          <span>{copy.mindset.line1}</span>
+          <span class="text-dim">{copy.mindset.line2}</span>
+        </h2>
 
-    <div class="pipeline-wrap">
-      <div class="pipeline-rail" aria-hidden="true">
-        <div class="pipeline-beam"></div>
-      </div>
-      <div class="pipeline-grid">
-        {
-          PIPELINE_STEPS.map((step, i) => (
-            <article class="pipeline-card" style={`--stagger: ${i * 95}ms;`}>
-              <span class="pipeline-num">{step.num}</span>
-              <h3>{step.title[locale]}</h3>
-              <p>{step.caption[locale]}</p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Chapter 02: GPU & Cross-Platform Native Performance (PGPMint) -->
-<section id="gpu" class="chapter chapter-showcase" data-reveal>
-  <div class="chapter-container showcase-grid">
-    <div class="showcase-stage">
-      <div class="stage-frame gpu-stage" id="gpu-visualizer">
-        <div class="stage-topbar">
-          <span class="mono-label">{copy.chapters.gpu.demoLabel}</span>
-          <span class="live-chip">Ed25519 · OpenPGP v4</span>
+        <div class="mindset-progress" role="tablist" aria-label="Approach steps">
+          {
+            MINDSET_STEPS.map((step, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={['step-bar-btn', idx === 0 && 'is-active']}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-mindset-btn={idx}
+              >
+                <span class="step-bar-track"><span class="step-bar-fill"></span></span>
+                <span class="step-bar-num">{step.num}</span>
+              </button>
+            ))
+          }
         </div>
 
-        <div class="gpu-controls">
-          <div class="gpu-control-group">
-            <span class="micro-label">{copy.chapters.gpu.backendLabel}</span>
-            <div class="pill-group" role="group" aria-label="GPU backend">
-              <button type="button" class="mini-pill is-active" data-gpu-backend="Vulkan" data-lanes="4">Vulkan</button>
-              <button type="button" class="mini-pill" data-gpu-backend="Metal" data-lanes="3">Metal</button>
-              <button type="button" class="mini-pill" data-gpu-backend="OpenCL" data-lanes="4">OpenCL</button>
-              <button type="button" class="mini-pill" data-gpu-backend="DirectCompute" data-lanes="4">DX12</button>
-            </div>
-          </div>
-
-          <div class="gpu-control-group">
-            <span class="micro-label">{copy.chapters.gpu.targetPrefixLabel}</span>
-            <div class="pill-group" role="group" aria-label="Key prefix">
-              <button type="button" class="mini-pill is-active" data-gpu-prefix="EVAN">EVAN</button>
-              <button type="button" class="mini-pill" data-gpu-prefix="CAFE">CAFE</button>
-              <button type="button" class="mini-pill" data-gpu-prefix="1798">1798</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="gpu-stream" aria-live="off">
-          <div class="gpu-stream-row" data-gpu-row="0">
-            <span class="row-lane">W0</span>
-            <span class="row-hex">A9F3 8C10 4E22 7B09 31D4 881A C02E 5F11</span>
-            <span class="row-tag">SCAN</span>
-          </div>
-          <div class="gpu-stream-row" data-gpu-row="1">
-            <span class="row-lane">W1</span>
-            <span class="row-hex">12C8 90F4 D41B 6A7E 9901 44F2 B7E0 3A8D</span>
-            <span class="row-tag">SCAN</span>
-          </div>
-          <div class="gpu-stream-row is-match" data-gpu-row="2">
-            <span class="row-lane">W2</span>
-            <span class="row-hex"><strong>EVAN</strong> 4F90 2C11 8B7D 0E63 91A2 D8C4 70E9</span>
-            <span class="row-tag is-hit">MATCH</span>
-          </div>
-          <div class="gpu-stream-row" data-gpu-row="3">
-            <span class="row-lane">W3</span>
-            <span class="row-hex">7E41 B205 6C89 F013 5D28 77C1 04AE 91B0</span>
-            <span class="row-tag">SCAN</span>
-          </div>
-        </div>
-
-        <div class="gpu-lanes" aria-hidden="true">
-          <div class="lane-bar"><span style="--dur: 1.9s; --del: 0s;"></span></div>
-          <div class="lane-bar"><span style="--dur: 2.3s; --del: 0.3s;"></span></div>
-          <div class="lane-bar"><span style="--dur: 1.7s; --del: 0.6s;"></span></div>
-          <div class="lane-bar"><span style="--dur: 2.1s; --del: 0.2s;"></span></div>
-        </div>
-
-        <div class="gpu-footer-strip">
-          <span class="mono-muted" id="gpu-active-readout">Backend: Vulkan · Target: 0xEVAN...</span>
-          <span class="mono-muted">WinUI 3 · SwiftUI · Avalonia</span>
+        <div class="mindset-cards">
+          {
+            MINDSET_STEPS.map((step, idx) => (
+              <article
+                class:list={['mindset-step-panel', idx === 0 && 'is-active']}
+                data-mindset-panel={idx}
+                hidden={idx !== 0}
+              >
+                <span class="mono-badge">{step.metric}</span>
+                <h3>{step.title[locale]}</h3>
+                <p>{step.body[locale]}</p>
+              </article>
+            ))
+          }
         </div>
       </div>
-    </div>
 
-    <div class="showcase-info">
-      <p class="chapter-eyebrow">{copy.chapters.gpu.eyebrow}</p>
-      <h2 class="chapter-heading">{copy.chapters.gpu.heading}</h2>
-      <p class="chapter-subtitle">{copy.chapters.gpu.subtitle}</p>
+      <div class="mindset-right">
+        <div class="mindset-canvas">
+          <!-- Step 0: Concentric Abstraction Layers Peeling Open -->
+          <div class="abstract-scene" data-mindset-viz="0">
+            <svg viewBox="0 0 420 320" width="420" height="320" aria-hidden="true">
+              <rect class="layer-rect layer-outer" x="48" y="34" width="324" height="252" rx="18" />
+              <rect class="layer-rect layer-mid" x="92" y="70" width="236" height="180" rx="14" />
+              <rect class="layer-rect layer-inner" x="138" y="106" width="144" height="108" rx="10" />
+              <circle class="core-pulse" cx="210" cy="160" r="18" />
+              <circle class="core-solid" cx="210" cy="160" r="6" />
+              <text x="64" y="58" class="svg-mono">UI / API</text>
+              <text x="108" y="94" class="svg-mono">RUNTIME</text>
+              <text x="154" y="128" class="svg-mono">OS / MEMORY</text>
+              <text x="210" y="196" text-anchor="middle" class="svg-mono-hi">ROOT CAUSE</text>
+            </svg>
+          </div>
 
-      <div class="project-callout">
-        <div class="project-callout-head">
-          <h3>{pgpmint.name}</h3>
-          <span class="kind-chip">{copy.labels.original}</span>
-        </div>
-        <ul class="bullet-list">
-          {pgpmint.highlights[locale].map((item) => <li>{item}</li>)}
-        </ul>
-        <div class="tag-row">
-          {pgpmint.stack.map((t) => <span class="tag">{t}</span>)}
-        </div>
-        <div class="action-links">
-          <a class="inline-link" href={pgpmint.repoUrl} target="_blank" rel="noopener noreferrer">
-            {copy.labels.repo}
-          </a>
-          {pgpmint.releasesUrl && (
-            <a class="inline-link" href={pgpmint.releasesUrl} target="_blank" rel="noopener noreferrer">
-              {copy.labels.releases}
-            </a>
-          )}
+          <!-- Step 1: Multi-Language Dispatch from One Spark -->
+          <div class="abstract-scene" data-mindset-viz="1" hidden>
+            <svg viewBox="0 0 420 320" width="420" height="320" aria-hidden="true">
+              <line class="track-line" x1="88" y1="160" x2="296" y2="56" />
+              <line class="track-line" x1="88" y1="160" x2="296" y2="98" />
+              <line class="track-line is-hi" x1="88" y1="160" x2="296" y2="140" />
+              <line class="track-line" x1="88" y1="160" x2="296" y2="182" />
+              <line class="track-line" x1="88" y1="160" x2="296" y2="224" />
+              <line class="track-line" x1="88" y1="160" x2="296" y2="266" />
+              <circle class="core-pulse" cx="88" cy="160" r="16" />
+              <circle class="core-solid" cx="88" cy="160" r="6" />
+              <text x="88" y="196" text-anchor="middle" class="svg-mono-hi">IDEA</text>
+              <text x="312" y="60" class="svg-mono-hi">C# / .NET</text>
+              <text x="312" y="102" class="svg-mono-hi">TypeScript</text>
+              <text x="312" y="144" class="svg-mono-hi">Python</text>
+              <text x="312" y="186" class="svg-mono">C++</text>
+              <text x="312" y="228" class="svg-mono">Rust</text>
+              <text x="312" y="270" class="svg-mono">Swift</text>
+            </svg>
+          </div>
+
+          <!-- Step 2: Deterministic Verification Gate -->
+          <div class="abstract-scene" data-mindset-viz="2" hidden>
+            <svg viewBox="0 0 420 320" width="420" height="320" aria-hidden="true">
+              <line id="verify-path" class="track-line is-hi" x1="56" y1="160" x2="364" y2="160" />
+              <circle class="verify-dot" r="4">
+                <animateMotion dur="2.6s" repeatCount="indefinite">
+                  <mpath href="#verify-path" />
+                </animateMotion>
+              </circle>
+              <rect class="gate-box" x="158" y="114" width="104" height="92" rx="12" />
+              <circle class="core-ok" cx="352" cy="160" r="7" />
+              <text x="56" y="138" class="svg-mono">HYPOTHESIS</text>
+              <text x="210" y="156" text-anchor="middle" class="svg-mono-hi">BOUNDARY</text>
+              <text x="210" y="174" text-anchor="middle" class="svg-mono">CHECK</text>
+              <text x="352" y="138" text-anchor="end" class="svg-mono-ok">VERIFIED</text>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Chapter 03: AI Agent Infrastructure (union-mcp & codex-chatgpt-web) -->
-<section id="agents" class="chapter chapter-showcase chapter-alt" data-reveal>
-  <div class="chapter-container showcase-grid showcase-grid-flip">
-    <div class="showcase-info">
-      <p class="chapter-eyebrow">{copy.chapters.agents.eyebrow}</p>
-      <h2 class="chapter-heading">{copy.chapters.agents.heading}</h2>
-      <p class="chapter-subtitle">{copy.chapters.agents.subtitle}</p>
+<!-- ZONE 02: Unified Low-Noise Project Snapshots (Single Calm Frame) -->
+<section id="work" class="zone zone-work" data-reveal>
+  <div class="zone-container">
+    <div class="zone-head-center">
+      <p class="zone-eyebrow">{copy.work.eyebrow}</p>
+      <h2 class="zone-display">
+        <span>{copy.work.line1}</span>
+        <span class="text-dim">{copy.work.line2}</span>
+      </h2>
+      <p class="zone-sub">{copy.work.sub}</p>
+    </div>
 
-      <div class="switcher-tabs" role="tablist" aria-label="Agent infrastructure projects">
+    <div class="gallery-frame">
+      <div class="gallery-tabs" role="tablist" aria-label="Selected projects">
         {
-          agentProjects.map((proj, idx) => (
+          PROJECTS.map((proj, idx) => (
             <button
               type="button"
               role="tab"
-              class:list={['switch-tab', idx === 0 && 'is-active']}
+              class:list={['gallery-tab', idx === 0 && 'is-active']}
               aria-selected={idx === 0 ? 'true' : 'false'}
-              data-agent-tab={proj.slug}
+              data-work-tab={proj.slug}
             >
-              <span>{proj.name}</span>
-              <span class="switch-tab-kind">{proj.kind === 'original' ? copy.labels.original : copy.labels.fork}</span>
+              {proj.name}
             </button>
           ))
         }
       </div>
 
-      {
-        agentProjects.map((proj, idx) => (
-          <div class="project-callout" data-agent-panel={proj.slug} hidden={idx !== 0}>
-            <p class="callout-oneliner">{proj.oneLiner[locale]}</p>
-            <ul class="bullet-list">
-              {proj.highlights[locale].map((item) => <li>{item}</li>)}
-            </ul>
-            <div class="tag-row">
-              {proj.stack.map((t) => <span class="tag">{t}</span>)}
-            </div>
-            <div class="action-links">
-              <a class="inline-link" href={proj.repoUrl} target="_blank" rel="noopener noreferrer">
-                {copy.labels.repo}
-              </a>
-              {proj.releasesUrl && (
-                <a class="inline-link" href={proj.releasesUrl} target="_blank" rel="noopener noreferrer">
-                  {copy.labels.releases}
-                </a>
-              )}
-            </div>
-          </div>
-        ))
-      }
-    </div>
-
-    <div class="showcase-stage">
-      <div class="stage-frame agent-stage" id="agent-visualizer">
-        <div class="stage-topbar">
-          <span class="mono-label">{copy.chapters.agents.gateLabel}</span>
-          <span class="live-chip" id="agent-stage-badge">union-mcp · 22 tools</span>
-        </div>
-
-        <!-- Union MCP animated contract state machine -->
-        <div class="contract-flow" data-agent-viz="union-mcp">
-          <div class="contract-step is-active" data-flow-step="0">
-            <span class="step-index">01</span>
-            <div class="step-body">
-              <strong>context.open(cwd, task)</strong>
-              <span>{locale === 'en' ? 'Bind explicit workspace scope & rule manifest' : '鎖定工作目錄範圍與必讀規範清單'}</span>
-            </div>
-            <span class="step-state">READY</span>
-          </div>
-          <div class="contract-connector" aria-hidden="true"><span></span></div>
-
-          <div class="contract-step" data-flow-step="1">
-            <span class="step-index">02</span>
-            <div class="step-body">
-              <strong>gate.verify(AGENTS.md)</strong>
-              <span>{locale === 'en' ? 'SHA-256 verified read-to-EOF before mutations' : '寫入前強制驗證文件讀取至檔尾（SHA-256）'}</span>
-            </div>
-            <span class="step-state">HASH OK</span>
-          </div>
-          <div class="contract-connector" aria-hidden="true"><span></span></div>
-
-          <div class="contract-step" data-flow-step="2">
-            <span class="step-index">03</span>
-            <div class="step-body">
-              <strong>native.exec(argv)</strong>
-              <span>{locale === 'en' ? 'Direct Windows execution without wrapper layers' : 'Windows 原生程序執行，無虛擬層包裝'}</span>
-            </div>
-            <span class="step-state">EXEC</span>
-          </div>
-          <div class="contract-connector" aria-hidden="true"><span></span></div>
-
-          <div class="contract-step" data-flow-step="3">
-            <span class="step-index">04</span>
-            <div class="step-body">
-              <strong>sqlite.receipt(operation_id)</strong>
-              <span>{locale === 'en' ? 'Durable receipt prevents silent replay after restart' : 'SQLite 持久化回執，重啟不誤重送'}</span>
-            </div>
-            <span class="step-state is-ok">COMMITTED</span>
-          </div>
-        </div>
-
-        <!-- Codex ChatGPT Web Enhanced animated lifecycle -->
-        <div class="contract-flow" data-agent-viz="codex-chatgpt-web" hidden>
-          <div class="contract-step is-active" data-flow-step="0">
-            <span class="step-index">01</span>
-            <div class="step-body">
-              <strong>session.retain()</strong>
-              <span>{locale === 'en' ? 'Preserve retained conversation state & history aliases' : '保留工作階段上下文與歷史對話對應'}</span>
-            </div>
-            <span class="step-state">BOUND</span>
-          </div>
-          <div class="contract-connector" aria-hidden="true"><span></span></div>
-
-          <div class="contract-step" data-flow-step="1">
-            <span class="step-index">02</span>
-            <div class="step-body">
-              <strong>native2.tools.bridge()</strong>
-              <span>{locale === 'en' ? 'Strict passthrough semantics for Codex & Claude clients' : '相容 Codex 與 Claude 客戶端的嚴格原生工具橋接'}</span>
-            </div>
-            <span class="step-state">BRIDGE</span>
-          </div>
-          <div class="contract-connector" aria-hidden="true"><span></span></div>
-
-          <div class="contract-step" data-flow-step="2">
-            <span class="step-index">03</span>
-            <div class="step-body">
-              <strong>lifecycle.guard(deadlines)</strong>
-              <span>{locale === 'en' ? 'Deterministic ownership cleanup on cancel or failure' : '取消或逾時時確定性回收子程序資源'}</span>
-            </div>
-            <span class="step-state">SAFE</span>
-          </div>
-          <div class="contract-connector" aria-hidden="true"><span></span></div>
-
-          <div class="contract-step" data-flow-step="3">
-            <span class="step-index">04</span>
-            <div class="step-body">
-              <strong>release.matrix(win / mac / linux)</strong>
-              <span>{locale === 'en' ? 'Synced upstream milestones with multi-OS builds' : '同步上游版本並維護三平台發行封裝'}</span>
-            </div>
-            <span class="step-state is-ok">SHIPPED</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Chapter 04: Diagnostics & Developer Tooling (3-Tab Interactive Workbench) -->
-<section id="tooling" class="chapter chapter-showcase" data-reveal>
-  <div class="chapter-container">
-    <div class="tooling-header">
-      <div>
-        <p class="chapter-eyebrow">{copy.chapters.tooling.eyebrow}</p>
-        <h2 class="chapter-heading">{copy.chapters.tooling.heading}</h2>
-        <p class="chapter-subtitle">{copy.chapters.tooling.subtitle}</p>
-      </div>
-
-      <div class="switcher-tabs switcher-tabs-inline" role="tablist" aria-label="Developer tooling projects">
-        {
-          toolingProjects.map((proj, idx) => (
-            <button
-              type="button"
-              role="tab"
-              class:list={['switch-tab', idx === 0 && 'is-active']}
-              aria-selected={idx === 0 ? 'true' : 'false'}
-              data-tool-tab={proj.slug}
-            >
-              <span>{proj.name}</span>
-            </button>
-          ))
-        }
-      </div>
-    </div>
-
-    <div class="showcase-grid">
-      <div class="showcase-stage">
-        <div class="stage-frame tooling-stage">
-          <!-- WPF Visual Tree Visualizer -->
-          <div class="tool-viz" data-tool-viz="wpf-devtools-mcp">
-            <div class="stage-topbar">
-              <span class="mono-label">WPF RUNTIME TREE · 80 MCP TOOLS</span>
-              <span class="live-chip">FAIL-CLOSED</span>
-            </div>
-            <div class="tree-viz">
-              <div class="tree-line" style="--depth: 0;">&lt;MainWindow Title="DiagnosticsHost"&gt;</div>
-              <div class="tree-line" style="--depth: 1;">&lt;DockPanel LastChildFill="True"&gt;</div>
-              <div class="tree-line is-scan" style="--depth: 2;">&lt;DataGrid ItemsSource="&#123;Binding Records&#125;" /&gt; <span class="tree-badge">BINDING OK</span></div>
-              <div class="tree-line" style="--depth: 2;">&lt;StatusBar DataContext="&#123;Binding SummaryVM&#125;" /&gt;</div>
-              <div class="tree-line" style="--depth: 1;">&lt;/DockPanel&gt;</div>
-            </div>
-            <div class="viz-kv">
-              <span><strong>tree.inspect</strong> visual + logical</span>
-              <span><strong>binding.audit</strong> live expressions</span>
-              <span><strong>e2e.transcript</strong> causal proof</span>
-            </div>
-          </div>
-
-          <!-- Unity Multi-Instance Isolation Router Visualizer -->
-          <div class="tool-viz" data-tool-viz="unity-mcp" hidden>
-            <div class="stage-topbar">
-              <span class="mono-label">MULTI-EDITOR HTTP ISOLATION</span>
-              <span class="live-chip">MAINTAINED FORK</span>
-            </div>
-            <div class="router-viz">
-              <div class="router-hub">
-                <span class="micro-label">SHARED MCP LIFETIME</span>
-                <strong>Loopback HTTP Router</strong>
-              </div>
-              <div class="router-lanes">
-                <div class="router-lane">
-                  <span class="lane-pulse"></span>
-                  <div class="router-box">
-                    <strong>Editor Instance A</strong>
-                    <span>project-alpha · :8080 · isolated state</span>
-                  </div>
-                </div>
-                <div class="router-lane">
-                  <span class="lane-pulse" style="animation-delay: 0.9s;"></span>
-                  <div class="router-box">
-                    <strong>Editor Instance B</strong>
-                    <span>project-beta · :8081 · isolated state</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="viz-kv">
-              <span><strong>deadlines</strong> bounded</span>
-              <span><strong>diagnostics</strong> paged</span>
-              <span><strong>teardown</strong> last-editor exit</span>
-            </div>
-          </div>
-
-          <!-- NBTExplorerCLI Transactional Pipeline Visualizer -->
-          <div class="tool-viz" data-tool-viz="nbtexplorercli" hidden>
-            <div class="stage-topbar">
-              <span class="mono-label">TRANSACTIONAL WORLD EDIT PIPELINE</span>
-              <span class="live-chip">JSON · LLMS.TXT</span>
-            </div>
-            <div class="nbt-viz">
-              <div class="nbt-step"><span class="nbt-dot"></span><strong>Inspect</strong><span>level.dat · .mca regions · datapacks</span></div>
-              <div class="nbt-step"><span class="nbt-dot"></span><strong>Plan</strong><span>semantic text + command safety diff</span></div>
-              <div class="nbt-step"><span class="nbt-dot"></span><strong>Backup</strong><span>external snapshot before any write</span></div>
-              <div class="nbt-step is-final"><span class="nbt-dot"></span><strong>Commit</strong><span>atomic apply or clean rollback</span></div>
-            </div>
-            <div class="viz-kv">
-              <span><strong>DataVersion</strong> 100..4774+</span>
-              <span><strong>output</strong> structured JSON</span>
-              <span><strong>safety</strong> undoable</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="showcase-info">
-        {
-          toolingProjects.map((proj, idx) => (
-            <div class="project-callout project-callout-tall" data-tool-panel={proj.slug} hidden={idx !== 0}>
-              <div class="project-callout-head">
+      <div class="gallery-stage">
+        <div class="gallery-info-col">
+          {
+            PROJECTS.map((proj, idx) => (
+              <div class="gallery-copy" data-work-panel={proj.slug} hidden={idx !== 0}>
+                <span class="mono-badge">
+                  {proj.focus[locale]} &middot; {proj.kind === 'original' ? copy.labels.original : copy.labels.fork}
+                </span>
                 <h3>{proj.name}</h3>
-                <span class="kind-chip">{proj.kind === 'original' ? copy.labels.original : copy.labels.fork}</span>
-              </div>
-              <p class="callout-oneliner">{proj.oneLiner[locale]}</p>
-              <ul class="bullet-list">
-                {proj.highlights[locale].map((item) => <li>{item}</li>)}
-              </ul>
-              <div class="tag-row">
-                {proj.stack.map((t) => <span class="tag">{t}</span>)}
-              </div>
-              <div class="action-links">
-                <a class="inline-link" href={proj.repoUrl} target="_blank" rel="noopener noreferrer">
-                  {copy.labels.repo}
-                </a>
-                {proj.siteUrl && (
-                  <a class="inline-link" href={proj.siteUrl} target="_blank" rel="noopener noreferrer">
-                    {copy.labels.docs}
+                <p class="gallery-desc">{proj.oneLiner[locale]}</p>
+                <p class="gallery-stack">{proj.stack.join(' · ')}</p>
+                <div class="gallery-links">
+                  <a class="pill-btn-solid pill-btn-sm" href={proj.repoUrl} target="_blank" rel="noopener noreferrer">
+                    {copy.labels.repo} &nearr;
                   </a>
-                )}
-                {proj.releasesUrl && (
-                  <a class="inline-link" href={proj.releasesUrl} target="_blank" rel="noopener noreferrer">
-                    {copy.labels.releases}
-                  </a>
-                )}
+                  {proj.siteUrl && (
+                    <a class="pill-btn-outline pill-btn-sm" href={proj.siteUrl} target="_blank" rel="noopener noreferrer">
+                      {copy.labels.docs} &nearr;
+                    </a>
+                  )}
+                  {proj.releasesUrl && (
+                    <a class="pill-btn-outline pill-btn-sm" href={proj.releasesUrl} target="_blank" rel="noopener noreferrer">
+                      {copy.labels.releases} &nearr;
+                    </a>
+                  )}
+                </div>
               </div>
+            ))
+          }
+        </div>
+
+        <div class="gallery-vignette-col">
+          <!-- PGPMint calm vignette -->
+          <div class="vignette" data-work-viz="pgpmint">
+            <span class="vignette-caption">OPENPGP V4 · ED25519 VANITY SEARCH</span>
+            <div class="key-lock-line" id="mini-gpu-key">
+              <strong class="key-prefix">EVAN</strong>
+              <span id="mini-gpu-tail">4F90 2C11 8B7D 0E63</span>
             </div>
-          ))
-        }
+            <div class="vignette-bar"><span class="vignette-sweep"></span></div>
+            <span class="vignette-foot">Vulkan &middot; Metal &middot; OpenCL &middot; DirectCompute</span>
+          </div>
+
+          <!-- union-mcp calm vignette -->
+          <div class="vignette" data-work-viz="union-mcp" hidden>
+            <span class="vignette-caption">NATIVE WINDOWS MCP HOST</span>
+            <div class="mini-flow">
+              <span class="mini-node">Read Gate</span>
+              <span class="mini-wire"></span>
+              <span class="mini-node is-hi">Native Exec</span>
+              <span class="mini-wire"></span>
+              <span class="mini-node is-ok">SQLite Receipt</span>
+            </div>
+            <span class="vignette-foot">SHA-256 verified docs &middot; 22 fixed tools</span>
+          </div>
+
+          <!-- codex-chatgpt-web calm vignette -->
+          <div class="vignette" data-work-viz="codex-chatgpt-web" hidden>
+            <span class="vignette-caption">ENHANCED MAINTAINED FORK</span>
+            <div class="mini-flow">
+              <span class="mini-node">Codex / Claude</span>
+              <span class="mini-wire"></span>
+              <span class="mini-node is-hi">Retained Session</span>
+            </div>
+            <span class="vignette-foot">Deterministic lifecycle &middot; Win / macOS / Linux</span>
+          </div>
+
+          <!-- wpf-devtools-mcp calm vignette -->
+          <div class="vignette" data-work-viz="wpf-devtools-mcp" hidden>
+            <span class="vignette-caption">WPF RUNTIME DIAGNOSTICS</span>
+            <div class="mini-tree">
+              <div>&lt;MainWindow&gt;</div>
+              <div class="mini-tree-indent">&lt;DockPanel&gt;</div>
+              <div class="mini-tree-hit">&lt;DataGrid ItemsSource="&#123;Binding&#125;" /&gt;</div>
+            </div>
+            <span class="vignette-foot">80 WPF-native MCP tools &middot; fail-closed</span>
+          </div>
+
+          <!-- unity-mcp calm vignette -->
+          <div class="vignette" data-work-viz="unity-mcp" hidden>
+            <span class="vignette-caption">MULTI-EDITOR ISOLATION</span>
+            <div class="mini-split-lanes">
+              <div class="mini-lane-pill">Editor A &middot; :8080 &middot; isolated</div>
+              <div class="mini-lane-pill">Editor B &middot; :8081 &middot; isolated</div>
+            </div>
+            <span class="vignette-foot">Shared HTTP lifetime &middot; bounded deadlines</span>
+          </div>
+
+          <!-- NBTExplorerCLI calm vignette -->
+          <div class="vignette" data-work-viz="nbtexplorercli" hidden>
+            <span class="vignette-caption">SAFE TRANSACTIONAL WORLD CLI</span>
+            <div class="mini-flow">
+              <span class="mini-node">Plan</span>
+              <span class="mini-wire"></span>
+              <span class="mini-node">Backup</span>
+              <span class="mini-wire"></span>
+              <span class="mini-node is-ok">Commit</span>
+            </div>
+            <span class="vignette-foot">Java Edition DataVersion 100..4774+ &middot; JSON</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Chapter 05: Upstream Open-Source Contributions with Animated Git Merge Rail -->
-<section id="upstream" class="chapter chapter-alt" data-reveal>
-  <div class="chapter-container">
-    <div class="upstream-head">
-      <p class="chapter-eyebrow">{copy.chapters.upstream.eyebrow}</p>
-      <h2 class="chapter-heading">{copy.chapters.upstream.heading}</h2>
-      <p class="chapter-subtitle">{copy.chapters.upstream.subtitle}</p>
-    </div>
-
-    <div class="merge-ledger">
-      <div class="merge-rail-col" aria-hidden="true">
-        <svg class="merge-rail-svg" viewBox="0 0 44 360" preserveAspectRatio="none">
-          <line class="rail-trunk" x1="12" y1="0" x2="12" y2="360" />
-          <path class="rail-branch" style="--b-delay: 0ms;" d="M 38 45 C 24 45, 22 45, 12 45" />
-          <path class="rail-branch" style="--b-delay: 140ms;" d="M 38 135 C 24 135, 22 135, 12 135" />
-          <path class="rail-branch" style="--b-delay: 280ms;" d="M 38 225 C 24 225, 22 225, 12 225" />
-          <path class="rail-branch" style="--b-delay: 420ms;" d="M 38 315 C 24 315, 22 315, 12 315" />
-          <circle class="rail-dot" cx="12" cy="45" r="4.5" />
-          <circle class="rail-dot" cx="12" cy="135" r="4.5" />
-          <circle class="rail-dot" cx="12" cy="225" r="4.5" />
-          <circle class="rail-dot" cx="12" cy="315" r="4.5" />
-        </svg>
+<!-- ZONE 03: Upstream Open Source (Polarity-Inverted Sheet + Bare 2x2 Hairline Grid) -->
+<section id="upstream" class="zone-inverted-wrap" data-reveal>
+  <div class="inverted-sheet">
+    <div class="zone-container">
+      <div class="inverted-head">
+        <p class="zone-eyebrow inverted-eyebrow">{copy.upstream.eyebrow}</p>
+        <h2 class="zone-display">
+          <span>{copy.upstream.line1}</span>
+          <span class="inverted-dim">{copy.upstream.line2}</span>
+        </h2>
+        <p class="inverted-sub">{copy.upstream.sub}</p>
       </div>
 
-      <div class="merge-cards">
+      <div class="hairline-grid">
         {
-          CONTRIBUTIONS.map((item, i) => (
-            <a
-              class="merge-card"
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={`--stagger: ${i * 90}ms;`}
-            >
-              <div class="merge-card-top">
-                <span class="contrib-ref">
-                  {item.repo}#{item.prNumber}
+          CONTRIBUTIONS.map((item) => (
+            <a class="hairline-cell" href={item.url} target="_blank" rel="noopener noreferrer">
+              <div class="hairline-cell-top">
+                <span class="hairline-badge">
+                  {item.language} &middot; {copy.labels.merged}
                 </span>
-                <span class="contrib-badges">
-                  <span class="lang-pill">{item.language}</span>
-                  <span class="merged-pill">
-                    <span class="merged-dot" aria-hidden="true"></span>
-                    {copy.labels.merged}
-                  </span>
-                </span>
+                <span class="hairline-arrow" aria-hidden="true">&nearr;</span>
               </div>
-              <p class="merge-card-summary">{item.summary[locale]}</p>
+              <h3>
+                {item.repo}#{item.prNumber}
+              </h3>
+              <p>{item.summary[locale]}</p>
             </a>
           ))
         }
@@ -499,59 +292,28 @@ const toolingProjects = [wpfDevtools, unityMcp, nbtCli];
   </div>
 </section>
 
-<!-- Chapter 06: Now & Connect -->
-<section id="now" class="chapter chapter-now" data-reveal>
-  <div class="chapter-container">
-    <div class="now-grid">
-      <div class="now-panel">
-        <div class="now-panel-head">
-          <p class="chapter-eyebrow">{copy.chapters.now.eyebrow}</p>
-          <span class="now-date-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            {SITE.updatedMonth[locale]}
-          </span>
-        </div>
-        <h2 class="chapter-heading">{copy.chapters.now.heading}</h2>
-        <ul class="now-list">
-          {NOW_ITEMS[locale].map((line) => <li>{line}</li>)}
-        </ul>
-      </div>
+<!-- ZONE 04: Calm Closing Band (Now + Identity Signature) -->
+<section id="contact" class="zone zone-closing" data-reveal>
+  <div class="zone-container closing-inner">
+    <div class="now-strip">
+      <span class="now-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>{copy.now.label}</span>
+      </span>
+      <p>{copy.now.text}</p>
+    </div>
 
-      <div class="connect-panel">
-        <span class="mono-label">ELSEWHERE &amp; MACHINE INTERFACES</span>
-        <div class="connect-links">
-          <a class="connect-tile" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
-            <strong>GitHub</strong>
-            <span>{SITE.handle}</span>
-          </a>
-          <a class="connect-tile" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
-            <strong>X</strong>
-            <span>{SITE.xHandle}</span>
-          </a>
-          <a class="connect-tile" href="/llms.txt">
-            <strong>llms.txt</strong>
-            <span>Agent summary</span>
-          </a>
-          <a class="connect-tile" href="/index.md">
-            <strong>index.md</strong>
-            <span>Plain Markdown</span>
-          </a>
-        </div>
-
-        <div class="connect-bottom">
-          <button
-            id="copy-url-btn"
-            class="ctrl-btn"
-            type="button"
-            data-default-label={copy.labels.copyUrl}
-            data-copied-label={copy.labels.copied}
-          >
-            {copy.labels.copyUrl}
-          </button>
-          <span class="mono-muted">{SITE.location[locale]}</span>
-        </div>
-
-        <p class="stack-strip">{CORE_STACK.join(' · ')}</p>
+    <div class="closing-signature">
+      <img class="closing-avatar" src="/avatar.jpg" alt={SITE.name} width="56" height="56" />
+      <h2 class="closing-wordmark">{SITE.name}</h2>
+      <div class="closing-actions">
+        <a class="pill-btn-solid" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+          GitHub ({SITE.handle})
+        </a>
+        <a class="pill-btn-outline" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
+          X ({SITE.xHandle})
+        </a>
+        <a class="pill-btn-outline" href="/llms.txt">/llms.txt</a>
       </div>
     </div>
   </div>
