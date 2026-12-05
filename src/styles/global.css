@@ -747,7 +747,7 @@ a {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--text);
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .preview-body {
@@ -998,7 +998,7 @@ a {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 540px) {
   .q-line {
     display: none;
   }

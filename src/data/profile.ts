@@ -266,7 +266,7 @@ export const PROJECTS: ProjectEntry[] = [
     tag: { en: 'Maintained Fork', 'zh-TW': '個人維護 Fork' },
     story: {
       en: 'A maintained fork of CoplayDev/unity-mcp built after hitting state leaks across multiple Unity editors sharing one HTTP host. It hardens per-request instance isolation, shared server lifetime, deadlines, and paged test diagnostics.',
-      'zh-TW': '在多個 Unity 編輯器共用同一 HTTP 伺服器時踩到狀態互相干擾而維護的分枝，強化既有多實例路由的 per-request 實例隔離、共享生命週期、有界逾時與大型測試診斷分頁。',
+      'zh-TW': '基於 CoplayDev/unity-mcp，在多個 Unity 編輯器共用同一 HTTP 伺服器時踩到狀態互相干擾而維護的分枝，強化既有多實例路由的 per-request 實例隔離、共享生命週期、有界逾時與大型測試診斷分頁。',
     },
     stack: ['C#', 'Python', 'Unity', 'MCP'],
     repoUrl: 'https://github.com/Evanlau1798/unity-mcp',
