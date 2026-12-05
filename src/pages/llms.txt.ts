@@ -1,7 +1,8 @@
 import type { APIRoute } from 'astro';
 import {
+  ABOUT_NOTES,
   CONTRIBUTIONS,
-  MINDSET_STEPS,
+  CORE_STACK,
   PROJECTS,
   SITE,
   UI_COPY,
@@ -11,7 +12,7 @@ export const GET: APIRoute = () => {
   const lines: string[] = [
     `# ${SITE.name} (${SITE.handle})`,
     '',
-    `> ${UI_COPY.en.heroSub}`,
+    `> ${UI_COPY.en.hero.bio}`,
     '',
     `- Website: ${SITE.url}`,
     `- Traditional Chinese: ${SITE.url}/zh-TW/`,
@@ -20,11 +21,15 @@ export const GET: APIRoute = () => {
     `- X: ${SITE.xUrl}`,
     `- Location: ${SITE.location.en}`,
     '',
-    '## Approach',
+    `## Now (${SITE.updatedMonth.en})`,
     '',
-    ...MINDSET_STEPS.map((s) => `- ${s.num} ${s.title.en}: ${s.body.en}`),
+    UI_COPY.en.now.text,
     '',
-    '## Selected Projects (Snapshots in Practice)',
+    '## About',
+    '',
+    ...ABOUT_NOTES.map((n) => `- ${n.label.en}: ${n.body.en}`),
+    '',
+    "## Things I've Built (Recent Snapshots)",
     '',
     ...PROJECTS.map((p) => {
       const extra = [
@@ -33,18 +38,18 @@ export const GET: APIRoute = () => {
       ]
         .filter(Boolean)
         .join(' | ');
-      return `- [${p.name}](${p.repoUrl}) - ${p.oneLiner.en} (${extra})`;
+      return `- [${p.name}](${p.repoUrl}) - ${p.story.en} (${extra})`;
     }),
     '',
-    '## Merged Upstream Contributions',
+    '## Upstream Patches (Merged)',
     '',
     ...CONTRIBUTIONS.map(
       (c) => `- [${c.repo}#${c.prNumber}](${c.url}) (${c.language}, ${c.status}): ${c.summary.en}`,
     ),
     '',
-    `## Now (${SITE.updatedMonth.en})`,
+    '## Languages & Tools',
     '',
-    UI_COPY.en.now.text,
+    CORE_STACK.join(', '),
     '',
   ];
 

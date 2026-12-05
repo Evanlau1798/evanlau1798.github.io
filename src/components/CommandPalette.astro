@@ -17,10 +17,9 @@ interface PaletteCommand {
 }
 
 const commands: PaletteCommand[] = [
-  { id: 'sec-mindset', label: copy.nav.mindset, meta: '#mindset', type: 'anchor', target: '#mindset' },
+  { id: 'sec-about', label: copy.nav.about, meta: '#about', type: 'anchor', target: '#about' },
   { id: 'sec-work', label: copy.nav.work, meta: '#work', type: 'anchor', target: '#work' },
   { id: 'sec-upstream', label: copy.nav.upstream, meta: '#upstream', type: 'anchor', target: '#upstream' },
-  { id: 'sec-contact', label: copy.nav.contact, meta: '#contact', type: 'anchor', target: '#contact' },
   { id: 'act-theme', label: `${copy.labels.themeDark} / ${copy.labels.themeLight}`, meta: 'theme', type: 'action', target: 'toggle-theme' },
   { id: 'act-lang', label: copy.labels.switchLang, meta: copy.labels.switchLangHref, type: 'route', target: copy.labels.switchLangHref },
   { id: 'ext-gh', label: `GitHub (${SITE.handle})`, meta: 'github.com', type: 'external', target: SITE.githubUrl },
@@ -30,7 +29,7 @@ const commands: PaletteCommand[] = [
   ...PROJECTS.map((p) => ({
     id: `proj-${p.slug}`,
     label: p.name,
-    meta: p.focus[locale],
+    meta: p.tag[locale],
     type: 'external' as const,
     target: p.repoUrl,
   })),

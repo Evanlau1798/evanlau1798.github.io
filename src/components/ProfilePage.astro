@@ -19,25 +19,24 @@ const copy = UI_COPY[locale];
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <a class="brand" href={locale === 'en' ? '/' : '/zh-TW/'}>
-        <img class="brand-avatar" src="/avatar.jpg" alt={SITE.name} width="26" height="26" />
+        <img class="brand-avatar" src="/avatar.jpg" alt={SITE.name} width="24" height="24" />
         <span>{SITE.name}</span>
       </a>
 
       <div class="topbar-right">
         <nav class="topbar-nav" aria-label="Primary navigation">
-          <a href="#mindset">{copy.nav.mindset}</a>
+          <a href="#about">{copy.nav.about}</a>
           <a href="#work">{copy.nav.work}</a>
           <a href="#upstream">{copy.nav.upstream}</a>
-          <a href="#contact">{copy.nav.contact}</a>
         </nav>
 
         <div class="topbar-actions">
-          <a class="icon-btn" href={copy.labels.switchLangHref} hreflang={locale === 'en' ? 'zh-Hant' : 'en'}>
+          <a class="quiet-btn" href={copy.labels.switchLangHref} hreflang={locale === 'en' ? 'zh-Hant' : 'en'}>
             {copy.labels.switchLang}
           </a>
           <button
             id="theme-toggle-btn"
-            class="icon-btn"
+            class="quiet-btn"
             type="button"
             data-dark-label={copy.labels.themeDark}
             data-light-label={copy.labels.themeLight}
@@ -45,9 +44,6 @@ const copy = UI_COPY[locale];
           >
             <span id="theme-toggle-text">{copy.labels.themeLight}</span>
           </button>
-          <a class="nav-pill-cta" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
         </div>
       </div>
     </div>
@@ -60,7 +56,7 @@ const copy = UI_COPY[locale];
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>{SITE.name} &middot; {SITE.location[locale]}</span>
+      <span>{SITE.name} ({SITE.handle}) &middot; {SITE.location[locale]}</span>
       <div class="footer-links">
         <a href={copy.labels.switchLangHref}>{copy.labels.switchLang}</a>
         <a href="/llms.txt">llms.txt</a>
@@ -101,98 +97,33 @@ const copy = UI_COPY[locale];
     syncThemeButton();
     themeBtn?.addEventListener('click', toggleTheme);
 
-    // 2. Topbar scroll frost + Hero Scroll Camera + Zone 01 Pinned Scrollytelling
+    // 2. Live Taipei time in Hero portrait metadata
+    const clockEl = document.getElementById('taipei-clock');
+    const updateClock = () => {
+      if (!clockEl) return;
+      try {
+        const formatted = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Taipei',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date());
+        clockEl.textContent = `${formatted} UTC+8`;
+      } catch {
+        clockEl.textContent = 'UTC+8';
+      }
+    };
+    updateClock();
+    window.setInterval(updateClock, 30000);
+
+    // 3. Topbar frost on scroll + subtle reveal choreography
     const topbar = document.getElementById('topbar');
-    const heroTrack = document.getElementById('hero-track');
-    const heroCopy = document.getElementById('hero-copy-rig');
-    const heroDossier = document.getElementById('hero-dossier-rig');
-
-    const mindsetTrack = document.querySelector<HTMLElement>('[data-mindset-track]');
-    const mindsetBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-mindset-btn]'));
-    const mindsetPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-mindset-panel]'));
-    const mindsetVizs = Array.from(document.querySelectorAll<HTMLElement>('[data-mindset-viz]'));
-    let activeMindsetIdx = 0;
-
-    const setMindsetStep = (idx: number) => {
-      const clamped = Math.max(0, Math.min(mindsetPanels.length - 1, idx));
-      if (clamped === activeMindsetIdx && !mindsetPanels[clamped]?.hidden) return;
-      activeMindsetIdx = clamped;
-      mindsetBtns.forEach((b, i) => {
-        const active = i === clamped;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-      });
-      mindsetPanels.forEach((p, i) => {
-        const active = i === clamped;
-        p.hidden = !active;
-        p.classList.toggle('is-active', active);
-      });
-      mindsetVizs.forEach((v, i) => {
-        v.hidden = i !== clamped;
-      });
+    const syncTopbar = () => {
+      topbar?.classList.toggle('is-scrolled', window.scrollY > 20);
     };
+    window.addEventListener('scroll', syncTopbar, { passive: true });
+    syncTopbar();
 
-    mindsetBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.mindsetBtn ?? 0);
-        setMindsetStep(idx);
-      });
-    });
-
-    const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-    let rafId = 0;
-
-    const updateScrollRig = () => {
-      rafId = 0;
-      topbar?.classList.toggle('is-scrolled', window.scrollY > 24);
-
-      const isDesktop = window.innerWidth > 860 && !reducedMotion;
-
-      // Hero camera transform: headline gently recedes while tilted dossier rises and flattens
-      if (heroTrack && heroCopy && heroDossier) {
-        if (!isDesktop) {
-          heroCopy.style.opacity = '';
-          heroCopy.style.transform = '';
-          heroDossier.style.transform = '';
-        } else {
-          const rect = heroTrack.getBoundingClientRect();
-          const travel = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
-          const p = clamp01(-rect.top / travel);
-
-          const copyOpacity = 1 - p * 0.86;
-          const copyY = -p * 64;
-          const copyScale = 1 - p * 0.04;
-          heroCopy.style.opacity = copyOpacity.toFixed(3);
-          heroCopy.style.transform = `translate3d(0, ${copyY.toFixed(1)}px, 0) scale(${copyScale.toFixed(3)})`;
-
-          const cardY = (1 - p) * 52;
-          const cardRotateX = (1 - p) * 16;
-          const cardScale = 0.92 + p * 0.08;
-          heroDossier.style.transform = `translate3d(0, ${cardY.toFixed(1)}vh, 0) perspective(1100px) rotateX(${cardRotateX.toFixed(2)}deg) scale(${cardScale.toFixed(3)})`;
-        }
-      }
-
-      // Zone 01 pinned scrollytelling step index
-      if (mindsetTrack && isDesktop) {
-        const rect = mindsetTrack.getBoundingClientRect();
-        const travel = Math.max(1, mindsetTrack.offsetHeight - window.innerHeight);
-        if (rect.top <= 0 && rect.bottom >= window.innerHeight * 0.5) {
-          const p = clamp01(-rect.top / travel);
-          const idx = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
-          setMindsetStep(idx);
-        }
-      }
-    };
-
-    const scheduleScrollRig = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateScrollRig);
-    };
-
-    window.addEventListener('scroll', scheduleScrollRig, { passive: true });
-    window.addEventListener('resize', scheduleScrollRig, { passive: true });
-    updateScrollRig();
-
-    // 3. Bulletproof section reveal
     const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     const sweepReveal = () => {
       const cutoff = window.innerHeight + 100;
@@ -230,36 +161,44 @@ const copy = UI_COPY[locale];
       sweepReveal();
     }
 
-    // 4. Zone 02 unified project tabs + calm PGPMint key ticker
-    const workTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-work-tab]'));
-    const workPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-work-panel]'));
-    const workVizs = Array.from(document.querySelectorAll<HTMLElement>('[data-work-viz]'));
+    // 4. Interactive Studio Index (hover + click preview switcher)
+    const indexItems = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-index-item]'));
+    const indexPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-index-panel]'));
+    const indexVizs = Array.from(document.querySelectorAll<HTMLElement>('[data-index-viz]'));
 
-    workTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const slug = tab.dataset.workTab ?? 'pgpmint';
-        workTabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', String(active));
-        });
-        workPanels.forEach((p) => {
-          p.hidden = p.dataset.workPanel !== slug;
-        });
-        workVizs.forEach((v) => {
-          v.hidden = v.dataset.workViz !== slug;
-        });
+    const selectIndexItem = (slug: string) => {
+      indexItems.forEach((btn) => {
+        const active = btn.dataset.indexItem === slug;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+      indexPanels.forEach((p) => {
+        p.hidden = p.dataset.indexPanel !== slug;
+      });
+      indexVizs.forEach((v) => {
+        v.hidden = v.dataset.indexViz !== slug;
+      });
+    };
+
+    indexItems.forEach((btn) => {
+      const slug = btn.dataset.indexItem ?? 'pgpmint';
+      btn.addEventListener('click', () => selectIndexItem(slug));
+      btn.addEventListener('mouseenter', () => {
+        if (window.matchMedia('(hover: hover)').matches) {
+          selectIndexItem(slug);
+        }
       });
     });
 
-    const miniGpuTail = document.getElementById('mini-gpu-tail');
-    if (miniGpuTail && !reducedMotion) {
+    // Subtle PGPMint key stream ticker
+    const gpuTail = document.getElementById('studio-gpu-tail');
+    if (gpuTail && !reducedMotion) {
       const hex = '0123456789ABCDEF';
       const chunk = () =>
         Array.from({ length: 4 }, () => hex[Math.floor(Math.random() * 16)]).join('');
       window.setInterval(() => {
-        miniGpuTail.textContent = `${chunk()} ${chunk()} ${chunk()} ${chunk()}`;
-      }, 1100);
+        gpuTail.textContent = `${chunk()} ${chunk()} ${chunk()} ${chunk()}`;
+      }, 1250);
     }
 
     // 5. Silent power-user Command Palette (Ctrl/Cmd + K)

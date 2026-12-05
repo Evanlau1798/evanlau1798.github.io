@@ -5,19 +5,17 @@ export interface LocalizedText {
   'zh-TW': string;
 }
 
-export interface MindsetStep {
-  num: string;
-  title: LocalizedText;
+export interface AboutNote {
+  label: LocalizedText;
   body: LocalizedText;
-  metric: string;
 }
 
-export interface ProjectProofPoint {
+export interface ProjectEntry {
   slug: string;
   name: string;
   kind: 'original' | 'fork';
-  focus: LocalizedText;
-  oneLiner: LocalizedText;
+  tag: LocalizedText;
+  story: LocalizedText;
   stack: string[];
   repoUrl: string;
   siteUrl?: string;
@@ -53,54 +51,47 @@ export const SITE = {
 
 export const UI_COPY = {
   en: {
-    metaTitle: 'Evan Lau — Systems & Developer Tooling',
+    metaTitle: 'Evan Lau',
     metaDescription:
-      'Evan Lau (@Evanlau1798) — Systems-oriented software developer and open-source contributor in Taiwan.',
-    heroPill: 'Evan Lau · Taiwan',
-    heroLine1: 'Dig underneath.',
-    heroLine2: 'Build real tools.',
-    heroSub: 'Systems-oriented developer & open-source contributor turning curiosity and friction into fast software.',
-    heroPrimary: 'About me',
-    heroSecondary: 'GitHub',
-    heroSpec: 'C# / .NET · TypeScript · Python · C++ · Rust · Swift',
-    dossierTitle: 'evanlau1798.com / dossier',
-    dossierRows: [
-      { k: 'IDENTITY', v: 'Independent systems & tooling developer' },
-      { k: 'APPROACH', v: 'Research constraints first, verify behavior empirically' },
-      { k: 'FOCUS', v: 'AI agent hosts, runtime diagnostics, GPU & native apps' },
-      { k: 'OPEN SOURCE', v: 'Original tools, maintained forks, merged upstream fixes' },
-    ],
+      'Evan Lau (@Evanlau1798) — Independent software developer in Taiwan exploring systems, developer tools, AI agent hosts, and open source.',
     nav: {
-      mindset: 'Approach',
+      about: 'About',
       work: 'Work',
       upstream: 'Upstream',
-      contact: 'Connect',
     },
-    mindset: {
-      eyebrow: '01 — APPROACH',
-      line1: 'Driven by curiosity,',
-      line2: 'never locked to one stack.',
-    },
-    work: {
-      eyebrow: '02 — IN PRACTICE',
-      line1: 'Snapshots of ideas,',
-      line2: 'not fixed boundaries.',
-      sub: 'Ideas evolve fast. Here are six recent tools built from real friction.',
-    },
-    upstream: {
-      eyebrow: '03 — UPSTREAM',
-      line1: 'Fix the root cause.',
-      line2: 'Send it upstream.',
-      sub: 'Verified patches merged directly into external open-source projects.',
+    hero: {
+      greeting: "Hi, I'm",
+      name: 'Evan Lau.',
+      bio: 'An independent developer in Taiwan. Most of what I build starts from a sudden curiosity or an annoying snag — I like digging down to see how things actually work and turning that into practical tools.',
+      scrollHint: 'Scroll',
     },
     now: {
-      label: 'NOW · DEC 2026',
-      text: 'Focusing on local-first AI agent hosts, heterogeneous GPU & native desktop performance, and root-cause upstream contributions.',
+      eyebrow: 'ON MY DESK · DEC 2026',
+      text: 'Lately I have been spending time on native local AI agent hosts, heterogeneous GPU & cross-platform desktop performance, and sending root-cause fixes upstream when something breaks beneath me.',
+    },
+    about: {
+      eyebrow: 'ABOUT',
+      pullQuoteLead: 'I rarely stay inside one stack —',
+      pullQuoteDim: 'I just follow the problem.',
+      stackPrefix: 'Tools & languages I reach for:',
+    },
+    work: {
+      eyebrow: "THINGS I'VE BUILT",
+      heading: 'Recent snapshots',
+      sub: 'Ideas come together quickly once a question clicks. Hover or click any item to look closer.',
+    },
+    upstream: {
+      eyebrow: 'UPSTREAM',
+      heading: 'Patches sent back',
+      sub: 'When an open-source tool hits a snag underneath, I like tracing the root cause and contributing the fix back.',
+    },
+    closing: {
+      note: 'If you want to talk systems, developer tools, or an interesting idea, feel free to reach out on GitHub or X.',
     },
     labels: {
       original: 'Original',
-      fork: 'Maintained Fork',
-      repo: 'Repository',
+      fork: 'Fork',
+      repo: 'GitHub',
       docs: 'Docs',
       releases: 'Releases',
       merged: 'Merged',
@@ -110,57 +101,50 @@ export const UI_COPY = {
       themeLight: 'Light',
       palettePlaceholder: 'Jump to section, project, or action...',
       paletteEmpty: 'No matching items.',
-      footerRight: 'Static Astro · Human & Agent Ready',
     },
   },
   'zh-TW': {
-    metaTitle: 'Evan Lau — 系統工程與開發者工具',
-    metaDescription: 'Evan Lau（@Evanlau1798）— 來自台灣的系統導向軟體開發者與開源貢獻者。',
-    heroPill: 'Evan Lau · Taiwan',
-    heroLine1: '深入底層，',
-    heroLine2: '把想法做成工具。',
-    heroSub: '來自台灣的系統導向開發者與開源貢獻者，順著好奇心與真實痛點跨語言打造務實軟體。',
-    heroPrimary: '認識我',
-    heroSecondary: 'GitHub',
-    heroSpec: 'C# / .NET · TypeScript · Python · C++ · Rust · Swift',
-    dossierTitle: 'evanlau1798.com / 個人側寫',
-    dossierRows: [
-      { k: '定位', v: '系統導向軟體開發者與開源貢獻者' },
-      { k: '方法', v: '先拆解底層限制，再以真實行為驗證假設' },
-      { k: '重心', v: '本機 AI Agent 設施、執行期診斷、GPU 與跨平台原生' },
-      { k: '開源', v: '自有工具、深度維護 Fork 與已合併上游修正' },
-    ],
+    metaTitle: 'Evan Lau',
+    metaDescription:
+      'Evan Lau（@Evanlau1798）— 在台灣寫程式的獨立開發者，喜歡深入系統底層並把靈感與真實痛點做成順手的工具。',
     nav: {
-      mindset: '思維',
-      work: '切片',
+      about: '關於',
+      work: '作品',
       upstream: '上游',
-      contact: '聯絡',
     },
-    mindset: {
-      eyebrow: '01 — 思考與實作',
-      line1: '由好奇心驅動，',
-      line2: '不鎖死在單一技術棧。',
-    },
-    work: {
-      eyebrow: '02 — 實踐切片',
-      line1: '想法落地的切片，',
-      line2: '而不是我的邊界。',
-      sub: '靈感會快速演進；這裡挑出六個由真實問題催生的近期工具。',
-    },
-    upstream: {
-      eyebrow: '03 — 上游貢獻',
-      line1: '找到根因，',
-      line2: '直接回饋上游。',
-      sub: '已實際合併至外部開源專案的系統與穩定度修正。',
+    hero: {
+      greeting: '你好，我是',
+      name: 'Evan Lau。',
+      bio: '在台灣寫程式的獨立開發者。多數作品都起於一時冒出來的念頭，或日常裡卡手的小問題——我喜歡順著它一路挖進底層，最後做出真的順手的工具。',
+      scrollHint: '往下閱讀',
     },
     now: {
-      label: 'NOW · 2026.12',
-      text: '目前聚焦於原生本機 AI Agent 執行基礎設施、異質 GPU 與跨平台桌面效能，以及聚焦的上游系統貢獻。',
+      eyebrow: '最近在忙的事 · 2026.12',
+      text: '這陣子主要在打磨本機原生 AI Agent 工具層、研究跨平台 GPU 與桌面軟體效能，也在使用開源工具遇到底層問題時順手把修正送回上游。',
+    },
+    about: {
+      eyebrow: '關於我',
+      pullQuoteLead: '比起把自己固定在某個領域，',
+      pullQuoteDim: '我更常跟著問題本身走。',
+      stackPrefix: '平常順手會用到的技術：',
+    },
+    work: {
+      eyebrow: '做過的一些東西',
+      heading: '近期的幾個切片',
+      sub: '很多想法一旦對了就會迅速成形。滑過或點擊左邊任何一項，可以看看當初為什麼做它。',
+    },
+    upstream: {
+      eyebrow: '上游修正',
+      heading: '順手修過的外部專案',
+      sub: '平常使用別人的開源軟體時若撞到底層限制，能修的話就盡量整理乾淨送回上游。',
+    },
+    closing: {
+      note: '如果你想聊聊系統底層、開發工具，或任何有趣的點子，歡迎在 GitHub 或 X 找到我。',
     },
     labels: {
-      original: '自有專案',
+      original: '自有',
       fork: '維護 Fork',
-      repo: '原始碼',
+      repo: 'GitHub',
       docs: '文件',
       releases: '發行版',
       merged: '已合併',
@@ -170,61 +154,45 @@ export const UI_COPY = {
       themeLight: '淺色',
       palettePlaceholder: '搜尋章節、專案或快捷操作...',
       paletteEmpty: '找不到相符項目。',
-      footerRight: '純靜態建置 · 支援人類與 AI Agent',
     },
   },
 } as const;
 
-export const MINDSET_STEPS: MindsetStep[] = [
+export const ABOUT_NOTES: AboutNote[] = [
   {
-    num: '01 / 03',
-    title: {
-      en: 'Open the hood before patching',
-      'zh-TW': '先打開底層，不急著修表面',
-    },
+    label: { en: 'How things start', 'zh-TW': '關於靈感' },
     body: {
-      en: 'When a runtime hides its state or hits a performance wall, I trace memory bounds, protocols, and OS behavior first.',
-      'zh-TW': '遇到黑盒執行期、相容性障礙或效能瓶頸時，先看清記憶體界線、協定與作業系統的真實限制。',
+      en: 'Many of my projects begin as quick experiments sparked by an immediate itch — some grow into cross-platform desktop apps, while others exist simply to answer a sharp technical question.',
+      'zh-TW': '很多專案都是一時起念、迅速動手做出來的；有些最後長成了跨平台桌面軟體，有些單純是為了解開當下卡住我的某個底層疑惑。',
     },
-    metric: 'LAYER 0 · ROOT CAUSE',
   },
   {
-    num: '02 / 03',
-    title: {
-      en: 'Follow the problem across stacks',
-      'zh-TW': '想法對了，就跨語言快速落地',
-    },
+    label: { en: 'No framework dogma', 'zh-TW': '不拘泥工具' },
     body: {
-      en: 'Projects move quickly once a hypothesis clicks — C#, TypeScript, Python, Swift, C++, or Rust, whichever layer fits best.',
-      'zh-TW': '只要假設成立便迅速實作；不拘泥固定框架，哪個語言與原生平台最適合問題層級就用哪個。',
+      en: 'I do not tie myself to one language or ecosystem. Whether the problem lives in C#, TypeScript, Python, Swift, C++, or Rust, I prefer dropping straight to whichever layer fits cleanly.',
+      'zh-TW': '我不太把自己綁在特定語言或框架裡。不管是 C#、TypeScript、Python、Swift、C++ 或 Rust，哪一層離問題最近就往哪一層寫。',
     },
-    metric: '6 LANGUAGES · MULTI-OS',
   },
   {
-    num: '03 / 03',
-    title: {
-      en: 'Prove behavior, ship usable software',
-      'zh-TW': '用真實行為驗收，交付可用工具',
-    },
+    label: { en: 'Verifiable & usable', 'zh-TW': '在意真實結果' },
     body: {
-      en: 'Keep trust boundaries deterministic, stay honest about unknowns, and package work cleanly so others can actually run it.',
-      'zh-TW': '把信任邊界交給確定性邏輯，坦承未驗證處，同時顧好安裝、原生介面與上游回饋。',
+      en: 'I care about knowing whether something actually works rather than assuming it does — keeping trust boundaries explicit, documenting unknowns honestly, and packaging tools others can actually install.',
+      'zh-TW': '比起聽起來很厲害，我更在意東西是不是真的跑得對、邊界清不清楚，也喜歡把好用的工具整理到別人下載就能直接用。',
     },
-    metric: 'EMPIRICAL · DETERMINISTIC',
   },
 ];
 
-export const PROJECTS: ProjectProofPoint[] = [
+export const PROJECTS: ProjectEntry[] = [
   {
     slug: 'pgpmint',
     name: 'PGPMint',
     kind: 'original',
-    focus: { en: 'GPU / Cross-Platform', 'zh-TW': 'GPU / 跨平台原生' },
-    oneLiner: {
-      en: 'GPU-accelerated OpenPGP v4 (Ed25519) vanity Key ID generator with native WinUI 3, SwiftUI, and Avalonia apps plus CLI.',
-      'zh-TW': '跨平台 GPU OpenPGP v4（Ed25519）自訂 Key ID 產生工具，提供 WinUI 3、SwiftUI、Avalonia 原生介面與 CLI。',
+    tag: { en: 'GPU · Native', 'zh-TW': 'GPU · 原生桌面' },
+    story: {
+      en: 'Started from wondering how fast GPU backends could search custom OpenPGP v4 (Ed25519) Key IDs — ended up shipping native WinUI 3, SwiftUI, and Avalonia apps plus a CLI across Vulkan, Metal, OpenCL, and DirectCompute.',
+      'zh-TW': '一開始只是好奇用 GPU 跑 OpenPGP v4（Ed25519）自訂 Key ID 能衝多快，最後做成了橫跨 Vulkan、Metal、OpenCL、DirectCompute 與三平台原生介面的完整工具。',
     },
-    stack: ['C# / .NET', 'Vulkan · Metal · OpenCL · DX12', 'Native Desktop'],
+    stack: ['C# / .NET', 'SwiftUI · WinUI 3 · Avalonia', 'Vulkan / Metal / OpenCL'],
     repoUrl: 'https://github.com/Evanlau1798/PGPMint',
     releasesUrl: 'https://github.com/Evanlau1798/PGPMint/releases/latest',
   },
@@ -232,10 +200,10 @@ export const PROJECTS: ProjectProofPoint[] = [
     slug: 'union-mcp',
     name: 'union-mcp',
     kind: 'original',
-    focus: { en: 'Agent Infrastructure', 'zh-TW': 'Agent 基礎設施' },
-    oneLiner: {
-      en: 'Native Windows MCP host enforcing SHA-256 document reading gates and durable SQLite receipts across restarts.',
-      'zh-TW': 'Windows 原生本機 MCP Host，寫入前強制驗證規範讀取並透過 SQLite 保存跨重啟操作回執。',
+    tag: { en: 'Agent Host', 'zh-TW': '本機 MCP Host' },
+    story: {
+      en: 'Grew out of frustration with AI agents skipping project rules or replaying uncertain side effects. A lightweight native Windows MCP host with SHA-256 reading gates and durable SQLite receipts.',
+      'zh-TW': '因為受夠 AI Agent 常常略過規範或重送不明操作而寫的 Windows 原生本機 MCP Host，加入 SHA-256 前置閱讀閘門與 SQLite 持久化操作回執。',
     },
     stack: ['TypeScript', 'Node.js · node:sqlite', '22 Fixed MCP Tools'],
     repoUrl: 'https://github.com/Evanlau1798/union-mcp',
@@ -244,10 +212,10 @@ export const PROJECTS: ProjectProofPoint[] = [
     slug: 'codex-chatgpt-web',
     name: 'codex-chatgpt-web',
     kind: 'fork',
-    focus: { en: 'Agent Bridge', 'zh-TW': 'Agent 橋接' },
-    oneLiner: {
-      en: 'Maintained Enhanced fork adding retained sessions, native tool bridging, deterministic lifecycles, and multi-OS builds.',
-      'zh-TW': '長期維護的 Enhanced Fork，強化工作階段保留、原生工具橋接、確定性生命週期與三平台發行。',
+    tag: { en: 'Enhanced Fork', 'zh-TW': '長期維護 Fork' },
+    story: {
+      en: 'A maintained fork of miuuyy/codex-chatgpt-web where I keep upstream releases synced while adding retained sessions, native tool bridging, deterministic lifecycles, and multi-OS packaging.',
+      'zh-TW': '基於 miuuyy/codex-chatgpt-web 的長期維護分枝，持續同步上游版本並強化工作階段保留、原生工具橋接、確定性生命週期與跨平台發行。',
     },
     stack: ['TypeScript', 'Electron · Playwright', 'Upstream Sync'],
     repoUrl: 'https://github.com/Evanlau1798/codex-chatgpt-web',
@@ -258,10 +226,10 @@ export const PROJECTS: ProjectProofPoint[] = [
     slug: 'wpf-devtools-mcp',
     name: 'wpf-devtools-mcp',
     kind: 'original',
-    focus: { en: 'Runtime Diagnostics', 'zh-TW': '執行期診斷' },
-    oneLiner: {
-      en: 'Windows MCP server exposing 80 WPF-native tools for visual trees, bindings, layout, MVVM, and fail-closed mutations.',
-      'zh-TW': '提供 80 項 WPF 原生診斷工具的 MCP Server，涵蓋視覺樹、Binding、排版、MVVM 與安全執行期操作。',
+    tag: { en: 'Diagnostics', 'zh-TW': 'WPF 執行期診斷' },
+    story: {
+      en: 'Screenshots alone cannot explain a silent WPF binding error. Built an 80-tool MCP server exposing visual/logical trees, bindings, layout, and MVVM state behind fail-closed defaults.',
+      'zh-TW': '單靠截圖看不出 WPF Binding 為何靜默失效，於是寫了一套 80 項原生工具的 MCP Server，直接把樹狀結構、繫結與 MVVM 狀態變成可診斷介面。',
     },
     stack: ['C# / .NET', 'WPF Internals', 'DocFX · Fail-Closed'],
     repoUrl: 'https://github.com/Evanlau1798/wpf-devtools-mcp',
@@ -272,10 +240,10 @@ export const PROJECTS: ProjectProofPoint[] = [
     slug: 'unity-mcp',
     name: 'unity-mcp',
     kind: 'fork',
-    focus: { en: 'Dev Tooling', 'zh-TW': '開發者工具' },
-    oneLiner: {
-      en: 'Maintained fork isolating multi-editor HTTP targets, shared server lifetime, bounded deadlines, and paged test logs.',
-      'zh-TW': '深度維護 Fork，補強多 Unity 編輯器 HTTP 目標隔離、共享生命週期、有界逾時與大型測試診斷分頁。',
+    tag: { en: 'Maintained Fork', 'zh-TW': '深度維護 Fork' },
+    story: {
+      en: 'Maintained fork of CoplayDev/unity-mcp built to solve real multi-editor friction: isolated per-project HTTP targets, shared server lifetime, bounded command deadlines, and paged test diagnostics.',
+      'zh-TW': '在多專案 Unity 編輯器環境裡踩出許多路由與逾時坑後維護的分枝，補強多實例 HTTP 隔離、共享生命週期、有界逾時與大型測試診斷分頁。',
     },
     stack: ['C# · Python', 'Multi-Editor Isolation', 'MCP'],
     repoUrl: 'https://github.com/Evanlau1798/unity-mcp',
@@ -285,10 +253,10 @@ export const PROJECTS: ProjectProofPoint[] = [
     slug: 'nbtexplorercli',
     name: 'NBTExplorerCLI',
     kind: 'original',
-    focus: { en: 'CLI / Data Formats', 'zh-TW': 'CLI / 資料格式' },
-    oneLiner: {
-      en: 'Offline Minecraft Java Edition world analyzer, localization pipeline, and transactional safe editor with JSON output.',
-      'zh-TW': 'Minecraft Java Edition 離線世界分析、地圖翻譯管線與自動備份事務型修改 CLI，支援結構化 JSON 輸出。',
+    tag: { en: 'CLI · Formats', 'zh-TW': 'CLI · 資料格式' },
+    story: {
+      en: 'An offline Minecraft Java Edition world analyzer and map translation pipeline that previews edit plans, saves external backups before writing, and outputs structured JSON plus an llms.txt manual.',
+      'zh-TW': 'Minecraft Java Edition 離線世界分析與冒險地圖翻譯 CLI：寫入前先產出審查計畫與外部備份，全指令輸出結構化 JSON 並附帶 llms.txt。',
     },
     stack: ['C# / .NET', 'Binary NBT · JSON', 'llms.txt'],
     repoUrl: 'https://github.com/Evanlau1798/NBTExplorerCLI',
@@ -305,7 +273,7 @@ export const CONTRIBUTIONS: UpstreamContribution[] = [
     status: 'Merged',
     summary: {
       en: 'Separated in-place IOSurface metadata bounds from the 256 MiB copy-plane limit in the macOS guest kext.',
-      'zh-TW': '於 macOS guest kext 中拆分大尺寸 IOSurface 原地映射 metadata 界線與 256 MiB 複製上限。',
+      'zh-TW': '在 macOS guest kext 中拆分大尺寸 IOSurface 原地映射 metadata 界線與 256 MiB 複製上限。',
     },
   },
   {
@@ -315,7 +283,7 @@ export const CONTRIBUTIONS: UpstreamContribution[] = [
     language: 'Rust',
     status: 'Merged',
     summary: {
-      en: 'Introduced bounded VA-API decoder context reuse across short Windows decode sessions.',
+      en: 'Added bounded VA-API decoder context reuse across short Windows decode sessions.',
       'zh-TW': '為 Windows 短解碼工作階段引入有界 VA-API 解碼器上下文重用與回收上限。',
     },
   },
@@ -342,3 +310,5 @@ export const CONTRIBUTIONS: UpstreamContribution[] = [
     },
   },
 ];
+
+export const CORE_STACK = ['C# / .NET', 'TypeScript', 'Python', 'C++', 'Rust', 'Swift'];

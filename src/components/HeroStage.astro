@@ -9,68 +9,48 @@ const { locale } = Astro.props;
 const copy = UI_COPY[locale];
 ---
 
-<section class="hero-track" id="hero-track" aria-label="Hero">
-  <div class="hero-sticky">
-    <div class="hero-grid-bg" aria-hidden="true"></div>
+<section class="hero-stage" aria-label="Introduction">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
 
-    <div class="hero-center" id="hero-copy-rig">
-      <div class="hero-pill">
-        <img class="hero-pill-avatar" src="/avatar.jpg" alt={SITE.name} width="22" height="22" />
+  <div class="studio-container hero-inner">
+    <div class="portrait-wrap reveal-in" style="--delay: 0ms;">
+      <div class="portrait-ring">
+        <img class="portrait-avatar" src="/avatar.jpg" alt={SITE.name} width="96" height="96" />
+      </div>
+      <div class="portrait-meta">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span>{copy.heroPill}</span>
+        <span>{SITE.location[locale]}</span>
+        <span class="meta-sep" aria-hidden="true">&middot;</span>
+        <span id="taipei-clock" class="mono-time">UTC+8</span>
       </div>
-
-      <h1 class="hero-display">
-        <span class="hero-line-primary">{copy.heroLine1}</span>
-        <span class="hero-line-muted">{copy.heroLine2}</span>
-      </h1>
-
-      <p class="hero-sub">{copy.heroSub}</p>
-
-      <div class="hero-cta">
-        <a class="pill-btn-solid" href="#mindset">{copy.heroPrimary}</a>
-        <a class="pill-btn-outline" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
-          {copy.heroSecondary}
-        </a>
-      </div>
-
-      <p class="hero-micro">{copy.heroSpec}</p>
     </div>
 
-    <div class="hero-camera-wrap">
-      <div class="hero-dossier" id="hero-dossier-rig">
-        <div class="dossier-bar">
-          <div class="dossier-bar-left">
-            <img class="dossier-bar-avatar" src="/avatar.jpg" alt="" width="20" height="20" aria-hidden="true" />
-            <span class="mono-dim">{copy.dossierTitle}</span>
-          </div>
-          <span class="dossier-status">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>{SITE.updatedMonth[locale]}</span>
-          </span>
-        </div>
+    <h1 class="hero-name reveal-in" style="--delay: 80ms;">
+      <span class="hero-greeting">{copy.hero.greeting}</span>
+      <span class="hero-self">{copy.hero.name}</span>
+    </h1>
 
-        <div class="dossier-body">
-          <div class="dossier-identity">
-            <img class="dossier-avatar-lg" src="/avatar.jpg" alt={SITE.name} width="64" height="64" />
-            <div>
-              <div class="dossier-name">{SITE.name}</div>
-              <div class="dossier-handle">{SITE.handle} &middot; {SITE.location[locale]}</div>
-            </div>
-          </div>
+    <p class="hero-bio reveal-in" style="--delay: 150ms;">
+      {copy.hero.bio}
+    </p>
 
-          <dl class="dossier-grid">
-            {
-              copy.dossierRows.map((row) => (
-                <div class="dossier-cell">
-                  <dt>{row.k}</dt>
-                  <dd>{row.v}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </div>
+    <div class="hero-links reveal-in" style="--delay: 210ms;">
+      <a class="text-link" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+        GitHub &nearr;
+      </a>
+      <a class="text-link" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
+        X ({SITE.xHandle}) &nearr;
+      </a>
+      <a class="text-link text-link-muted" href="/llms.txt">/llms.txt</a>
+      <a class="text-link text-link-muted" href="/index.md">/index.md</a>
+    </div>
+
+    <div class="desk-note reveal-in" id="desk-note" style="--delay: 280ms;">
+      <div class="desk-note-top">
+        <span class="desk-eyebrow">{copy.now.eyebrow}</span>
+        <a class="desk-scroll-cue" href="#about">{copy.hero.scrollHint} &darr;</a>
       </div>
+      <p class="desk-note-text">{copy.now.text}</p>
     </div>
   </div>
 </section>
