@@ -2,11 +2,10 @@
 import {
   ABOUT_NOTES,
   CONTRIBUTIONS,
-  PRIMARY_STACK,
   PROJECTS,
   SITE,
+  STACK_LAYERS,
   UI_COPY,
-  UPSTREAM_STACK,
   type Locale,
 } from '../data/profile';
 
@@ -16,10 +15,12 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = UI_COPY[locale];
+const primaryLayers = STACK_LAYERS.filter((g) => g.scope === 'primary');
+const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
 ---
 
-<!-- ZONE 01: Quiet Personal Essay (Editorial 2-Column Spread) -->
-<section id="about" class="studio-zone" data-reveal>
+<!-- ZONE 01: Quiet Personal Essay + Structured Language-to-Layer Map -->
+<section id="about" class="studio-zone" data-reveal data-section="about">
   <div class="studio-container about-grid">
     <div class="about-left">
       <p class="eyebrow">{copy.about.eyebrow}</p>
@@ -27,15 +28,43 @@ const copy = UI_COPY[locale];
         <span>{copy.about.pullQuoteLead}</span>
         <span class="text-dim">{copy.about.pullQuoteDim}</span>
       </h2>
-      <div class="about-stack">
-        <p>
-          <span class="text-dim">{copy.about.stackPrefix}</span>{' '}
-          <span>{PRIMARY_STACK.join(' · ')}</span>
-        </p>
-        <p>
-          <span class="text-dim">{copy.about.upstreamStackPrefix}</span>{' '}
-          <span>{UPSTREAM_STACK.join(' · ')}</span>
-        </p>
+
+      <div class="stack-map">
+        <div class="stack-group">
+          <span class="stack-group-label">{copy.about.stackPrefix}</span>
+          <div class="stack-rows">
+            {
+              primaryLayers.map((group) => (
+                <div class="stack-row">
+                  <span class="stack-layer">{group.layer[locale]}</span>
+                  <div class="stack-chips">
+                    {group.languages.map((lang) => (
+                      <span class="lang-chip">{lang}</span>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="stack-group stack-group-sub">
+          <span class="stack-group-label">{copy.about.upstreamStackPrefix}</span>
+          <div class="stack-rows">
+            {
+              upstreamLayers.map((group) => (
+                <div class="stack-row">
+                  <span class="stack-layer">{group.layer[locale]}</span>
+                  <div class="stack-chips">
+                    {group.languages.map((lang) => (
+                      <span class="lang-chip lang-chip-quiet">{lang}</span>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
       </div>
     </div>
 
@@ -43,7 +72,30 @@ const copy = UI_COPY[locale];
       {
         ABOUT_NOTES.map((note, idx) => (
           <article class="about-note" style={`--stagger: ${idx * 85}ms;`}>
-            <h3>{note.label[locale]}</h3>
+            <div class="about-note-head">
+              <span class="about-icon" aria-hidden="true">
+                {note.icon === 'spark' && (
+                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 2v3M8 11v3M2 8h3M11 8h3M4.2 4.2l1.8 1.8M10 10l1.8 1.8M11.8 4.2L10 6M6 10l-1.8 1.8" />
+                  </svg>
+                )}
+                {note.icon === 'layers' && (
+                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 2.5L2.5 5.5 8 8.5l5.5-3L8 2.5z" />
+                    <path d="M2.5 8.5L8 11.5l5.5-3" />
+                    <path d="M2.5 11.5L8 14.5l5.5-3" />
+                  </svg>
+                )}
+                {note.icon === 'check' && (
+                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2.5" y="2.5" width="11" height="11" rx="2.5" />
+                    <path d="M5.5 8.2L7.3 10l3.4-3.8" />
+                  </svg>
+                )}
+              </span>
+              <h3>{note.label[locale]}</h3>
+              <span class="about-kicker">{note.kicker[locale]}</span>
+            </div>
             <p>{note.body[locale]}</p>
           </article>
         ))
@@ -52,8 +104,8 @@ const copy = UI_COPY[locale];
   </div>
 </section>
 
-<!-- ZONE 02: Interactive Studio Index (Click/Keyboard Accessible Tabs + Static Architectural Sketches) -->
-<section id="work" class="studio-zone" data-reveal>
+<!-- ZONE 02: Interactive Studio Index (Click/Keyboard Tabs + Architectural Schematics) -->
+<section id="work" class="studio-zone" data-reveal data-section="work">
   <div class="studio-container">
     <div class="zone-header">
       <p class="eyebrow">{copy.work.eyebrow}</p>
@@ -62,98 +114,207 @@ const copy = UI_COPY[locale];
     </div>
 
     <div class="index-layout">
-      <ul class="index-list" role="tablist" aria-orientation="vertical" aria-label={copy.a11y.projectTabs}>
-        {
-          PROJECTS.map((proj, idx) => (
-            <li role="presentation">
-              <button
-                type="button"
-                role="tab"
-                id={`tab-${proj.slug}`}
-                aria-controls={`panel-${proj.slug}`}
-                tabindex={idx === 0 ? '0' : '-1'}
-                class:list={['index-row', idx === 0 && 'is-active']}
-                aria-selected={idx === 0 ? 'true' : 'false'}
-                data-index-item={proj.slug}
-              >
-                <span class="index-row-main">
-                  <span class="index-marker" aria-hidden="true"></span>
-                  <span class="index-name">{proj.name}</span>
-                </span>
-                <span class="index-tag">{proj.tag[locale]}</span>
-              </button>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="index-list-wrap">
+        <div class="index-indicator" id="index-indicator" aria-hidden="true"></div>
+        <ul class="index-list" id="project-tablist" role="tablist" aria-orientation="vertical" aria-label={copy.a11y.projectTabs}>
+          {
+            PROJECTS.map((proj, idx) => (
+              <li role="presentation">
+                <button
+                  type="button"
+                  role="tab"
+                  id={`tab-${proj.slug}`}
+                  aria-controls={`panel-${proj.slug}`}
+                  tabindex={idx === 0 ? '0' : '-1'}
+                  class:list={['index-row', idx === 0 && 'is-active']}
+                  aria-selected={idx === 0 ? 'true' : 'false'}
+                  data-index-item={proj.slug}
+                >
+                  <span class="index-row-main">
+                    <span class="index-marker" aria-hidden="true"></span>
+                    <span class="index-name">{proj.name}</span>
+                  </span>
+                  <span class="index-row-right">
+                    <span class="index-tag">{proj.tag[locale]}</span>
+                    <span class="index-chevron" aria-hidden="true">&rarr;</span>
+                  </span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
 
-      <div class="preview-card">
+      <div class="preview-card" data-spotlight-surface>
         <div class="preview-stage" aria-hidden="true">
-          <!-- PGPMint static valid 16-hex Key ID sketch -->
+          <!-- 1. PGPMint: Input Pattern -> GPU Compute -> Valid 16-hex OpenPGP v4 Key ID -->
           <div class="vignette" data-index-viz="pgpmint">
-            <span class="vignette-label">OpenPGP v4 · Ed25519 · 16-hex Key ID</span>
-            <div class="key-line">
-              <span>4F90 2C11 8B7D</span>
-              <strong class="key-hit">1798</strong>
+            <div class="vignette-head">
+              <span class="vignette-label">OpenPGP v4 &middot; Ed25519 &middot; 16-hex Key ID</span>
             </div>
-            <span class="vignette-foot">Vulkan &middot; Metal &middot; OpenCL &middot; DirectCompute</span>
+            <div class="schematic-flow">
+              <div class="s-node" style="--step: 0;">
+                <span class="s-role">PATTERN</span>
+                <span class="s-val">*1798</span>
+              </div>
+              <svg class="s-arrow" viewBox="0 0 28 14" width="28" height="14" fill="none">
+                <path class="s-track" d="M2 7h22" />
+                <path class="s-head" d="M19 3l5 4-5 4" />
+              </svg>
+              <div class="s-node s-node-key is-ok" style="--step: 1;">
+                <span class="s-role">KEY ID MATCH</span>
+                <span class="key-code">4F90 2C11 8B7D <strong class="key-hit">1798</strong></span>
+              </div>
+            </div>
+            <div class="backend-row">
+              <span class="backend-pill">Vulkan</span>
+              <span class="backend-pill">Metal</span>
+              <span class="backend-pill">OpenCL</span>
+              <span class="backend-pill">DirectCompute</span>
+            </div>
           </div>
 
-          <!-- union-mcp static architectural sketch -->
+          <!-- 2. union-mcp: Agent Call -> SHA-256 Read Gate -> Persisted SQLite Receipt -->
           <div class="vignette" data-index-viz="union-mcp" hidden>
-            <span class="vignette-label">Native Windows MCP Host</span>
-            <div class="quiet-flow">
-              <span class="q-node">Read Gate</span>
-              <span class="q-line"></span>
-              <span class="q-node">Native Exec</span>
-              <span class="q-line"></span>
-              <span class="q-node is-ok">SQLite Receipt</span>
+            <div class="vignette-head">
+              <span class="vignette-label">Native Windows MCP Host &middot; stdio / loopback HTTP</span>
             </div>
-            <span class="vignette-foot">stdio &middot; loopback Streamable HTTP</span>
+            <div class="schematic-flow">
+              <div class="s-node" style="--step: 0;">
+                <span class="s-role">GATE</span>
+                <span class="s-val">SHA-256 Read</span>
+              </div>
+              <svg class="s-arrow" viewBox="0 0 24 14" width="24" height="14" fill="none">
+                <path class="s-track" d="M2 7h18" />
+                <path class="s-head" d="M16 3l4 4-4 4" />
+              </svg>
+              <div class="s-node" style="--step: 1;">
+                <span class="s-role">HOST</span>
+                <span class="s-val">Native Exec</span>
+              </div>
+              <svg class="s-arrow" viewBox="0 0 24 14" width="24" height="14" fill="none">
+                <path class="s-track" d="M2 7h18" />
+                <path class="s-head" d="M16 3l4 4-4 4" />
+              </svg>
+              <div class="s-node is-ok" style="--step: 2;">
+                <span class="s-role">AUDIT</span>
+                <span class="s-val">SQLite Receipt</span>
+              </div>
+            </div>
+            <span class="vignette-foot">Verified instruction gate &middot; durable execution log</span>
           </div>
 
-          <!-- codex-chatgpt-web static architectural sketch -->
+          <!-- 3. codex-chatgpt-web: CLI / Agent -> Native Tool Bridge -> Retained Multi-OS Session -->
           <div class="vignette" data-index-viz="codex-chatgpt-web" hidden>
-            <span class="vignette-label">Maintained Fork · miuuyy/codex-chatgpt-web</span>
-            <div class="quiet-flow">
-              <span class="q-node">Codex / Claude</span>
-              <span class="q-line"></span>
-              <span class="q-node is-ok">Retained Session</span>
+            <div class="vignette-head">
+              <span class="vignette-label">Maintained Fork &middot; miuuyy/codex-chatgpt-web</span>
             </div>
-            <span class="vignette-foot">Windows &middot; macOS &middot; Linux</span>
+            <div class="schematic-flow">
+              <div class="s-node" style="--step: 0;">
+                <span class="s-role">CLIENT</span>
+                <span class="s-val">Codex / Claude</span>
+              </div>
+              <svg class="s-arrow" viewBox="0 0 24 14" width="24" height="14" fill="none">
+                <path class="s-track" d="M2 7h18" />
+                <path class="s-head" d="M16 3l4 4-4 4" />
+              </svg>
+              <div class="s-node" style="--step: 1;">
+                <span class="s-role">BRIDGE</span>
+                <span class="s-val">Native Tools</span>
+              </div>
+              <svg class="s-arrow" viewBox="0 0 24 14" width="24" height="14" fill="none">
+                <path class="s-track" d="M2 7h18" />
+                <path class="s-head" d="M16 3l4 4-4 4" />
+              </svg>
+              <div class="s-node is-ok" style="--step: 2;">
+                <span class="s-role">STATE</span>
+                <span class="s-val">Retained Session</span>
+              </div>
+            </div>
+            <div class="backend-row">
+              <span class="backend-pill">Windows</span>
+              <span class="backend-pill">macOS</span>
+              <span class="backend-pill">Linux</span>
+              <span class="backend-pill">Deterministic Lifecycle</span>
+            </div>
           </div>
 
-          <!-- wpf-devtools-mcp static visual tree sketch -->
+          <!-- 4. wpf-devtools-mcp: Live Visual Tree -> Runtime Facet Readout (no hardcoded tool counts) -->
           <div class="vignette" data-index-viz="wpf-devtools-mcp" hidden>
-            <span class="vignette-label">WPF Runtime Diagnostics · MCP</span>
-            <div class="quiet-tree">
-              <span>&lt;MainWindow&gt;</span>
-              <span class="qt-in">&lt;DockPanel&gt;</span>
-              <span class="qt-hit">&lt;DataGrid ItemsSource="&#123;Binding&#125;" /&gt;</span>
+            <div class="vignette-head">
+              <span class="vignette-label">WPF Runtime Diagnostics &middot; Fail-closed MCP</span>
+            </div>
+            <div class="wpf-split">
+              <div class="quiet-tree" style="--step: 0;">
+                <span>&lt;MainWindow&gt;</span>
+                <span class="qt-in">&lt;DockPanel&gt;</span>
+                <span class="qt-hit">&lt;DataGrid ItemsSource="&#123;Binding&#125;" /&gt;</span>
+              </div>
+              <div class="wpf-facets" style="--step: 1;">
+                <span class="facet-pill is-ok">Bindings</span>
+                <span class="facet-pill">Visual Tree</span>
+                <span class="facet-pill">Layout</span>
+                <span class="facet-pill">MVVM State</span>
+              </div>
             </div>
           </div>
 
-          <!-- NBTExplorerCLI static transaction sketch -->
+          <!-- 5. NBTExplorerCLI: Read-only Inspect -> External Backup Plan -> Structured Commit -->
           <div class="vignette" data-index-viz="nbtexplorercli" hidden>
-            <span class="vignette-label">Offline World &amp; Localization CLI</span>
-            <div class="quiet-flow">
-              <span class="q-node">Plan</span>
-              <span class="q-line"></span>
-              <span class="q-node">External Backup</span>
-              <span class="q-line"></span>
-              <span class="q-node is-ok">Commit</span>
+            <div class="vignette-head">
+              <span class="vignette-label">Minecraft Java Edition &middot; Offline Save Pipeline</span>
             </div>
-            <span class="vignette-foot">Minecraft Java Edition &middot; structured JSON</span>
+            <div class="schematic-flow">
+              <div class="s-node" style="--step: 0;">
+                <span class="s-role">1. INSPECT</span>
+                <span class="s-val">Read-only Plan</span>
+              </div>
+              <svg class="s-arrow" viewBox="0 0 24 14" width="24" height="14" fill="none">
+                <path class="s-track" d="M2 7h18" />
+                <path class="s-head" d="M16 3l4 4-4 4" />
+              </svg>
+              <div class="s-node" style="--step: 1;">
+                <span class="s-role">2. GUARD</span>
+                <span class="s-val">External Backup</span>
+              </div>
+              <svg class="s-arrow" viewBox="0 0 24 14" width="24" height="14" fill="none">
+                <path class="s-track" d="M2 7h18" />
+                <path class="s-head" d="M16 3l4 4-4 4" />
+              </svg>
+              <div class="s-node is-ok" style="--step: 2;">
+                <span class="s-role">3. APPLY</span>
+                <span class="s-val">Structured JSON</span>
+              </div>
+            </div>
+            <span class="vignette-foot">Reviewable diff plan &middot; backups outside world directory</span>
           </div>
 
-          <!-- unity-mcp accurate single-host multi-instance routing sketch -->
+          <!-- 6. unity-mcp: Shared HTTP Host 127.0.0.1:8080 -> Isolated Per-Request Instance Lanes -->
           <div class="vignette" data-index-viz="unity-mcp" hidden>
-            <span class="vignette-label">Shared Host · 127.0.0.1:8080</span>
-            <div class="quiet-lanes">
-              <span>/mcp/instance/Alpha@a1b2 &middot; per-request state</span>
-              <span>/mcp/instance/Beta@c3d4 &middot; per-request state</span>
+            <div class="vignette-head">
+              <span class="vignette-label">Shared Host &middot; 127.0.0.1:8080</span>
             </div>
-            <span class="vignette-foot">CoplayDev/unity-mcp fork &middot; shared server lifetime</span>
+            <div class="unity-topology">
+              <div class="s-node unity-hub" style="--step: 0;">
+                <span class="s-role">SHARED HTTP</span>
+                <span class="s-val">127.0.0.1:8080</span>
+              </div>
+              <svg class="unity-fork" viewBox="0 0 28 66" width="28" height="66" fill="none">
+                <path class="s-track" d="M0 33h10c4 0 5-17 16-17" />
+                <path class="s-track" d="M0 33h10c4 0 5 17 16 17" />
+              </svg>
+              <div class="quiet-lanes" style="--step: 1;">
+                <div class="lane-row">
+                  <span class="lane-path">/mcp/instance/Alpha@a1b2</span>
+                  <span class="lane-tag">isolated</span>
+                </div>
+                <div class="lane-row">
+                  <span class="lane-path">/mcp/instance/Beta@c3d4</span>
+                  <span class="lane-tag">isolated</span>
+                </div>
+              </div>
+            </div>
+            <span class="vignette-foot">CoplayDev/unity-mcp fork &middot; per-request state &middot; shared server lifetime</span>
           </div>
         </div>
 
@@ -169,24 +330,43 @@ const copy = UI_COPY[locale];
                 data-index-panel={proj.slug}
                 hidden={idx !== 0}
               >
-                <div class="preview-meta">
-                  <span>{proj.kind === 'original' ? copy.labels.original : copy.labels.fork}</span>
-                  <span>&middot;</span>
-                  <span>{proj.stack.join(' · ')}</span>
+                <div class="preview-head">
+                  <h3 class="preview-name">{proj.name}</h3>
+                  <div class="preview-badges">
+                    <span class:list={['kind-pill', proj.kind === 'fork' && 'kind-pill-fork']}>
+                      {proj.kind === 'original' ? copy.labels.original : copy.labels.fork}
+                    </span>
+                    {proj.upstream && (
+                      <span class="upstream-ref">
+                        {copy.labels.upstreamOf} {proj.upstream}
+                      </span>
+                    )}
+                  </div>
                 </div>
+
                 <p class="preview-story">{proj.story[locale]}</p>
+
+                <div class="stack-pills">
+                  {proj.stack.map((tech) => (
+                    <span class="stack-pill">{tech}</span>
+                  ))}
+                </div>
+
                 <div class="preview-links">
                   <a class="text-link" href={proj.repoUrl} target="_blank" rel="noopener noreferrer">
-                    {copy.labels.repo} &nearr;
+                    <span>{copy.labels.repo}</span>
+                    <span class="link-arrow" aria-hidden="true">&nearr;</span>
                   </a>
                   {proj.siteUrl && (
                     <a class="text-link" href={proj.siteUrl} target="_blank" rel="noopener noreferrer">
-                      {copy.labels.docs} &nearr;
+                      <span>{copy.labels.docs}</span>
+                      <span class="link-arrow" aria-hidden="true">&nearr;</span>
                     </a>
                   )}
                   {proj.releasesUrl && (
                     <a class="text-link" href={proj.releasesUrl} target="_blank" rel="noopener noreferrer">
-                      {copy.labels.releases} &nearr;
+                      <span>{copy.labels.releases}</span>
+                      <span class="link-arrow" aria-hidden="true">&nearr;</span>
                     </a>
                   )}
                 </div>
@@ -199,8 +379,8 @@ const copy = UI_COPY[locale];
   </div>
 </section>
 
-<!-- ZONE 03: Quiet Polarity-Inverted Upstream Band (Bare 2x2 Hairline Grid) -->
-<section id="upstream" class="inverted-wrap" data-reveal>
+<!-- ZONE 03: Quiet Polarity-Inverted Upstream Band (Scannable 2x2 Hairline Grid) -->
+<section id="upstream" class="inverted-wrap" data-reveal data-section="upstream">
   <div class="inverted-sheet">
     <div class="studio-container">
       <div class="zone-header">
@@ -214,13 +394,24 @@ const copy = UI_COPY[locale];
           CONTRIBUTIONS.map((item) => (
             <a class="hairline-cell" href={item.url} target="_blank" rel="noopener noreferrer">
               <div class="hairline-top">
-                <span class="hairline-meta">
-                  {item.language} &middot; {copy.labels.merged}
-                </span>
+                <div class="hairline-badges">
+                  <span class="inv-lang-pill">{item.language}</span>
+                  <span class="inv-area-tag">{item.area[locale]}</span>
+                  <span class="inv-merged-pill">
+                    <svg viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="4" cy="3.5" r="1.5" />
+                      <circle cx="4" cy="10.5" r="1.5" />
+                      <circle cx="10.5" cy="9.5" r="1.5" />
+                      <path d="M4 5v4M4 5c0 2.8 2 4.5 5 4.5" />
+                    </svg>
+                    <span>{copy.labels.merged}</span>
+                  </span>
+                </div>
                 <span class="hairline-arrow" aria-hidden="true">&nearr;</span>
               </div>
-              <h3>
-                {item.repo}#{item.prNumber}
+              <h3 class="pr-title">
+                <span class="pr-repo">{item.repo}</span>
+                <span class="pr-num">#{item.prNumber}</span>
               </h3>
               <p>{item.summary[locale]}</p>
             </a>
@@ -234,14 +425,18 @@ const copy = UI_COPY[locale];
 <!-- ZONE 04: Warm Human Closing -->
 <section class="studio-zone zone-closing" data-reveal>
   <div class="studio-container closing-inner">
-    <img class="closing-avatar" src="/avatar.jpg" alt={SITE.name} width="48" height="48" />
-    <p class="closing-note">{copy.closing.note}</p>
-    <div class="hero-links">
+    <div class="closing-lead">
+      <img class="closing-avatar" src="/avatar.jpg" alt={SITE.name} width="52" height="52" />
+      <p class="closing-note">{copy.closing.note}</p>
+    </div>
+    <div class="hero-links closing-links">
       <a class="text-link" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
-        GitHub ({SITE.handle}) &nearr;
+        <span>GitHub ({SITE.handle})</span>
+        <span class="link-arrow" aria-hidden="true">&nearr;</span>
       </a>
       <a class="text-link" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
-        X ({SITE.xHandle}) &nearr;
+        <span>X ({SITE.xHandle})</span>
+        <span class="link-arrow" aria-hidden="true">&nearr;</span>
       </a>
     </div>
   </div>

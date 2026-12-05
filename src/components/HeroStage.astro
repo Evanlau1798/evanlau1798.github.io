@@ -1,5 +1,5 @@
 ---
-import { SITE, UI_COPY, type Locale } from '../data/profile';
+import { FOCUS_AREAS, SITE, UI_COPY, type Locale } from '../data/profile';
 
 interface Props {
   locale: Locale;
@@ -9,8 +9,9 @@ const { locale } = Astro.props;
 const copy = UI_COPY[locale];
 ---
 
-<section class="hero-stage" aria-label={copy.a11y.introRegion}>
+<section id="top" class="hero-stage" data-spotlight-surface aria-label={copy.a11y.introRegion}>
   <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-grid-glow" aria-hidden="true"></div>
 
   <div class="studio-container hero-inner">
     <div class="portrait-wrap reveal-in" style="--delay: 0ms;">
@@ -24,21 +25,38 @@ const copy = UI_COPY[locale];
       </div>
     </div>
 
-    <h1 class="hero-name reveal-in" style="--delay: 80ms;">
+    <h1 class="hero-name reveal-in" style="--delay: 75ms;">
       <span class="hero-greeting">{copy.hero.greeting}</span>
       <span class="hero-self">{copy.hero.name}</span>
     </h1>
 
-    <p class="hero-bio reveal-in" style="--delay: 150ms;">
+    <p class="hero-bio reveal-in" style="--delay: 140ms;">
       {copy.hero.bio}
     </p>
 
-    <div class="hero-links reveal-in" style="--delay: 210ms;">
+    <div class="hero-focus reveal-in" style="--delay: 195ms;" aria-label={copy.a11y.focusAreas}>
+      {
+        FOCUS_AREAS.map((area) => (
+          <a class="focus-chip" href={area.href}>
+            <span class="focus-mark" aria-hidden="true"></span>
+            <span>{area.label[locale]}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="hero-links reveal-in" style="--delay: 245ms;">
       <a class="text-link" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
-        GitHub &nearr;
+        <span>GitHub</span>
+        <span class="link-arrow" aria-hidden="true">&nearr;</span>
       </a>
       <a class="text-link" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
-        X ({SITE.xHandle}) &nearr;
+        <span>X ({SITE.xHandle})</span>
+        <span class="link-arrow" aria-hidden="true">&nearr;</span>
+      </a>
+      <a class="text-link text-link-muted" href="#work">
+        <span>{copy.hero.exploreWork}</span>
+        <span class="link-arrow-down" aria-hidden="true">&darr;</span>
       </a>
     </div>
   </div>

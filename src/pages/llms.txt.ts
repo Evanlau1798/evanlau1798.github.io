@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import {
   ABOUT_NOTES,
   CONTRIBUTIONS,
+  FOCUS_AREAS,
   PRIMARY_STACK,
   PROJECTS,
   SITE,
@@ -21,6 +22,7 @@ export const GET: APIRoute = () => {
     `- GitHub: ${SITE.githubUrl}`,
     `- X: ${SITE.xUrl}`,
     `- Location: ${SITE.location.en}`,
+    `- Focus: ${FOCUS_AREAS.map((f) => f.label.en).join(', ')}`,
     '',
     '## About',
     '',

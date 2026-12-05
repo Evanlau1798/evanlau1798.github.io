@@ -24,9 +24,9 @@ const copy = UI_COPY[locale];
 
       <div class="topbar-right">
         <nav class="topbar-nav" aria-label={copy.a11y.primaryNav}>
-          <a href="#about">{copy.nav.about}</a>
-          <a href="#work">{copy.nav.work}</a>
-          <a href="#upstream">{copy.nav.upstream}</a>
+          <a href="#about" data-nav-section="about">{copy.nav.about}</a>
+          <a href="#work" data-nav-section="work">{copy.nav.work}</a>
+          <a href="#upstream" data-nav-section="upstream">{copy.nav.upstream}</a>
         </nav>
 
         <div class="topbar-actions">
@@ -35,16 +35,24 @@ const copy = UI_COPY[locale];
           </a>
           <button
             id="theme-toggle-btn"
-            class="quiet-btn"
+            class="quiet-btn theme-btn"
             type="button"
             data-dark-label={copy.labels.themeToDark}
             data-light-label={copy.labels.themeToLight}
           >
+            <svg class="theme-icon icon-sun" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="2.8" />
+              <path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1" />
+            </svg>
+            <svg class="theme-icon icon-moon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.8 9.8A5.2 5.2 0 0 1 6.2 3.2a5.2 5.2 0 1 0 6.6 6.6z" />
+            </svg>
             <span id="theme-toggle-text">{copy.labels.themeToLight}</span>
           </button>
         </div>
       </div>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
@@ -60,6 +68,10 @@ const copy = UI_COPY[locale];
         <a href="/llms.txt">llms.txt</a>
         <a href="/index.md">index.md</a>
         <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="footer-top" href="#top" aria-label={copy.a11y.backToTop}>
+          <span>{copy.labels.backToTop}</span>
+          <span class="link-arrow-up" aria-hidden="true">&uarr;</span>
+        </a>
       </div>
     </div>
   </footer>
@@ -112,14 +124,60 @@ const copy = UI_COPY[locale];
     updateClock();
     window.setInterval(updateClock, 30000);
 
-    // 3. Topbar frost on scroll + progressive scroll reveal
+    // 3. Topbar frost, scroll-progress hairline, and scroll-spy active nav
     const topbar = document.getElementById('topbar');
-    const syncTopbar = () => {
-      topbar?.classList.toggle('is-scrolled', window.scrollY > 20);
-    };
-    window.addEventListener('scroll', syncTopbar, { passive: true });
-    syncTopbar();
+    const progressEl = document.getElementById('scroll-progress');
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-section]'));
+    const sectionEls = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
+    let scrollFrame = 0;
 
+    const syncScrollUI = () => {
+      scrollFrame = 0;
+      const scrollY = window.scrollY;
+      topbar?.classList.toggle('is-scrolled', scrollY > 20);
+
+      if (progressEl) {
+        const scrollable = Math.max(1, root.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, scrollY / scrollable));
+        progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+
+      if (sectionEls.length > 0 && navLinks.length > 0) {
+        let activeId = '';
+        const anchorLine = Math.min(window.innerHeight * 0.36, 320);
+        for (const sec of sectionEls) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= anchorLine && rect.bottom > 90) {
+            activeId = sec.dataset.section ?? '';
+          }
+        }
+        // Highlight last section when reaching near page bottom
+        if (!activeId && scrollY > 120 && scrollY + window.innerHeight >= root.scrollHeight - 40) {
+          activeId = sectionEls[sectionEls.length - 1]?.dataset.section ?? '';
+        }
+        for (const link of navLinks) {
+          const isCurrent = Boolean(activeId) && link.dataset.navSection === activeId;
+          link.classList.toggle('is-current', isCurrent);
+          if (isCurrent) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+      }
+    };
+
+    const scheduleScrollUI = () => {
+      if (!scrollFrame) {
+        scrollFrame = window.requestAnimationFrame(syncScrollUI);
+      }
+    };
+
+    window.addEventListener('scroll', scheduleScrollUI, { passive: true });
+    window.addEventListener('resize', scheduleScrollUI, { passive: true });
+    syncScrollUI();
+
+    // 4. Progressive JS-scoped scroll reveal (never stalls on hash jump)
     const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     const sweepReveal = () => {
       const cutoff = window.innerHeight + 100;
@@ -157,15 +215,62 @@ const copy = UI_COPY[locale];
       sweepReveal();
     }
 
-    // 4. Accessible Studio Index Tabs (click + roving tabindex + arrow keys, no diagonal hover misfire)
+    // 5. Subtle desktop pointer spotlight (fine pointers only, disabled under reduced motion)
+    if (!reducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const surfaces = Array.from(document.querySelectorAll<HTMLElement>('[data-spotlight-surface]'));
+      for (const surface of surfaces) {
+        let rafId = 0;
+        let nextX = 0;
+        let nextY = 0;
+        const applyPoint = () => {
+          rafId = 0;
+          surface.style.setProperty('--mx', `${nextX}px`);
+          surface.style.setProperty('--my', `${nextY}px`);
+        };
+        surface.addEventListener('pointermove', (e) => {
+          const rect = surface.getBoundingClientRect();
+          nextX = Math.round(e.clientX - rect.left);
+          nextY = Math.round(e.clientY - rect.top);
+          surface.classList.add('has-pointer');
+          if (!rafId) rafId = window.requestAnimationFrame(applyPoint);
+        });
+        surface.addEventListener('pointerleave', () => {
+          surface.classList.remove('has-pointer');
+        });
+      }
+    }
+
+    // 6. Accessible Studio Index Tabs + Sliding Active Indicator + Responsive Orientation
+    const tablist = document.getElementById('project-tablist');
+    const indicator = document.getElementById('index-indicator');
     const indexItems = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-index-item]'));
     const indexPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-index-panel]'));
     const indexVizs = Array.from(document.querySelectorAll<HTMLElement>('[data-index-viz]'));
+    const mobileQuery = window.matchMedia('(max-width: 820px)');
+    let activeIndex = 0;
+
+    const syncIndicator = () => {
+      if (!indicator || !indexItems[activeIndex]) return;
+      if (mobileQuery.matches) {
+        indicator.style.opacity = '0';
+        return;
+      }
+      const btn = indexItems[activeIndex];
+      indicator.style.transform = `translateY(${btn.offsetTop}px)`;
+      indicator.style.height = `${btn.offsetHeight}px`;
+      indicator.style.opacity = '1';
+    };
+
+    const syncOrientation = () => {
+      tablist?.setAttribute('aria-orientation', mobileQuery.matches ? 'horizontal' : 'vertical');
+      syncIndicator();
+    };
 
     const selectIndex = (targetIdx: number, moveFocus: boolean) => {
       const count = indexItems.length;
       if (count === 0) return;
       const idx = ((targetIdx % count) + count) % count;
+      activeIndex = idx;
       const activeBtn = indexItems[idx];
       const slug = activeBtn.dataset.indexItem ?? '';
 
@@ -179,8 +284,15 @@ const copy = UI_COPY[locale];
         p.hidden = p.dataset.indexPanel !== slug;
       });
       indexVizs.forEach((v) => {
-        v.hidden = v.dataset.indexViz !== slug;
+        const show = v.dataset.indexViz === slug;
+        v.hidden = !show;
+        if (show && !reducedMotion) {
+          v.classList.remove('is-entering');
+          void v.offsetWidth;
+          v.classList.add('is-entering');
+        }
       });
+      syncIndicator();
       if (moveFocus) {
         activeBtn.focus();
       }
@@ -204,5 +316,12 @@ const copy = UI_COPY[locale];
         }
       });
     });
+
+    mobileQuery.addEventListener('change', syncOrientation);
+    window.addEventListener('resize', syncIndicator, { passive: true });
+    syncOrientation();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncIndicator);
+    }
   </script>
 </BaseLayout>

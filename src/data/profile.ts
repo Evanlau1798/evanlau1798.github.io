@@ -6,8 +6,21 @@ export interface LocalizedText {
 }
 
 export interface AboutNote {
+  icon: 'spark' | 'layers' | 'check';
+  kicker: LocalizedText;
   label: LocalizedText;
   body: LocalizedText;
+}
+
+export interface StackLayerGroup {
+  scope: 'primary' | 'upstream';
+  layer: LocalizedText;
+  languages: string[];
+}
+
+export interface FocusArea {
+  label: LocalizedText;
+  href: string;
 }
 
 export interface ProjectEntry {
@@ -28,6 +41,7 @@ export interface UpstreamContribution {
   prNumber: number;
   url: string;
   language: string;
+  area: LocalizedText;
   status: 'Merged';
   summary: LocalizedText;
 }
@@ -54,7 +68,9 @@ export const UI_COPY = {
       skipToContent: 'Skip to main content',
       primaryNav: 'Primary navigation',
       introRegion: 'Introduction',
+      focusAreas: 'Focus areas',
       projectTabs: 'Recent projects',
+      backToTop: 'Back to top',
     },
     nav: {
       about: 'About',
@@ -65,13 +81,14 @@ export const UI_COPY = {
       greeting: "Hi, I'm",
       name: 'Evan Lau.',
       bio: 'A systems-oriented software developer in Taiwan. Most things I build begin with a direct question or a snag in my own workflow. I like digging into how software behaves underneath and turning what I find into practical tools.',
+      exploreWork: 'Selected work',
     },
     about: {
       eyebrow: 'ABOUT',
       pullQuoteLead: 'I rarely stay in one stack.',
       pullQuoteDim: 'I follow the problem.',
-      stackPrefix: 'Main languages:',
-      upstreamStackPrefix: 'Also contributed upstream in:',
+      stackPrefix: 'Main languages',
+      upstreamStackPrefix: 'Upstream contributions',
     },
     work: {
       eyebrow: "THINGS I'VE BUILT",
@@ -89,10 +106,12 @@ export const UI_COPY = {
     labels: {
       original: 'Personal project',
       fork: 'Fork',
+      upstreamOf: 'Fork of',
       repo: 'GitHub',
       docs: 'Docs',
       releases: 'Releases',
       merged: 'Merged',
+      backToTop: 'Top',
       switchLang: '繁中',
       switchLangHref: '/zh-TW/',
       themeToDark: 'Dark mode',
@@ -107,7 +126,9 @@ export const UI_COPY = {
       skipToContent: '跳至主要內容',
       primaryNav: '主要導覽',
       introRegion: '個人簡介',
+      focusAreas: '關注方向',
       projectTabs: '近期作品清單',
+      backToTop: '回到頂部',
     },
     nav: {
       about: '關於',
@@ -118,13 +139,14 @@ export const UI_COPY = {
       greeting: '你好，我是',
       name: 'Evan Lau。',
       bio: '來自台灣的系統導向軟體開發者。多數作品都起於一時冒出來的念頭，或日常裡卡手的小問題——我喜歡順著它一路挖進底層，最後做出真的順手的工具。',
+      exploreWork: '瀏覽近期作品',
     },
     about: {
       eyebrow: '關於我',
       pullQuoteLead: '比起把自己固定在某個領域，',
       pullQuoteDim: '我更常跟著問題本身走。',
-      stackPrefix: '主要使用的語言：',
-      upstreamStackPrefix: '也曾在上游貢獻：',
+      stackPrefix: '主要語言',
+      upstreamStackPrefix: '上游貢獻',
     },
     work: {
       eyebrow: '做過的一些東西',
@@ -142,10 +164,12 @@ export const UI_COPY = {
     labels: {
       original: '個人專案',
       fork: '維護 Fork',
+      upstreamOf: '基於',
       repo: 'GitHub',
       docs: '文件',
       releases: '發行版',
       merged: '已合併',
+      backToTop: '回到頂部',
       switchLang: 'EN',
       switchLangHref: '/',
       themeToDark: '切換深色',
@@ -154,8 +178,25 @@ export const UI_COPY = {
   },
 } as const;
 
+export const FOCUS_AREAS: FocusArea[] = [
+  {
+    label: { en: 'Cross-platform & GPU', 'zh-TW': '跨平台原生與 GPU' },
+    href: '#work',
+  },
+  {
+    label: { en: 'Local AI & MCP Hosts', 'zh-TW': '本機 AI 與 MCP 工具' },
+    href: '#work',
+  },
+  {
+    label: { en: 'Systems & Upstream Fixes', 'zh-TW': '底層除錯與上游修正' },
+    href: '#upstream',
+  },
+];
+
 export const ABOUT_NOTES: AboutNote[] = [
   {
+    icon: 'spark',
+    kicker: { en: 'Origin', 'zh-TW': '起點' },
     label: { en: 'How things start', 'zh-TW': '關於靈感' },
     body: {
       en: 'Many projects start as quick experiments to scratch an immediate itch. Some turn into desktop apps for Windows, macOS, and Linux; others simply answer a question that was nagging me.',
@@ -163,6 +204,8 @@ export const ABOUT_NOTES: AboutNote[] = [
     },
   },
   {
+    icon: 'layers',
+    kicker: { en: 'Approach', 'zh-TW': '做法' },
     label: { en: 'Picking the right layer', 'zh-TW': '不拘泥工具' },
     body: {
       en: 'I do not stay inside one language or framework. Depending on where the problem lives, I work in C#, TypeScript, Python, or Swift, and dive into C++ or Rust when fixing upstream code.',
@@ -170,6 +213,8 @@ export const ABOUT_NOTES: AboutNote[] = [
     },
   },
   {
+    icon: 'check',
+    kicker: { en: 'Standard', 'zh-TW': '標準' },
     label: { en: 'Checking real behavior', 'zh-TW': '在意真實結果' },
     body: {
       en: 'I prefer testing against real behavior over guessing. Keeping boundaries clear, noting what is not yet verified, and packaging tools cleanly so others can actually run them matters to me.',
@@ -266,6 +311,7 @@ export const CONTRIBUTIONS: UpstreamContribution[] = [
     prNumber: 211,
     url: 'https://github.com/steelbrain/reims-vgpu/pull/211',
     language: 'C++',
+    area: { en: 'macOS kext', 'zh-TW': 'macOS 驅動' },
     status: 'Merged',
     summary: {
       en: 'Separated in-place IOSurface metadata bounds from the 256 MiB copy-plane limit in the macOS guest kext.',
@@ -277,6 +323,7 @@ export const CONTRIBUTIONS: UpstreamContribution[] = [
     prNumber: 212,
     url: 'https://github.com/steelbrain/reims-vgpu/pull/212',
     language: 'Rust',
+    area: { en: 'VA-API decode', 'zh-TW': 'VA-API 解碼' },
     status: 'Merged',
     summary: {
       en: 'Added bounded VA-API decoder context reuse across short Windows decode sessions.',
@@ -288,6 +335,7 @@ export const CONTRIBUTIONS: UpstreamContribution[] = [
     prNumber: 84,
     url: 'https://github.com/nixi-agent/vrchat-livetranslate/pull/84',
     language: 'Python',
+    area: { en: 'Auth, TLS & GUI', 'zh-TW': '安全、GUI 與音訊' },
     status: 'Merged',
     summary: {
       en: 'Hardened room auth headers, remote TLS enforcement, log redaction, atomic credential writes, and frame/rate limits alongside Windows/Linux GUI and audio fixes.',
@@ -299,11 +347,30 @@ export const CONTRIBUTIONS: UpstreamContribution[] = [
     prNumber: 1,
     url: 'https://github.com/ycwei23/DyWallpaper/pull/1',
     language: 'Swift',
+    area: { en: 'Codesign & tests', 'zh-TW': '簽章與測試' },
     status: 'Merged',
     summary: {
       en: 'Surfaced codesign failures and added entitlements, localization, async thread-safety fixes, bookmark persistence, and test scaffolding.',
       'zh-TW': '修正 codesign 失敗靜默略過，補齊 entitlements、在地化、非同步執行緒安全、bookmark 持久化與測試基礎架構。',
     },
+  },
+];
+
+export const STACK_LAYERS: StackLayerGroup[] = [
+  {
+    scope: 'primary',
+    layer: { en: 'Apps & CLI', 'zh-TW': '桌面與 CLI' },
+    languages: ['C# / .NET', 'Swift'],
+  },
+  {
+    scope: 'primary',
+    layer: { en: 'MCP & Automation', 'zh-TW': 'MCP 與自動化' },
+    languages: ['TypeScript', 'Python'],
+  },
+  {
+    scope: 'upstream',
+    layer: { en: 'Kernel & Video', 'zh-TW': '底層與驅動' },
+    languages: ['C++', 'Rust'],
   },
 ];
 
