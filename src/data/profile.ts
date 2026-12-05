@@ -43,10 +43,6 @@ export const SITE = {
   githubUrl: 'https://github.com/Evanlau1798',
   xUrl: 'https://x.com/EvanLau1798',
   xHandle: '@EvanLau1798',
-  updatedMonth: {
-    en: 'DEC 2026',
-    'zh-TW': '2026.12',
-  },
 } as const;
 
 export const UI_COPY = {
@@ -69,11 +65,6 @@ export const UI_COPY = {
       greeting: "Hi, I'm",
       name: 'Evan Lau.',
       bio: 'A systems-oriented software developer in Taiwan. Most things I build begin with a direct question or a snag in my own workflow. I like digging into how software behaves underneath and turning what I find into practical tools.',
-      scrollHint: 'Scroll',
-    },
-    now: {
-      prefix: 'ON MY DESK',
-      text: 'Working on a native Windows MCP host, GPU and desktop tooling across Windows, macOS, and Linux, and upstream fixes when I run into lower-level bugs in software I use.',
     },
     about: {
       eyebrow: 'ABOUT',
@@ -127,11 +118,6 @@ export const UI_COPY = {
       greeting: '你好，我是',
       name: 'Evan Lau。',
       bio: '來自台灣的系統導向軟體開發者。多數作品都起於一時冒出來的念頭，或日常裡卡手的小問題——我喜歡順著它一路挖進底層，最後做出真的順手的工具。',
-      scrollHint: '往下閱讀',
-    },
-    now: {
-      prefix: '最近在忙的事',
-      text: '這陣子主要在打磨 Windows 本機原生 MCP Host、跨平台 GPU 與桌面工具效能，也在使用開源軟體遇到底層問題時把修正送回上游。',
     },
     about: {
       eyebrow: '關於我',
