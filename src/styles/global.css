@@ -738,9 +738,10 @@ html[data-theme='light'] .icon-sun {
 
 .zone-sub {
   margin: 0;
-  max-width: 54ch;
+  max-width: 58ch;
   font-size: 0.96rem;
   color: var(--text-secondary);
+  text-wrap: pretty;
 }
 
 .index-layout {
@@ -1117,18 +1118,18 @@ html[data-theme='light'] .icon-sun {
 /* WPF Split Tree + Facets */
 .wpf-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-  gap: 0.65rem;
+  grid-template-columns: minmax(0, 1.52fr) minmax(0, 0.48fr);
+  gap: 0.6rem;
   align-items: stretch;
 }
 
 .quiet-tree {
-  padding: 0.72rem 0.85rem;
+  padding: 0.72rem 0.8rem;
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   color: var(--text-dim);
   display: flex;
   flex-direction: column;
@@ -1136,16 +1137,17 @@ html[data-theme='light'] .icon-sun {
 }
 
 .qt-in {
-  padding-left: 0.75rem;
+  padding-left: 0.7rem;
 }
 
 .qt-hit {
-  padding: 0.25rem 0.45rem 0.25rem 0.95rem;
+  padding: 0.25rem 0.42rem 0.25rem 0.82rem;
   border-radius: 5px;
   background: var(--accent-ok-bg);
   color: var(--text);
   border-left: 2px solid var(--accent-ok);
-  word-break: break-word;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .wpf-facets {
@@ -1176,11 +1178,11 @@ html[data-theme='light'] .icon-sun {
 .unity-topology {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
 .unity-hub {
-  flex-shrink: 0;
+  flex: 0 0 auto;
 }
 
 .unity-fork {
@@ -1197,30 +1199,32 @@ html[data-theme='light'] .icon-sun {
 }
 
 .lane-row {
-  padding: 0.48rem 0.72rem;
+  padding: 0.46rem 0.64rem;
   border: 1px solid var(--border-strong);
   border-radius: 7px;
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+  gap: 0.45rem;
+  flex-wrap: nowrap;
 }
 
 .lane-path {
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow-wrap: normal;
 }
 
 .lane-tag {
-  padding: 0.1rem 0.38rem;
+  padding: 0.1rem 0.36rem;
   border-radius: 4px;
   background: var(--accent-ok-bg);
   color: var(--accent-ok);
-  font-size: 0.66rem;
+  font-size: 0.65rem;
+  flex-shrink: 0;
 }
 
 /* Preview Card Copy & Structured Stack Pills */
@@ -1728,10 +1732,20 @@ html[data-theme='light'] .icon-sun {
   .unity-topology {
     flex-direction: column;
     align-items: stretch;
+    gap: 0.45rem;
   }
 
   .unity-fork {
     display: none;
+  }
+
+  .lane-row {
+    flex-wrap: wrap;
+  }
+
+  .lane-path {
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 
   .footer-top {
