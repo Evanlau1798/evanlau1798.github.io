@@ -6,8 +6,6 @@ export interface LocalizedText {
 }
 
 export interface AboutNote {
-  icon: 'spark' | 'layers' | 'check';
-  kicker: LocalizedText;
   label: LocalizedText;
   body: LocalizedText;
 }
@@ -16,11 +14,6 @@ export interface StackLayerGroup {
   scope: 'primary' | 'upstream';
   layer: LocalizedText;
   languages: string[];
-}
-
-export interface FocusArea {
-  label: LocalizedText;
-  href: string;
 }
 
 export interface ProjectEntry {
@@ -68,7 +61,7 @@ export const UI_COPY = {
       skipToContent: 'Skip to main content',
       primaryNav: 'Primary navigation',
       introRegion: 'Introduction',
-      focusAreas: 'Focus areas',
+      aboutRegion: 'About',
       projectTabs: 'Recent projects',
       backToTop: 'Back to top',
     },
@@ -81,36 +74,25 @@ export const UI_COPY = {
       greeting: "Hi, I'm",
       name: 'Evan Lau.',
       bio: 'A systems-oriented software developer in Taiwan. Most things I build begin with a direct question or a snag in my own workflow. I like digging into how software behaves underneath and turning what I find into practical tools.',
-      exploreWork: 'Selected work',
     },
     about: {
-      eyebrow: 'ABOUT',
       pullQuoteLead: 'I rarely stay in one stack.',
       pullQuoteDim: 'I follow the problem.',
-      stackPrefix: 'Main languages',
-      upstreamStackPrefix: 'Upstream contributions',
     },
     work: {
-      eyebrow: "THINGS I'VE BUILT",
       heading: 'Recent projects',
-      sub: 'Ideas tend to move fast once a question clicks. Select any project to see why it started.',
     },
     upstream: {
-      eyebrow: 'UPSTREAM',
-      heading: 'Patches sent back',
-      sub: 'When open-source software I use hits a bug underneath, I like tracing the cause and sending the fix upstream.',
+      heading: 'Merged upstream patches',
     },
     closing: {
       note: 'If you want to talk systems, developer tools, or an idea worth exploring, you can find me on GitHub or X.',
     },
     labels: {
-      original: 'Personal project',
-      fork: 'Fork',
       upstreamOf: 'Fork of',
       repo: 'GitHub',
       docs: 'Docs',
       releases: 'Releases',
-      merged: 'Merged',
       backToTop: 'Top',
       switchLang: '繁中',
       switchLangHref: '/zh-TW/',
@@ -126,7 +108,7 @@ export const UI_COPY = {
       skipToContent: '跳至主要內容',
       primaryNav: '主要導覽',
       introRegion: '個人簡介',
-      focusAreas: '關注方向',
+      aboutRegion: '關於我',
       projectTabs: '近期作品清單',
       backToTop: '回到頂部',
     },
@@ -139,36 +121,25 @@ export const UI_COPY = {
       greeting: '你好，我是',
       name: 'Evan Lau。',
       bio: '來自台灣的系統導向軟體開發者。多數作品都起於一時冒出來的念頭，或日常裡卡手的小問題——我喜歡順著它一路挖進底層，最後做出真的順手的工具。',
-      exploreWork: '瀏覽近期作品',
     },
     about: {
-      eyebrow: '關於我',
       pullQuoteLead: '比起把自己固定在某個領域，',
       pullQuoteDim: '我更常跟著問題本身走。',
-      stackPrefix: '主要語言',
-      upstreamStackPrefix: '上游貢獻',
     },
     work: {
-      eyebrow: '做過的一些東西',
-      heading: '近期做過的作品',
-      sub: '很多想法一旦成形就會快速動手做。點選任一項目可查看起點與專案連結。',
+      heading: '近期作品',
     },
     upstream: {
-      eyebrow: '上游修正',
-      heading: '順手修過的外部專案',
-      sub: '平常使用別人的開源軟體時若撞到底層限制，能修的話就盡量整理乾淨送回上游。',
+      heading: '已合併的上游修正',
     },
     closing: {
       note: '如果你想聊聊系統底層、開發工具，或任何有趣的點子，歡迎在 GitHub 或 X 找到我。',
     },
     labels: {
-      original: '個人專案',
-      fork: '維護 Fork',
       upstreamOf: '基於',
       repo: 'GitHub',
       docs: '文件',
       releases: '發行版',
-      merged: '已合併',
       backToTop: '回到頂部',
       switchLang: 'EN',
       switchLangHref: '/',
@@ -178,25 +149,14 @@ export const UI_COPY = {
   },
 } as const;
 
-export const FOCUS_AREAS: FocusArea[] = [
-  {
-    label: { en: 'Cross-platform & GPU', 'zh-TW': '跨平台原生與 GPU' },
-    href: '#work',
-  },
-  {
-    label: { en: 'Local AI & MCP Hosts', 'zh-TW': '本機 AI 與 MCP 工具' },
-    href: '#work',
-  },
-  {
-    label: { en: 'Systems & Upstream Fixes', 'zh-TW': '底層除錯與上游修正' },
-    href: '#upstream',
-  },
+export const FOCUS_SUMMARY: string[] = [
+  'Cross-platform & GPU',
+  'Local AI & MCP Hosts',
+  'Systems & Upstream Fixes',
 ];
 
 export const ABOUT_NOTES: AboutNote[] = [
   {
-    icon: 'spark',
-    kicker: { en: 'Origin', 'zh-TW': '起點' },
     label: { en: 'How things start', 'zh-TW': '關於靈感' },
     body: {
       en: 'Many projects start as quick experiments to scratch an immediate itch. Some turn into desktop apps for Windows, macOS, and Linux; others simply answer a question that was nagging me.',
@@ -204,8 +164,6 @@ export const ABOUT_NOTES: AboutNote[] = [
     },
   },
   {
-    icon: 'layers',
-    kicker: { en: 'Approach', 'zh-TW': '做法' },
     label: { en: 'Picking the right layer', 'zh-TW': '不拘泥工具' },
     body: {
       en: 'I do not stay inside one language or framework. Depending on where the problem lives, I work in C#, TypeScript, Python, or Swift, and dive into C++ or Rust when fixing upstream code.',
@@ -213,8 +171,6 @@ export const ABOUT_NOTES: AboutNote[] = [
     },
   },
   {
-    icon: 'check',
-    kicker: { en: 'Standard', 'zh-TW': '標準' },
     label: { en: 'Checking real behavior', 'zh-TW': '在意真實結果' },
     body: {
       en: 'I prefer testing against real behavior over guessing. Keeping boundaries clear, noting what is not yet verified, and packaging tools cleanly so others can actually run them matters to me.',
@@ -233,7 +189,7 @@ export const PROJECTS: ProjectEntry[] = [
       en: 'I wanted to see how fast GPU backends could search custom 16-hex OpenPGP v4 (Ed25519) Key IDs. It grew into native Windows, macOS, and Linux apps plus a CLI across Vulkan, Metal, OpenCL, and DirectCompute.',
       'zh-TW': '一開始只是好奇用 GPU 跑 16 位 hex 的 OpenPGP v4（Ed25519）自訂 Key ID 能衝多快，最後做成了橫跨 Vulkan、Metal、OpenCL、DirectCompute 與三平台原生介面的工具。',
     },
-    stack: ['C#', '.NET', 'SwiftUI', 'WinUI 3', 'Avalonia', 'Vulkan', 'Metal', 'OpenCL'],
+    stack: ['C#', '.NET', 'SwiftUI', 'WinUI 3', 'Avalonia'],
     repoUrl: 'https://github.com/Evanlau1798/PGPMint',
     releasesUrl: 'https://github.com/Evanlau1798/PGPMint/releases/latest',
   },
@@ -253,7 +209,7 @@ export const PROJECTS: ProjectEntry[] = [
     slug: 'codex-chatgpt-web',
     name: 'codex-chatgpt-web',
     kind: 'fork',
-    tag: { en: 'Maintained Fork', 'zh-TW': '持續維護 Fork' },
+    tag: { en: 'Fork · Electron', 'zh-TW': 'Fork · 桌面橋接' },
     story: {
       en: 'A maintained fork of miuuyy/codex-chatgpt-web that tracks upstream releases while keeping retained sessions, native tool bridging, stricter process lifecycles, and multi-OS builds.',
       'zh-TW': '基於 miuuyy/codex-chatgpt-web 持續維護的分枝，跟進上游版本並保留工作階段、原生工具橋接、確定性生命週期與跨平台發行。',
@@ -267,7 +223,7 @@ export const PROJECTS: ProjectEntry[] = [
     slug: 'wpf-devtools-mcp',
     name: 'wpf-devtools-mcp',
     kind: 'original',
-    tag: { en: 'Diagnostics', 'zh-TW': 'WPF 執行期診斷' },
+    tag: { en: 'WPF Diagnostics', 'zh-TW': 'WPF 執行期診斷' },
     story: {
       en: 'Screenshots cannot tell you why a WPF binding failed silently. I built an MCP server that exposes visual and logical trees, bindings, layout, and MVVM state directly under fail-closed defaults.',
       'zh-TW': '單靠截圖看不出 WPF Binding 為何靜默失效，於是寫了一套直接暴露視覺／邏輯樹、Binding、排版與 MVVM 狀態的原生 MCP 診斷工具。',
@@ -281,7 +237,7 @@ export const PROJECTS: ProjectEntry[] = [
     slug: 'nbtexplorercli',
     name: 'NBTExplorerCLI',
     kind: 'original',
-    tag: { en: 'CLI · NBT', 'zh-TW': 'CLI · 資料格式' },
+    tag: { en: 'CLI · NBT', 'zh-TW': 'CLI · 存檔工具' },
     story: {
       en: 'Translating Minecraft Java Edition adventure maps by hand breaks command blocks easily. This CLI inspects saves read-only, drafts a reviewable edit plan, backs up outside the world folder, and prints structured JSON.',
       'zh-TW': '手動翻譯 Minecraft Java Edition 冒險地圖常誤傷指令方塊；這個 CLI 先唯讀解析與產出修改計畫，寫入前自動在世界目錄外備份，並輸出結構化 JSON。',
@@ -294,7 +250,7 @@ export const PROJECTS: ProjectEntry[] = [
     slug: 'unity-mcp',
     name: 'unity-mcp',
     kind: 'fork',
-    tag: { en: 'Maintained Fork', 'zh-TW': '個人維護 Fork' },
+    tag: { en: 'Fork · Unity MCP', 'zh-TW': 'Fork · Unity MCP' },
     story: {
       en: 'A maintained fork of CoplayDev/unity-mcp built after hitting state leaks across multiple Unity editors sharing one HTTP host. It hardens per-request instance isolation, shared server lifetime, deadlines, and paged test diagnostics.',
       'zh-TW': '基於 CoplayDev/unity-mcp，在多個 Unity 編輯器共用同一 HTTP 伺服器時踩到狀態互相干擾而維護的分枝，強化既有多實例路由的 per-request 實例隔離、共享生命週期、有界逾時與大型測試診斷分頁。',
@@ -369,7 +325,7 @@ export const STACK_LAYERS: StackLayerGroup[] = [
   },
   {
     scope: 'upstream',
-    layer: { en: 'Kernel & Video', 'zh-TW': '底層與驅動' },
+    layer: { en: 'Upstream fixes', 'zh-TW': '上游修正' },
     languages: ['C++', 'Rust'],
   },
 ];

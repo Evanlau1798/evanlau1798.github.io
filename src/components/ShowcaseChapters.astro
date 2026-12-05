@@ -15,87 +15,39 @@ interface Props {
 
 const { locale } = Astro.props;
 const copy = UI_COPY[locale];
-const primaryLayers = STACK_LAYERS.filter((g) => g.scope === 'primary');
-const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
+
+function splitRepo(repo: string): [string, string] {
+  const idx = repo.indexOf('/');
+  return idx === -1 ? [repo, ''] : [repo.slice(0, idx + 1), repo.slice(idx + 1)];
+}
 ---
 
-<!-- ZONE 01: Quiet Personal Essay + Structured Language-to-Layer Map -->
-<section id="about" class="studio-zone" data-reveal data-section="about">
+<!-- ZONE 01: Pull Quote + Flat Language Ledger + Direct Notes -->
+<section id="about" class="studio-zone" data-reveal data-section="about" aria-label={copy.a11y.aboutRegion}>
   <div class="studio-container about-grid">
     <div class="about-left">
-      <p class="eyebrow">{copy.about.eyebrow}</p>
       <h2 class="editorial-quote">
         <span>{copy.about.pullQuoteLead}</span>
         <span class="text-dim">{copy.about.pullQuoteDim}</span>
       </h2>
 
-      <div class="stack-map">
-        <div class="stack-group">
-          <span class="stack-group-label">{copy.about.stackPrefix}</span>
-          <div class="stack-rows">
-            {
-              primaryLayers.map((group) => (
-                <div class="stack-row">
-                  <span class="stack-layer">{group.layer[locale]}</span>
-                  <div class="stack-chips">
-                    {group.languages.map((lang) => (
-                      <span class="lang-chip">{lang}</span>
-                    ))}
-                  </div>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-
-        <div class="stack-group stack-group-sub">
-          <span class="stack-group-label">{copy.about.upstreamStackPrefix}</span>
-          <div class="stack-rows">
-            {
-              upstreamLayers.map((group) => (
-                <div class="stack-row">
-                  <span class="stack-layer">{group.layer[locale]}</span>
-                  <div class="stack-chips">
-                    {group.languages.map((lang) => (
-                      <span class="lang-chip lang-chip-quiet">{lang}</span>
-                    ))}
-                  </div>
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
+      <dl class="stack-ledger">
+        {
+          STACK_LAYERS.map((group) => (
+            <div class:list={['ledger-row', group.scope === 'upstream' && 'is-quiet']}>
+              <dt class="ledger-layer">{group.layer[locale]}</dt>
+              <dd class="ledger-langs">{group.languages.join(' \u00b7 ')}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
 
     <div class="about-right">
       {
         ABOUT_NOTES.map((note, idx) => (
-          <article class="about-note" style={`--stagger: ${idx * 85}ms;`}>
-            <div class="about-note-head">
-              <span class="about-icon" aria-hidden="true">
-                {note.icon === 'spark' && (
-                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M8 2v3M8 11v3M2 8h3M11 8h3M4.2 4.2l1.8 1.8M10 10l1.8 1.8M11.8 4.2L10 6M6 10l-1.8 1.8" />
-                  </svg>
-                )}
-                {note.icon === 'layers' && (
-                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M8 2.5L2.5 5.5 8 8.5l5.5-3L8 2.5z" />
-                    <path d="M2.5 8.5L8 11.5l5.5-3" />
-                    <path d="M2.5 11.5L8 14.5l5.5-3" />
-                  </svg>
-                )}
-                {note.icon === 'check' && (
-                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2.5" y="2.5" width="11" height="11" rx="2.5" />
-                    <path d="M5.5 8.2L7.3 10l3.4-3.8" />
-                  </svg>
-                )}
-              </span>
-              <h3>{note.label[locale]}</h3>
-              <span class="about-kicker">{note.kicker[locale]}</span>
-            </div>
+          <article class="about-note" style={`--stagger: ${idx * 80}ms;`}>
+            <h3>{note.label[locale]}</h3>
             <p>{note.body[locale]}</p>
           </article>
         ))
@@ -104,13 +56,11 @@ const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
   </div>
 </section>
 
-<!-- ZONE 02: Interactive Studio Index (Click/Keyboard Tabs + Architectural Schematics) -->
+<!-- ZONE 02: Interactive Split-Pane Index + Architectural Schematics -->
 <section id="work" class="studio-zone" data-reveal data-section="work">
   <div class="studio-container">
     <div class="zone-header">
-      <p class="eyebrow">{copy.work.eyebrow}</p>
       <h2 class="zone-title">{copy.work.heading}</h2>
-      <p class="zone-sub">{copy.work.sub}</p>
     </div>
 
     <div class="index-layout">
@@ -130,10 +80,7 @@ const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
                   aria-selected={idx === 0 ? 'true' : 'false'}
                   data-index-item={proj.slug}
                 >
-                  <span class="index-row-main">
-                    <span class="index-marker" aria-hidden="true"></span>
-                    <span class="index-name">{proj.name}</span>
-                  </span>
+                  <span class="index-name">{proj.name}</span>
                   <span class="index-row-right">
                     <span class="index-tag">{proj.tag[locale]}</span>
                     <span class="index-chevron" aria-hidden="true">&rarr;</span>
@@ -147,11 +94,8 @@ const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
 
       <div class="preview-card" data-spotlight-surface>
         <div class="preview-stage" aria-hidden="true">
-          <!-- 1. PGPMint: Input Pattern -> GPU Compute -> Valid 16-hex OpenPGP v4 Key ID -->
+          <!-- 1. PGPMint: Input Pattern -> GPU Backends -> 16-hex OpenPGP v4 Key ID -->
           <div class="vignette" data-index-viz="pgpmint">
-            <div class="vignette-head">
-              <span class="vignette-label">OpenPGP v4 &middot; Ed25519 &middot; 16-hex Key ID</span>
-            </div>
             <div class="schematic-flow">
               <div class="s-node" style="--step: 0;">
                 <span class="s-role">PATTERN</span>
@@ -162,26 +106,26 @@ const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
                 <path class="s-head" d="M19 3l5 4-5 4" />
               </svg>
               <div class="s-node s-node-key is-ok" style="--step: 1;">
-                <span class="s-role">KEY ID MATCH</span>
+                <span class="s-role">OPENPGP V4 &middot; ED25519</span>
                 <span class="key-code">4F90 2C11 8B7D <strong class="key-hit">1798</strong></span>
               </div>
             </div>
-            <div class="backend-row">
-              <span class="backend-pill">Vulkan</span>
-              <span class="backend-pill">Metal</span>
-              <span class="backend-pill">OpenCL</span>
-              <span class="backend-pill">DirectCompute</span>
+            <div class="stage-rail">
+              <span>Vulkan</span>
+              <span class="rail-dot">&middot;</span>
+              <span>Metal</span>
+              <span class="rail-dot">&middot;</span>
+              <span>OpenCL</span>
+              <span class="rail-dot">&middot;</span>
+              <span>DirectCompute</span>
             </div>
           </div>
 
-          <!-- 2. union-mcp: Agent Call -> SHA-256 Read Gate -> Persisted SQLite Receipt -->
+          <!-- 2. union-mcp: SHA-256 Read Gate -> Windows Native Host -> SQLite Receipt -->
           <div class="vignette" data-index-viz="union-mcp" hidden>
-            <div class="vignette-head">
-              <span class="vignette-label">Native Windows MCP Host &middot; stdio / loopback HTTP</span>
-            </div>
             <div class="schematic-flow">
               <div class="s-node" style="--step: 0;">
-                <span class="s-role">GATE</span>
+                <span class="s-role">1. GATE</span>
                 <span class="s-val">SHA-256 Read</span>
               </div>
               <svg class="s-arrow" viewBox="0 0 24 14" width="24" height="14" fill="none">
@@ -189,26 +133,27 @@ const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
                 <path class="s-head" d="M16 3l4 4-4 4" />
               </svg>
               <div class="s-node" style="--step: 1;">
-                <span class="s-role">HOST</span>
-                <span class="s-val">Native Exec</span>
+                <span class="s-role">2. HOST</span>
+                <span class="s-val">Windows Native</span>
               </div>
               <svg class="s-arrow" viewBox="0 0 24 14" width="24" height="14" fill="none">
                 <path class="s-track" d="M2 7h18" />
                 <path class="s-head" d="M16 3l4 4-4 4" />
               </svg>
               <div class="s-node is-ok" style="--step: 2;">
-                <span class="s-role">AUDIT</span>
-                <span class="s-val">SQLite Receipt</span>
+                <span class="s-role">3. RECEIPT</span>
+                <span class="s-val">SQLite Log</span>
               </div>
             </div>
-            <span class="vignette-foot">Verified instruction gate &middot; durable execution log</span>
+            <div class="stage-rail">
+              <span>stdio</span>
+              <span class="rail-dot">&middot;</span>
+              <span>127.0.0.1 HTTP</span>
+            </div>
           </div>
 
-          <!-- 3. codex-chatgpt-web: CLI / Agent -> Native Tool Bridge -> Retained Multi-OS Session -->
+          <!-- 3. codex-chatgpt-web: Client -> Native Tool Bridge -> Retained Session -->
           <div class="vignette" data-index-viz="codex-chatgpt-web" hidden>
-            <div class="vignette-head">
-              <span class="vignette-label">Maintained Fork &middot; miuuyy/codex-chatgpt-web</span>
-            </div>
             <div class="schematic-flow">
               <div class="s-node" style="--step: 0;">
                 <span class="s-role">CLIENT</span>
@@ -231,51 +176,53 @@ const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
                 <span class="s-val">Retained Session</span>
               </div>
             </div>
-            <div class="backend-row">
-              <span class="backend-pill">Windows</span>
-              <span class="backend-pill">macOS</span>
-              <span class="backend-pill">Linux</span>
-              <span class="backend-pill">Deterministic Lifecycle</span>
+            <div class="stage-rail">
+              <span>Windows / macOS / Linux</span>
+              <span class="rail-dot">&middot;</span>
+              <span>Deterministic lifecycle</span>
             </div>
           </div>
 
-          <!-- 4. wpf-devtools-mcp: Live Visual Tree -> Runtime Facet Readout (no hardcoded tool counts) -->
+          <!-- 4. wpf-devtools-mcp: Live Visual Tree -> Runtime Facet Readout -->
           <div class="vignette" data-index-viz="wpf-devtools-mcp" hidden>
-            <div class="vignette-head">
-              <span class="vignette-label">WPF Runtime Diagnostics &middot; Fail-closed MCP</span>
-            </div>
             <div class="wpf-split">
               <div class="quiet-tree" style="--step: 0;">
                 <span>&lt;MainWindow&gt;</span>
                 <span class="qt-in">&lt;DockPanel&gt;</span>
                 <span class="qt-hit">&lt;DataGrid ItemsSource="&#123;Binding&#125;" /&gt;</span>
               </div>
-              <div class="wpf-facets" style="--step: 1;">
-                <span class="facet-pill is-ok">Bindings</span>
-                <span class="facet-pill">Visual Tree</span>
-                <span class="facet-pill">Layout</span>
-                <span class="facet-pill">MVVM State</span>
+              <svg class="s-arrow wpf-arrow" viewBox="0 0 24 14" width="24" height="14" fill="none">
+                <path class="s-track" d="M2 7h18" />
+                <path class="s-head" d="M16 3l4 4-4 4" />
+              </svg>
+              <div class="wpf-readout" style="--step: 1;">
+                <span class="readout-item is-ok">Bindings</span>
+                <span class="readout-item">Visual Tree</span>
+                <span class="readout-item">Layout</span>
+                <span class="readout-item">MVVM State</span>
               </div>
+            </div>
+            <div class="stage-rail">
+              <span>Fail-closed MCP</span>
+              <span class="rail-dot">&middot;</span>
+              <span>Runtime inspection</span>
             </div>
           </div>
 
-          <!-- 5. NBTExplorerCLI: Read-only Inspect -> External Backup Plan -> Structured Commit -->
+          <!-- 5. NBTExplorerCLI: Read-only Inspect -> External Backup -> Structured JSON -->
           <div class="vignette" data-index-viz="nbtexplorercli" hidden>
-            <div class="vignette-head">
-              <span class="vignette-label">Minecraft Java Edition &middot; Offline Save Pipeline</span>
-            </div>
             <div class="schematic-flow">
               <div class="s-node" style="--step: 0;">
                 <span class="s-role">1. INSPECT</span>
-                <span class="s-val">Read-only Plan</span>
+                <span class="s-val">Read-only Diff</span>
               </div>
               <svg class="s-arrow" viewBox="0 0 24 14" width="24" height="14" fill="none">
                 <path class="s-track" d="M2 7h18" />
                 <path class="s-head" d="M16 3l4 4-4 4" />
               </svg>
               <div class="s-node" style="--step: 1;">
-                <span class="s-role">2. GUARD</span>
-                <span class="s-val">External Backup</span>
+                <span class="s-role">2. BACKUP</span>
+                <span class="s-val">Outside World</span>
               </div>
               <svg class="s-arrow" viewBox="0 0 24 14" width="24" height="14" fill="none">
                 <path class="s-track" d="M2 7h18" />
@@ -283,20 +230,21 @@ const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
               </svg>
               <div class="s-node is-ok" style="--step: 2;">
                 <span class="s-role">3. APPLY</span>
-                <span class="s-val">Structured JSON</span>
+                <span class="s-val">JSON Output</span>
               </div>
             </div>
-            <span class="vignette-foot">Reviewable diff plan &middot; backups outside world directory</span>
+            <div class="stage-rail">
+              <span>Minecraft Java Edition</span>
+              <span class="rail-dot">&middot;</span>
+              <span>Offline NBT</span>
+            </div>
           </div>
 
-          <!-- 6. unity-mcp: Shared HTTP Host 127.0.0.1:8080 -> Isolated Per-Request Instance Lanes -->
+          <!-- 6. unity-mcp: Shared HTTP Host 127.0.0.1:8080 -> Isolated Per-Request Lanes -->
           <div class="vignette" data-index-viz="unity-mcp" hidden>
-            <div class="vignette-head">
-              <span class="vignette-label">Shared Host &middot; 127.0.0.1:8080</span>
-            </div>
             <div class="unity-topology">
               <div class="s-node unity-hub" style="--step: 0;">
-                <span class="s-role">SHARED HTTP</span>
+                <span class="s-role">SHARED HOST</span>
                 <span class="s-val">127.0.0.1:8080</span>
               </div>
               <svg class="unity-fork" viewBox="0 0 22 66" width="22" height="66" fill="none">
@@ -306,15 +254,19 @@ const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
               <div class="quiet-lanes" style="--step: 1;">
                 <div class="lane-row">
                   <span class="lane-path">/mcp/<wbr />instance/<wbr />Alpha@a1b2</span>
-                  <span class="lane-tag">isolated</span>
+                  <span class="lane-state">isolated</span>
                 </div>
                 <div class="lane-row">
                   <span class="lane-path">/mcp/<wbr />instance/<wbr />Beta@c3d4</span>
-                  <span class="lane-tag">isolated</span>
+                  <span class="lane-state">isolated</span>
                 </div>
               </div>
             </div>
-            <span class="vignette-foot">CoplayDev/unity-mcp fork &middot; per-request state &middot; shared server lifetime</span>
+            <div class="stage-rail">
+              <span>Per-request state</span>
+              <span class="rail-dot">&middot;</span>
+              <span>Shared server lifetime</span>
+            </div>
           </div>
         </div>
 
@@ -332,25 +284,16 @@ const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
               >
                 <div class="preview-head">
                   <h3 class="preview-name">{proj.name}</h3>
-                  <div class="preview-badges">
-                    <span class:list={['kind-pill', proj.kind === 'fork' && 'kind-pill-fork']}>
-                      {proj.kind === 'original' ? copy.labels.original : copy.labels.fork}
+                  {proj.upstream && (
+                    <span class="upstream-ref">
+                      {copy.labels.upstreamOf} {proj.upstream}
                     </span>
-                    {proj.upstream && (
-                      <span class="upstream-ref">
-                        {copy.labels.upstreamOf} {proj.upstream}
-                      </span>
-                    )}
-                  </div>
+                  )}
                 </div>
 
                 <p class="preview-story">{proj.story[locale]}</p>
 
-                <div class="stack-pills">
-                  {proj.stack.map((tech) => (
-                    <span class="stack-pill">{tech}</span>
-                  ))}
-                </div>
+                <p class="stack-line">{proj.stack.join(' \u00b7 ')}</p>
 
                 <div class="preview-links">
                   <a class="text-link" href={proj.repoUrl} target="_blank" rel="noopener noreferrer">
@@ -379,50 +322,45 @@ const upstreamLayers = STACK_LAYERS.filter((g) => g.scope === 'upstream');
   </div>
 </section>
 
-<!-- ZONE 03: Quiet Polarity-Inverted Upstream Band (Scannable 2x2 Hairline Grid) -->
+<!-- ZONE 03: Polarity-Inverted Merged Upstream Patches (Clean 2x2 Hairline Grid) -->
 <section id="upstream" class="inverted-wrap" data-reveal data-section="upstream">
   <div class="inverted-sheet">
     <div class="studio-container">
       <div class="zone-header">
-        <p class="eyebrow inv-eyebrow">{copy.upstream.eyebrow}</p>
         <h2 class="zone-title inv-title">{copy.upstream.heading}</h2>
-        <p class="zone-sub inv-sub">{copy.upstream.sub}</p>
       </div>
 
       <div class="hairline-grid">
         {
-          CONTRIBUTIONS.map((item) => (
-            <a class="hairline-cell" href={item.url} target="_blank" rel="noopener noreferrer">
-              <div class="hairline-top">
-                <div class="hairline-badges">
-                  <span class="inv-lang-pill">{item.language}</span>
-                  <span class="inv-area-tag">{item.area[locale]}</span>
-                  <span class="inv-merged-pill">
-                    <svg viewBox="0 0 14 14" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="4" cy="3.5" r="1.5" />
-                      <circle cx="4" cy="10.5" r="1.5" />
-                      <circle cx="10.5" cy="9.5" r="1.5" />
-                      <path d="M4 5v4M4 5c0 2.8 2 4.5 5 4.5" />
-                    </svg>
-                    <span>{copy.labels.merged}</span>
-                  </span>
+          CONTRIBUTIONS.map((item) => {
+            const [owner, name] = splitRepo(item.repo);
+            return (
+              <a class="hairline-cell" href={item.url} target="_blank" rel="noopener noreferrer">
+                <div class="pr-head">
+                  <h3 class="pr-title">
+                    <span class="pr-repo">
+                      {owner}<wbr />{name}
+                    </span>
+                    <span class="pr-num">#{item.prNumber}</span>
+                  </h3>
+                  <span class="hairline-arrow" aria-hidden="true">&nearr;</span>
                 </div>
-                <span class="hairline-arrow" aria-hidden="true">&nearr;</span>
-              </div>
-              <h3 class="pr-title">
-                <span class="pr-repo">{item.repo}</span>
-                <span class="pr-num">#{item.prNumber}</span>
-              </h3>
-              <p>{item.summary[locale]}</p>
-            </a>
-          ))
+                <div class="pr-meta">
+                  <span class="pr-lang">{item.language}</span>
+                  <span class="pr-dot" aria-hidden="true">&middot;</span>
+                  <span class="pr-area">{item.area[locale]}</span>
+                </div>
+                <p class="pr-summary">{item.summary[locale]}</p>
+              </a>
+            );
+          })
         }
       </div>
     </div>
   </div>
 </section>
 
-<!-- ZONE 04: Warm Human Closing -->
+<!-- ZONE 04: Quiet Human Sign-off -->
 <section class="studio-zone zone-closing" data-reveal>
   <div class="studio-container closing-inner">
     <div class="closing-lead">
