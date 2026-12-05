@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroStage from './HeroStage.astro';
 import ShowcaseChapters from './ShowcaseChapters.astro';
-import CommandPalette from './CommandPalette.astro';
 import { SITE, UI_COPY, type Locale } from '../data/profile';
 
 interface Props {
@@ -14,7 +13,7 @@ const copy = UI_COPY[locale];
 ---
 
 <BaseLayout locale={locale}>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content">{copy.a11y.skipToContent}</a>
 
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
@@ -24,7 +23,7 @@ const copy = UI_COPY[locale];
       </a>
 
       <div class="topbar-right">
-        <nav class="topbar-nav" aria-label="Primary navigation">
+        <nav class="topbar-nav" aria-label={copy.a11y.primaryNav}>
           <a href="#about">{copy.nav.about}</a>
           <a href="#work">{copy.nav.work}</a>
           <a href="#upstream">{copy.nav.upstream}</a>
@@ -38,11 +37,10 @@ const copy = UI_COPY[locale];
             id="theme-toggle-btn"
             class="quiet-btn"
             type="button"
-            data-dark-label={copy.labels.themeDark}
-            data-light-label={copy.labels.themeLight}
-            aria-label="Toggle color theme"
+            data-dark-label={copy.labels.themeToDark}
+            data-light-label={copy.labels.themeToLight}
           >
-            <span id="theme-toggle-text">{copy.labels.themeLight}</span>
+            <span id="theme-toggle-text">{copy.labels.themeToLight}</span>
           </button>
         </div>
       </div>
@@ -66,13 +64,11 @@ const copy = UI_COPY[locale];
     </div>
   </footer>
 
-  <CommandPalette locale={locale} />
-
   <script>
     const root = document.documentElement;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Theme toggle
+    // 1. Theme toggle (visible label doubles as accessible name for WCAG 2.5.3)
     const themeBtn = document.getElementById('theme-toggle-btn') as HTMLButtonElement | null;
     const themeText = document.getElementById('theme-toggle-text');
 
@@ -80,7 +76,7 @@ const copy = UI_COPY[locale];
       if (!themeBtn || !themeText) return;
       const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
       themeText.textContent =
-        current === 'dark' ? (themeBtn.dataset.lightLabel ?? 'Light') : (themeBtn.dataset.darkLabel ?? 'Dark');
+        current === 'dark' ? (themeBtn.dataset.lightLabel ?? 'Light mode') : (themeBtn.dataset.darkLabel ?? 'Dark mode');
     }
 
     function toggleTheme() {
@@ -97,7 +93,7 @@ const copy = UI_COPY[locale];
     syncThemeButton();
     themeBtn?.addEventListener('click', toggleTheme);
 
-    // 2. Live Taipei time in Hero portrait metadata
+    // 2. Live Taipei clock in Hero portrait metadata
     const clockEl = document.getElementById('taipei-clock');
     const updateClock = () => {
       if (!clockEl) return;
@@ -116,7 +112,7 @@ const copy = UI_COPY[locale];
     updateClock();
     window.setInterval(updateClock, 30000);
 
-    // 3. Topbar frost on scroll + subtle reveal choreography
+    // 3. Topbar frost on scroll + progressive scroll reveal
     const topbar = document.getElementById('topbar');
     const syncTopbar = () => {
       topbar?.classList.toggle('is-scrolled', window.scrollY > 20);
@@ -161,16 +157,23 @@ const copy = UI_COPY[locale];
       sweepReveal();
     }
 
-    // 4. Interactive Studio Index (hover + click preview switcher)
+    // 4. Accessible Studio Index Tabs (click + roving tabindex + arrow keys, no diagonal hover misfire)
     const indexItems = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-index-item]'));
     const indexPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-index-panel]'));
     const indexVizs = Array.from(document.querySelectorAll<HTMLElement>('[data-index-viz]'));
 
-    const selectIndexItem = (slug: string) => {
-      indexItems.forEach((btn) => {
-        const active = btn.dataset.indexItem === slug;
+    const selectIndex = (targetIdx: number, moveFocus: boolean) => {
+      const count = indexItems.length;
+      if (count === 0) return;
+      const idx = ((targetIdx % count) + count) % count;
+      const activeBtn = indexItems[idx];
+      const slug = activeBtn.dataset.indexItem ?? '';
+
+      indexItems.forEach((btn, i) => {
+        const active = i === idx;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-selected', String(active));
+        btn.setAttribute('tabindex', active ? '0' : '-1');
       });
       indexPanels.forEach((p) => {
         p.hidden = p.dataset.indexPanel !== slug;
@@ -178,151 +181,28 @@ const copy = UI_COPY[locale];
       indexVizs.forEach((v) => {
         v.hidden = v.dataset.indexViz !== slug;
       });
+      if (moveFocus) {
+        activeBtn.focus();
+      }
     };
 
-    indexItems.forEach((btn) => {
-      const slug = btn.dataset.indexItem ?? 'pgpmint';
-      btn.addEventListener('click', () => selectIndexItem(slug));
-      btn.addEventListener('mouseenter', () => {
-        if (window.matchMedia('(hover: hover)').matches) {
-          selectIndexItem(slug);
+    indexItems.forEach((btn, idx) => {
+      btn.addEventListener('click', () => selectIndex(idx, false));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          selectIndex(idx + 1, true);
+        } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          selectIndex(idx - 1, true);
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          selectIndex(0, true);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          selectIndex(indexItems.length - 1, true);
         }
       });
     });
-
-    // Subtle PGPMint key stream ticker
-    const gpuTail = document.getElementById('studio-gpu-tail');
-    if (gpuTail && !reducedMotion) {
-      const hex = '0123456789ABCDEF';
-      const chunk = () =>
-        Array.from({ length: 4 }, () => hex[Math.floor(Math.random() * 16)]).join('');
-      window.setInterval(() => {
-        gpuTail.textContent = `${chunk()} ${chunk()} ${chunk()} ${chunk()}`;
-      }, 1250);
-    }
-
-    // 5. Silent power-user Command Palette (Ctrl/Cmd + K)
-    interface PaletteCommand {
-      id: string;
-      label: string;
-      meta: string;
-      type: 'anchor' | 'external' | 'route' | 'action';
-      target: string;
-    }
-
-    const palette = document.getElementById('cmd-palette') as HTMLElement | null;
-    const paletteInput = document.getElementById('cmd-palette-input') as HTMLInputElement | null;
-    const paletteList = document.getElementById('cmd-palette-list') as HTMLUListElement | null;
-
-    if (palette && paletteInput && paletteList) {
-      const allCommands: PaletteCommand[] = JSON.parse(palette.dataset.commands ?? '[]');
-      const emptyLabel = palette.dataset.empty ?? 'No matching items.';
-      let filtered = allCommands;
-      let activeIndex = 0;
-
-      const closePalette = () => {
-        palette.hidden = true;
-      };
-
-      const executeCommand = (cmd: PaletteCommand) => {
-        closePalette();
-        if (cmd.type === 'action' && cmd.target === 'toggle-theme') {
-          toggleTheme();
-        } else if (cmd.type === 'anchor') {
-          const target = document.querySelector<HTMLElement>(cmd.target);
-          target?.classList.add('is-visible');
-          target?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-        } else if (cmd.type === 'route') {
-          window.location.href = cmd.target;
-        } else if (cmd.type === 'external') {
-          window.open(cmd.target, '_blank', 'noopener,noreferrer');
-        }
-      };
-
-      const updateSelection = () => {
-        paletteList.querySelectorAll<HTMLLIElement>('.palette-item').forEach((el, idx) => {
-          el.setAttribute('aria-selected', String(idx === activeIndex));
-          if (idx === activeIndex) el.scrollIntoView({ block: 'nearest' });
-        });
-      };
-
-      const renderList = () => {
-        paletteList.replaceChildren();
-        if (filtered.length === 0) {
-          const li = document.createElement('li');
-          li.className = 'palette-empty';
-          li.textContent = emptyLabel;
-          paletteList.appendChild(li);
-          return;
-        }
-        filtered.forEach((cmd, idx) => {
-          const li = document.createElement('li');
-          li.className = 'palette-item';
-          li.setAttribute('role', 'option');
-          li.setAttribute('aria-selected', String(idx === activeIndex));
-          const labelSpan = document.createElement('span');
-          labelSpan.textContent = cmd.label;
-          const metaSpan = document.createElement('span');
-          metaSpan.className = 'palette-item-meta';
-          metaSpan.textContent = cmd.meta;
-          li.append(labelSpan, metaSpan);
-          li.addEventListener('mouseenter', () => {
-            activeIndex = idx;
-            updateSelection();
-          });
-          li.addEventListener('click', () => executeCommand(cmd));
-          paletteList.appendChild(li);
-        });
-      };
-
-      const openPalette = () => {
-        palette.hidden = false;
-        paletteInput.value = '';
-        filtered = allCommands;
-        activeIndex = 0;
-        renderList();
-        paletteInput.focus();
-      };
-
-      palette.addEventListener('click', (e) => {
-        if (e.target === palette) closePalette();
-      });
-
-      paletteInput.addEventListener('input', () => {
-        const q = paletteInput.value.trim().toLowerCase();
-        filtered = q
-          ? allCommands.filter(
-              (c) => c.label.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q),
-            )
-          : allCommands;
-        activeIndex = 0;
-        renderList();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          if (palette.hidden) openPalette();
-          else closePalette();
-          return;
-        }
-        if (palette.hidden) return;
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          closePalette();
-        } else if (e.key === 'ArrowDown' && filtered.length > 0) {
-          e.preventDefault();
-          activeIndex = (activeIndex + 1) % filtered.length;
-          updateSelection();
-        } else if (e.key === 'ArrowUp' && filtered.length > 0) {
-          e.preventDefault();
-          activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
-          updateSelection();
-        } else if (e.key === 'Enter' && filtered[activeIndex]) {
-          e.preventDefault();
-          executeCommand(filtered[activeIndex]);
-        }
-      });
-    }
   </script>
 </BaseLayout>

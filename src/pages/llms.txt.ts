@@ -2,10 +2,11 @@ import type { APIRoute } from 'astro';
 import {
   ABOUT_NOTES,
   CONTRIBUTIONS,
-  CORE_STACK,
+  PRIMARY_STACK,
   PROJECTS,
   SITE,
   UI_COPY,
+  UPSTREAM_STACK,
 } from '../data/profile';
 
 export const GET: APIRoute = () => {
@@ -29,11 +30,11 @@ export const GET: APIRoute = () => {
     '',
     ...ABOUT_NOTES.map((n) => `- ${n.label.en}: ${n.body.en}`),
     '',
-    "## Things I've Built (Recent Snapshots)",
+    "## Things I've Built",
     '',
     ...PROJECTS.map((p) => {
       const extra = [
-        p.upstream ? `Fork of ${p.upstream}` : 'Original',
+        p.upstream ? `Fork of ${p.upstream}` : 'Personal project',
         p.siteUrl ? `Docs: ${p.siteUrl}` : null,
       ]
         .filter(Boolean)
@@ -47,9 +48,10 @@ export const GET: APIRoute = () => {
       (c) => `- [${c.repo}#${c.prNumber}](${c.url}) (${c.language}, ${c.status}): ${c.summary.en}`,
     ),
     '',
-    '## Languages & Tools',
+    '## Languages',
     '',
-    CORE_STACK.join(', '),
+    `- Main: ${PRIMARY_STACK.join(', ')}`,
+    `- Upstream contributions: ${UPSTREAM_STACK.join(', ')}`,
     '',
   ];
 

@@ -7,6 +7,7 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  noindex?: boolean;
 }
 
 const {
@@ -14,9 +15,10 @@ const {
   title = UI_COPY[locale].metaTitle,
   description = UI_COPY[locale].metaDescription,
   canonicalPath = locale === 'en' ? '/' : '/zh-TW/',
+  noindex = false,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const canonicalUrl = canonicalPath ? new URL(canonicalPath, SITE.url).toString() : null;
 const enUrl = new URL('/', SITE.url).toString();
 const zhUrl = new URL('/zh-TW/', SITE.url).toString();
 ---
@@ -30,18 +32,23 @@ const zhUrl = new URL('/zh-TW/', SITE.url).toString();
     <meta name="description" content={description} />
     <meta name="author" content={SITE.name} />
     <meta name="color-scheme" content="dark light" />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="zh-Hant" href={zhUrl} />
-    <link rel="alternate" hreflang="x-default" href={enUrl} />
-    <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="zh-Hant" href={zhUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+        <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version" />
+      </>
+    )}
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:image" content={new URL('/avatar.jpg', SITE.url).toString()} />
     <meta name="twitter:card" content="summary" />
@@ -59,6 +66,7 @@ const zhUrl = new URL('/zh-TW/', SITE.url).toString();
 
     <script is:inline>
       (() => {
+        document.documentElement.classList.add('js');
         try {
           const saved = localStorage.getItem('evan-theme');
           const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;

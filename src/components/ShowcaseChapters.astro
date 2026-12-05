@@ -2,10 +2,11 @@
 import {
   ABOUT_NOTES,
   CONTRIBUTIONS,
-  CORE_STACK,
+  PRIMARY_STACK,
   PROJECTS,
   SITE,
   UI_COPY,
+  UPSTREAM_STACK,
   type Locale,
 } from '../data/profile';
 
@@ -26,10 +27,16 @@ const copy = UI_COPY[locale];
         <span>{copy.about.pullQuoteLead}</span>
         <span class="text-dim">{copy.about.pullQuoteDim}</span>
       </h2>
-      <p class="about-stack">
-        <span class="text-dim">{copy.about.stackPrefix}</span>
-        <span>{CORE_STACK.join(' · ')}</span>
-      </p>
+      <div class="about-stack">
+        <p>
+          <span class="text-dim">{copy.about.stackPrefix}</span>{' '}
+          <span>{PRIMARY_STACK.join(' · ')}</span>
+        </p>
+        <p>
+          <span class="text-dim">{copy.about.upstreamStackPrefix}</span>{' '}
+          <span>{UPSTREAM_STACK.join(' · ')}</span>
+        </p>
+      </div>
     </div>
 
     <div class="about-right">
@@ -45,7 +52,7 @@ const copy = UI_COPY[locale];
   </div>
 </section>
 
-<!-- ZONE 02: Interactive Studio Index (Projects as Curated Notebooks, Hover/Click Preview) -->
+<!-- ZONE 02: Interactive Studio Index (Click/Keyboard Accessible Tabs + Static Architectural Sketches) -->
 <section id="work" class="studio-zone" data-reveal>
   <div class="studio-container">
     <div class="zone-header">
@@ -55,13 +62,16 @@ const copy = UI_COPY[locale];
     </div>
 
     <div class="index-layout">
-      <ul class="index-list" role="tablist" aria-label={copy.work.heading}>
+      <ul class="index-list" role="tablist" aria-label={copy.a11y.projectTabs}>
         {
           PROJECTS.map((proj, idx) => (
-            <li>
+            <li role="presentation">
               <button
                 type="button"
                 role="tab"
+                id={`tab-${proj.slug}`}
+                aria-controls={`panel-${proj.slug}`}
+                tabindex={idx === 0 ? '0' : '-1'}
                 class:list={['index-row', idx === 0 && 'is-active']}
                 aria-selected={idx === 0 ? 'true' : 'false'}
                 data-index-item={proj.slug}
@@ -78,18 +88,18 @@ const copy = UI_COPY[locale];
       </ul>
 
       <div class="preview-card">
-        <div class="preview-stage">
-          <!-- PGPMint subtle vignette -->
+        <div class="preview-stage" aria-hidden="true">
+          <!-- PGPMint static valid 16-hex Key ID sketch -->
           <div class="vignette" data-index-viz="pgpmint">
-            <span class="vignette-label">OpenPGP v4 · Ed25519</span>
+            <span class="vignette-label">OpenPGP v4 · Ed25519 · 16-hex Key ID</span>
             <div class="key-line">
-              <strong class="key-hit">EVAN</strong>
-              <span id="studio-gpu-tail">4F90 2C11 8B7D 0E63</span>
+              <span>4F90 2C11 8B7D</span>
+              <strong class="key-hit">1798</strong>
             </div>
-            <div class="quiet-bar"><span class="quiet-sweep"></span></div>
+            <span class="vignette-foot">Vulkan &middot; Metal &middot; OpenCL &middot; DirectCompute</span>
           </div>
 
-          <!-- union-mcp subtle vignette -->
+          <!-- union-mcp static architectural sketch -->
           <div class="vignette" data-index-viz="union-mcp" hidden>
             <span class="vignette-label">Native Windows MCP Host</span>
             <div class="quiet-flow">
@@ -97,23 +107,25 @@ const copy = UI_COPY[locale];
               <span class="q-line"></span>
               <span class="q-node">Native Exec</span>
               <span class="q-line"></span>
-              <span class="q-node is-ok">Receipt</span>
+              <span class="q-node is-ok">SQLite Receipt</span>
             </div>
+            <span class="vignette-foot">stdio &middot; loopback Streamable HTTP</span>
           </div>
 
-          <!-- codex-chatgpt-web subtle vignette -->
+          <!-- codex-chatgpt-web static architectural sketch -->
           <div class="vignette" data-index-viz="codex-chatgpt-web" hidden>
-            <span class="vignette-label">Maintained Enhanced Fork</span>
+            <span class="vignette-label">Maintained Fork · miuuyy/codex-chatgpt-web</span>
             <div class="quiet-flow">
               <span class="q-node">Codex / Claude</span>
               <span class="q-line"></span>
-              <span class="q-node">Retained Session</span>
+              <span class="q-node is-ok">Retained Session</span>
             </div>
+            <span class="vignette-foot">Windows &middot; macOS &middot; Linux</span>
           </div>
 
-          <!-- wpf-devtools-mcp subtle vignette -->
+          <!-- wpf-devtools-mcp static visual tree sketch -->
           <div class="vignette" data-index-viz="wpf-devtools-mcp" hidden>
-            <span class="vignette-label">80 WPF-Native MCP Tools</span>
+            <span class="vignette-label">WPF Runtime Diagnostics · MCP</span>
             <div class="quiet-tree">
               <span>&lt;MainWindow&gt;</span>
               <span class="qt-in">&lt;DockPanel&gt;</span>
@@ -121,32 +133,42 @@ const copy = UI_COPY[locale];
             </div>
           </div>
 
-          <!-- unity-mcp subtle vignette -->
-          <div class="vignette" data-index-viz="unity-mcp" hidden>
-            <span class="vignette-label">Multi-Editor HTTP Isolation</span>
-            <div class="quiet-lanes">
-              <span>Editor A &middot; :8080 &middot; isolated state</span>
-              <span>Editor B &middot; :8081 &middot; isolated state</span>
-            </div>
-          </div>
-
-          <!-- NBTExplorerCLI subtle vignette -->
+          <!-- NBTExplorerCLI static transaction sketch -->
           <div class="vignette" data-index-viz="nbtexplorercli" hidden>
             <span class="vignette-label">Offline World &amp; Localization CLI</span>
             <div class="quiet-flow">
               <span class="q-node">Plan</span>
               <span class="q-line"></span>
-              <span class="q-node">Backup</span>
+              <span class="q-node">External Backup</span>
               <span class="q-line"></span>
               <span class="q-node is-ok">Commit</span>
             </div>
+            <span class="vignette-foot">Minecraft Java Edition &middot; structured JSON</span>
+          </div>
+
+          <!-- unity-mcp accurate single-host multi-instance routing sketch -->
+          <div class="vignette" data-index-viz="unity-mcp" hidden>
+            <span class="vignette-label">Shared Host · 127.0.0.1:8080</span>
+            <div class="quiet-lanes">
+              <span>/mcp/instance/Alpha@a1b2 &middot; per-request state</span>
+              <span>/mcp/instance/Beta@c3d4 &middot; per-request state</span>
+            </div>
+            <span class="vignette-foot">CoplayDev/unity-mcp fork &middot; shared server lifetime</span>
           </div>
         </div>
 
         <div class="preview-body">
           {
             PROJECTS.map((proj, idx) => (
-              <div class="preview-copy" data-index-panel={proj.slug} hidden={idx !== 0}>
+              <div
+                id={`panel-${proj.slug}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${proj.slug}`}
+                tabindex="0"
+                class="preview-copy"
+                data-index-panel={proj.slug}
+                hidden={idx !== 0}
+              >
                 <div class="preview-meta">
                   <span>{proj.kind === 'original' ? copy.labels.original : copy.labels.fork}</span>
                   <span>&middot;</span>
@@ -221,8 +243,6 @@ const copy = UI_COPY[locale];
       <a class="text-link" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
         X ({SITE.xHandle}) &nearr;
       </a>
-      <a class="text-link text-link-muted" href="/llms.txt">/llms.txt</a>
-      <a class="text-link text-link-muted" href="/index.md">/index.md</a>
     </div>
   </div>
 </section>

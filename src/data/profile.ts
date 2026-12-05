@@ -44,7 +44,7 @@ export const SITE = {
   xUrl: 'https://x.com/EvanLau1798',
   xHandle: '@EvanLau1798',
   updatedMonth: {
-    en: 'Dec 2026',
+    en: 'DEC 2026',
     'zh-TW': '2026.12',
   },
 } as const;
@@ -53,7 +53,13 @@ export const UI_COPY = {
   en: {
     metaTitle: 'Evan Lau',
     metaDescription:
-      'Evan Lau (@Evanlau1798) — Independent software developer in Taiwan exploring systems, developer tools, AI agent hosts, and open source.',
+      'Evan Lau (@Evanlau1798), a systems-oriented software developer in Taiwan building developer tools, local AI agent hosts, and cross-platform software.',
+    a11y: {
+      skipToContent: 'Skip to main content',
+      primaryNav: 'Primary navigation',
+      introRegion: 'Introduction',
+      projectTabs: 'Recent projects',
+    },
     nav: {
       about: 'About',
       work: 'Work',
@@ -62,34 +68,35 @@ export const UI_COPY = {
     hero: {
       greeting: "Hi, I'm",
       name: 'Evan Lau.',
-      bio: 'An independent developer in Taiwan. Most of what I build starts from a sudden curiosity or an annoying snag — I like digging down to see how things actually work and turning that into practical tools.',
+      bio: 'A systems-oriented software developer in Taiwan. Most things I build begin with a direct question or a snag in my own workflow. I like digging into how software behaves underneath and turning what I find into practical tools.',
       scrollHint: 'Scroll',
     },
     now: {
-      eyebrow: 'ON MY DESK · DEC 2026',
-      text: 'Lately I have been spending time on native local AI agent hosts, heterogeneous GPU & cross-platform desktop performance, and sending root-cause fixes upstream when something breaks beneath me.',
+      prefix: 'ON MY DESK',
+      text: 'Working on a native Windows MCP host, GPU and desktop tooling across Windows, macOS, and Linux, and upstream fixes when I run into lower-level bugs in software I use.',
     },
     about: {
       eyebrow: 'ABOUT',
-      pullQuoteLead: 'I rarely stay inside one stack —',
-      pullQuoteDim: 'I just follow the problem.',
-      stackPrefix: 'Tools & languages I reach for:',
+      pullQuoteLead: 'I rarely stay in one stack.',
+      pullQuoteDim: 'I follow the problem.',
+      stackPrefix: 'Main languages:',
+      upstreamStackPrefix: 'Also contributed upstream in:',
     },
     work: {
       eyebrow: "THINGS I'VE BUILT",
-      heading: 'Recent snapshots',
-      sub: 'Ideas come together quickly once a question clicks. Hover or click any item to look closer.',
+      heading: 'Recent projects',
+      sub: 'Ideas tend to move fast once a question clicks. Select any project to see why it started.',
     },
     upstream: {
       eyebrow: 'UPSTREAM',
       heading: 'Patches sent back',
-      sub: 'When an open-source tool hits a snag underneath, I like tracing the root cause and contributing the fix back.',
+      sub: 'When open-source software I use hits a bug underneath, I like tracing the cause and sending the fix upstream.',
     },
     closing: {
-      note: 'If you want to talk systems, developer tools, or an interesting idea, feel free to reach out on GitHub or X.',
+      note: 'If you want to talk systems, developer tools, or an idea worth exploring, you can find me on GitHub or X.',
     },
     labels: {
-      original: 'Original',
+      original: 'Personal project',
       fork: 'Fork',
       repo: 'GitHub',
       docs: 'Docs',
@@ -97,16 +104,20 @@ export const UI_COPY = {
       merged: 'Merged',
       switchLang: '繁中',
       switchLangHref: '/zh-TW/',
-      themeDark: 'Dark',
-      themeLight: 'Light',
-      palettePlaceholder: 'Jump to section, project, or action...',
-      paletteEmpty: 'No matching items.',
+      themeToDark: 'Dark mode',
+      themeToLight: 'Light mode',
     },
   },
   'zh-TW': {
     metaTitle: 'Evan Lau',
     metaDescription:
-      'Evan Lau（@Evanlau1798）— 在台灣寫程式的獨立開發者，喜歡深入系統底層並把靈感與真實痛點做成順手的工具。',
+      'Evan Lau（@Evanlau1798），來自台灣的系統導向軟體開發者，喜歡深入系統底層並把靈感與真實痛點做成順手的工具。',
+    a11y: {
+      skipToContent: '跳至主要內容',
+      primaryNav: '主要導覽',
+      introRegion: '個人簡介',
+      projectTabs: '近期作品清單',
+    },
     nav: {
       about: '關於',
       work: '作品',
@@ -115,23 +126,24 @@ export const UI_COPY = {
     hero: {
       greeting: '你好，我是',
       name: 'Evan Lau。',
-      bio: '在台灣寫程式的獨立開發者。多數作品都起於一時冒出來的念頭，或日常裡卡手的小問題——我喜歡順著它一路挖進底層，最後做出真的順手的工具。',
+      bio: '來自台灣的系統導向軟體開發者。多數作品都起於一時冒出來的念頭，或日常裡卡手的小問題——我喜歡順著它一路挖進底層，最後做出真的順手的工具。',
       scrollHint: '往下閱讀',
     },
     now: {
-      eyebrow: '最近在忙的事 · 2026.12',
-      text: '這陣子主要在打磨本機原生 AI Agent 工具層、研究跨平台 GPU 與桌面軟體效能，也在使用開源工具遇到底層問題時順手把修正送回上游。',
+      prefix: '最近在忙的事',
+      text: '這陣子主要在打磨 Windows 本機原生 MCP Host、跨平台 GPU 與桌面工具效能，也在使用開源軟體遇到底層問題時把修正送回上游。',
     },
     about: {
       eyebrow: '關於我',
       pullQuoteLead: '比起把自己固定在某個領域，',
       pullQuoteDim: '我更常跟著問題本身走。',
-      stackPrefix: '平常順手會用到的技術：',
+      stackPrefix: '主要使用的語言：',
+      upstreamStackPrefix: '也曾在上游貢獻：',
     },
     work: {
       eyebrow: '做過的一些東西',
-      heading: '近期的幾個切片',
-      sub: '很多想法一旦對了就會迅速成形。滑過或點擊左邊任何一項，可以看看當初為什麼做它。',
+      heading: '近期做過的作品',
+      sub: '很多想法一旦成形就會快速動手做。點選任一項目可查看起點與專案連結。',
     },
     upstream: {
       eyebrow: '上游修正',
@@ -142,7 +154,7 @@ export const UI_COPY = {
       note: '如果你想聊聊系統底層、開發工具，或任何有趣的點子，歡迎在 GitHub 或 X 找到我。',
     },
     labels: {
-      original: '自有',
+      original: '個人專案',
       fork: '維護 Fork',
       repo: 'GitHub',
       docs: '文件',
@@ -150,10 +162,8 @@ export const UI_COPY = {
       merged: '已合併',
       switchLang: 'EN',
       switchLangHref: '/',
-      themeDark: '深色',
-      themeLight: '淺色',
-      palettePlaceholder: '搜尋章節、專案或快捷操作...',
-      paletteEmpty: '找不到相符項目。',
+      themeToDark: '切換深色',
+      themeToLight: '切換淺色',
     },
   },
 } as const;
@@ -162,21 +172,21 @@ export const ABOUT_NOTES: AboutNote[] = [
   {
     label: { en: 'How things start', 'zh-TW': '關於靈感' },
     body: {
-      en: 'Many of my projects begin as quick experiments sparked by an immediate itch — some grow into cross-platform desktop apps, while others exist simply to answer a sharp technical question.',
+      en: 'Many projects start as quick experiments to scratch an immediate itch. Some turn into desktop apps for Windows, macOS, and Linux; others simply answer a question that was nagging me.',
       'zh-TW': '很多專案都是一時起念、迅速動手做出來的；有些最後長成了跨平台桌面軟體，有些單純是為了解開當下卡住我的某個底層疑惑。',
     },
   },
   {
-    label: { en: 'No framework dogma', 'zh-TW': '不拘泥工具' },
+    label: { en: 'Picking the right layer', 'zh-TW': '不拘泥工具' },
     body: {
-      en: 'I do not tie myself to one language or ecosystem. Whether the problem lives in C#, TypeScript, Python, Swift, C++, or Rust, I prefer dropping straight to whichever layer fits cleanly.',
-      'zh-TW': '我不太把自己綁在特定語言或框架裡。不管是 C#、TypeScript、Python、Swift、C++ 或 Rust，哪一層離問題最近就往哪一層寫。',
+      en: 'I do not stay inside one language or framework. Depending on where the problem lives, I work in C#, TypeScript, Python, or Swift, and dive into C++ or Rust when fixing upstream code.',
+      'zh-TW': '我不太把自己綁在特定語言或框架裡。視問題所在層級選用 C#、TypeScript、Python 或 Swift，修上游底層時也會直接進到 C++ 或 Rust。',
     },
   },
   {
-    label: { en: 'Verifiable & usable', 'zh-TW': '在意真實結果' },
+    label: { en: 'Checking real behavior', 'zh-TW': '在意真實結果' },
     body: {
-      en: 'I care about knowing whether something actually works rather than assuming it does — keeping trust boundaries explicit, documenting unknowns honestly, and packaging tools others can actually install.',
+      en: 'I prefer testing against real behavior over guessing. Keeping boundaries clear, noting what is not yet verified, and packaging tools cleanly so others can actually run them matters to me.',
       'zh-TW': '比起聽起來很厲害，我更在意東西是不是真的跑得對、邊界清不清楚，也喜歡把好用的工具整理到別人下載就能直接用。',
     },
   },
@@ -189,10 +199,10 @@ export const PROJECTS: ProjectEntry[] = [
     kind: 'original',
     tag: { en: 'GPU · Native', 'zh-TW': 'GPU · 原生桌面' },
     story: {
-      en: 'Started from wondering how fast GPU backends could search custom OpenPGP v4 (Ed25519) Key IDs — ended up shipping native WinUI 3, SwiftUI, and Avalonia apps plus a CLI across Vulkan, Metal, OpenCL, and DirectCompute.',
-      'zh-TW': '一開始只是好奇用 GPU 跑 OpenPGP v4（Ed25519）自訂 Key ID 能衝多快，最後做成了橫跨 Vulkan、Metal、OpenCL、DirectCompute 與三平台原生介面的完整工具。',
+      en: 'I wanted to see how fast GPU backends could search custom 16-hex OpenPGP v4 (Ed25519) Key IDs. It grew into native Windows, macOS, and Linux apps plus a CLI across Vulkan, Metal, OpenCL, and DirectCompute.',
+      'zh-TW': '一開始只是好奇用 GPU 跑 16 位 hex 的 OpenPGP v4（Ed25519）自訂 Key ID 能衝多快，最後做成了橫跨 Vulkan、Metal、OpenCL、DirectCompute 與三平台原生介面的工具。',
     },
-    stack: ['C# / .NET', 'SwiftUI · WinUI 3 · Avalonia', 'Vulkan / Metal / OpenCL'],
+    stack: ['C#', '.NET', 'SwiftUI', 'WinUI 3', 'Avalonia', 'Vulkan', 'Metal', 'OpenCL'],
     repoUrl: 'https://github.com/Evanlau1798/PGPMint',
     releasesUrl: 'https://github.com/Evanlau1798/PGPMint/releases/latest',
   },
@@ -200,24 +210,24 @@ export const PROJECTS: ProjectEntry[] = [
     slug: 'union-mcp',
     name: 'union-mcp',
     kind: 'original',
-    tag: { en: 'Agent Host', 'zh-TW': '本機 MCP Host' },
+    tag: { en: 'MCP Host', 'zh-TW': '本機 MCP Host' },
     story: {
-      en: 'Grew out of frustration with AI agents skipping project rules or replaying uncertain side effects. A lightweight native Windows MCP host with SHA-256 reading gates and durable SQLite receipts.',
-      'zh-TW': '因為受夠 AI Agent 常常略過規範或重送不明操作而寫的 Windows 原生本機 MCP Host，加入 SHA-256 前置閱讀閘門與 SQLite 持久化操作回執。',
+      en: 'Built after running into AI agents that skipped project instructions or retried uncertain edits after restarts. It runs natively on Windows with SHA-256 verified reading gates and SQLite receipts.',
+      'zh-TW': '因為常遇到 AI Agent 略過規範或在重啟後誤重送不明操作而寫的 Windows 原生本機 MCP Host，加入 SHA-256 前置閱讀閘門與 SQLite 持久化操作回執。',
     },
-    stack: ['TypeScript', 'Node.js · node:sqlite', '22 Fixed MCP Tools'],
+    stack: ['TypeScript', 'Node.js', 'SQLite', 'MCP'],
     repoUrl: 'https://github.com/Evanlau1798/union-mcp',
   },
   {
     slug: 'codex-chatgpt-web',
     name: 'codex-chatgpt-web',
     kind: 'fork',
-    tag: { en: 'Enhanced Fork', 'zh-TW': '長期維護 Fork' },
+    tag: { en: 'Maintained Fork', 'zh-TW': '持續維護 Fork' },
     story: {
-      en: 'A maintained fork of miuuyy/codex-chatgpt-web where I keep upstream releases synced while adding retained sessions, native tool bridging, deterministic lifecycles, and multi-OS packaging.',
-      'zh-TW': '基於 miuuyy/codex-chatgpt-web 的長期維護分枝，持續同步上游版本並強化工作階段保留、原生工具橋接、確定性生命週期與跨平台發行。',
+      en: 'A maintained fork of miuuyy/codex-chatgpt-web that tracks upstream releases while keeping retained sessions, native tool bridging, stricter process lifecycles, and multi-OS builds.',
+      'zh-TW': '基於 miuuyy/codex-chatgpt-web 持續維護的分枝，跟進上游版本並保留工作階段、原生工具橋接、確定性生命週期與跨平台發行。',
     },
-    stack: ['TypeScript', 'Electron · Playwright', 'Upstream Sync'],
+    stack: ['TypeScript', 'Electron', 'Playwright', 'MCP'],
     repoUrl: 'https://github.com/Evanlau1798/codex-chatgpt-web',
     releasesUrl: 'https://github.com/Evanlau1798/codex-chatgpt-web/releases/latest',
     upstream: 'miuuyy/codex-chatgpt-web',
@@ -228,39 +238,39 @@ export const PROJECTS: ProjectEntry[] = [
     kind: 'original',
     tag: { en: 'Diagnostics', 'zh-TW': 'WPF 執行期診斷' },
     story: {
-      en: 'Screenshots alone cannot explain a silent WPF binding error. Built an 80-tool MCP server exposing visual/logical trees, bindings, layout, and MVVM state behind fail-closed defaults.',
-      'zh-TW': '單靠截圖看不出 WPF Binding 為何靜默失效，於是寫了一套 80 項原生工具的 MCP Server，直接把樹狀結構、繫結與 MVVM 狀態變成可診斷介面。',
+      en: 'Screenshots cannot tell you why a WPF binding failed silently. I built an MCP server that exposes visual and logical trees, bindings, layout, and MVVM state directly under fail-closed defaults.',
+      'zh-TW': '單靠截圖看不出 WPF Binding 為何靜默失效，於是寫了一套直接暴露視覺／邏輯樹、Binding、排版與 MVVM 狀態的原生 MCP 診斷工具。',
     },
-    stack: ['C# / .NET', 'WPF Internals', 'DocFX · Fail-Closed'],
+    stack: ['C#', '.NET', 'WPF', 'MCP', 'PowerShell'],
     repoUrl: 'https://github.com/Evanlau1798/wpf-devtools-mcp',
     siteUrl: 'https://wpf-mcptools.evanlau1798.com/',
     releasesUrl: 'https://github.com/Evanlau1798/wpf-devtools-mcp/releases',
   },
   {
-    slug: 'unity-mcp',
-    name: 'unity-mcp',
-    kind: 'fork',
-    tag: { en: 'Maintained Fork', 'zh-TW': '深度維護 Fork' },
-    story: {
-      en: 'Maintained fork of CoplayDev/unity-mcp built to solve real multi-editor friction: isolated per-project HTTP targets, shared server lifetime, bounded command deadlines, and paged test diagnostics.',
-      'zh-TW': '在多專案 Unity 編輯器環境裡踩出許多路由與逾時坑後維護的分枝，補強多實例 HTTP 隔離、共享生命週期、有界逾時與大型測試診斷分頁。',
-    },
-    stack: ['C# · Python', 'Multi-Editor Isolation', 'MCP'],
-    repoUrl: 'https://github.com/Evanlau1798/unity-mcp',
-    upstream: 'CoplayDev/unity-mcp',
-  },
-  {
     slug: 'nbtexplorercli',
     name: 'NBTExplorerCLI',
     kind: 'original',
-    tag: { en: 'CLI · Formats', 'zh-TW': 'CLI · 資料格式' },
+    tag: { en: 'CLI · NBT', 'zh-TW': 'CLI · 資料格式' },
     story: {
-      en: 'An offline Minecraft Java Edition world analyzer and map translation pipeline that previews edit plans, saves external backups before writing, and outputs structured JSON plus an llms.txt manual.',
-      'zh-TW': 'Minecraft Java Edition 離線世界分析與冒險地圖翻譯 CLI：寫入前先產出審查計畫與外部備份，全指令輸出結構化 JSON 並附帶 llms.txt。',
+      en: 'Translating Minecraft Java Edition adventure maps by hand breaks command blocks easily. This CLI inspects saves read-only, drafts a reviewable edit plan, backs up outside the world folder, and prints structured JSON.',
+      'zh-TW': '手動翻譯 Minecraft Java Edition 冒險地圖常誤傷指令方塊；這個 CLI 先唯讀解析與產出修改計畫，寫入前自動在世界目錄外備份，並輸出結構化 JSON。',
     },
-    stack: ['C# / .NET', 'Binary NBT · JSON', 'llms.txt'],
+    stack: ['C#', '.NET', 'NBT', 'JSON'],
     repoUrl: 'https://github.com/Evanlau1798/NBTExplorerCLI',
     siteUrl: 'https://nbtcli.evanlau1798.com/',
+  },
+  {
+    slug: 'unity-mcp',
+    name: 'unity-mcp',
+    kind: 'fork',
+    tag: { en: 'Maintained Fork', 'zh-TW': '個人維護 Fork' },
+    story: {
+      en: 'A maintained fork of CoplayDev/unity-mcp built after hitting state leaks across multiple Unity editors sharing one HTTP host. It hardens per-request instance isolation, shared server lifetime, deadlines, and paged test diagnostics.',
+      'zh-TW': '在多個 Unity 編輯器共用同一 HTTP 伺服器時踩到狀態互相干擾而維護的分枝，強化既有多實例路由的 per-request 實例隔離、共享生命週期、有界逾時與大型測試診斷分頁。',
+    },
+    stack: ['C#', 'Python', 'Unity', 'MCP'],
+    repoUrl: 'https://github.com/Evanlau1798/unity-mcp',
+    upstream: 'CoplayDev/unity-mcp',
   },
 ];
 
@@ -294,8 +304,8 @@ export const CONTRIBUTIONS: UpstreamContribution[] = [
     language: 'Python',
     status: 'Merged',
     summary: {
-      en: 'Split room and credential security boundaries alongside cross-platform GUI fixes.',
-      'zh-TW': '拆分房間與憑證安全邊界並修復多處跨平台桌面介面問題。',
+      en: 'Hardened room auth headers, remote TLS enforcement, log redaction, atomic credential writes, and frame/rate limits alongside Windows/Linux GUI and audio fixes.',
+      'zh-TW': '強化房間驗證標頭、遠端 TLS 檢查、日誌脫敏、憑據原子寫入與封包速率限制，並修復 Windows／Linux GUI 與音訊問題。',
     },
   },
   {
@@ -305,10 +315,11 @@ export const CONTRIBUTIONS: UpstreamContribution[] = [
     language: 'Swift',
     status: 'Merged',
     summary: {
-      en: 'Production-readiness fixes across macOS app lifecycle cleanup and error handling.',
-      'zh-TW': '補齊 macOS 動態桌布應用之生命週期資源釋放與錯誤處理。',
+      en: 'Surfaced codesign failures and added entitlements, localization, async thread-safety fixes, bookmark persistence, and test scaffolding.',
+      'zh-TW': '修正 codesign 失敗靜默略過，補齊 entitlements、在地化、非同步執行緒安全、bookmark 持久化與測試基礎架構。',
     },
   },
 ];
 
-export const CORE_STACK = ['C# / .NET', 'TypeScript', 'Python', 'C++', 'Rust', 'Swift'];
+export const PRIMARY_STACK = ['C# / .NET', 'TypeScript', 'Python', 'Swift'];
+export const UPSTREAM_STACK = ['C++', 'Rust'];
